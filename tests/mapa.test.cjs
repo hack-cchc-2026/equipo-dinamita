@@ -40,13 +40,13 @@ test('Cada referencia tiene una versión, metadatos y enlaces válidos a la matr
   assert.deepEqual(result.ids,result.meta);
   assert.deepEqual(result.invalid,[]);
   assert.deepEqual(result.scores,[85,75]);
-  assert.equal(result.sources,52);
+  assert.equal(result.sources,69);
 });
 
 test('Navegación sin desborde, fichas, comparación e historial',async()=>{
   for (const width of [320,390,768,1024,1366,1536]){
     await page.setViewportSize({width,height:900});
-    for (const tab of ['map','compare','tech','opp','competition','data','validate','mentors','solve','history']){
+    for (const tab of ['problems','map','compare','tech','opp','competition','data','validate','mentors','solve','history']){
       await click('view:'+tab);
       assert.equal(await button('view:'+tab).getAttribute('aria-pressed'),'true');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width,tab+' '+width);
@@ -57,7 +57,7 @@ test('Navegación sin desborde, fichas, comparación e historial',async()=>{
       if(tab==='competition') assert.equal(await page.locator('.rivals article').count(),11);
     }
   }
-  for (const [idx,n] of [22,10,6,2,2,9,1].entries()){
+  for (const [idx,n] of [22,10,6,2,2,9,1,17].entries()){
     const hash='v'+(idx+1);
     await page.locator('.kbEntry[href="#historial/'+hash+'"]').click();
     await page.waitForSelector('.kbEntry[href="#historial/'+hash+'"][aria-current]');
@@ -105,4 +105,65 @@ test('Despacho compara compromisos y piezas, registra aceptación, rechazo y sil
   }
   await click('pitch'); await click('scenario:1');
   assert.match(await content('.outcome'),/Mantener el turno/);
+});
+
+test('Once problemas, trazabilidad y comparación por enlace en celular y escritorio',async()=>{
+  await page.goto(base+'#problemas/carga/mercado/piso');
+  await page.waitForSelector('.pDual');
+  assert.match(await content('.pDual'),/StruSoft/);
+  assert.match(await content('.pDual'),/Kojo/);
+  const audit=await page.evaluate(()=>({
+    count:new Set(problems.map(p=>p.id)).size,
+    invalid:problems.filter(p=>!issues[p.issue]||p.flow.length!==4||!p.kill||!p.metric||[...p.sources,...p.tools].some(k=>!sourceOrigin.has(k))),
+    unused:Object.keys(problemSources).filter(k=>!problems.some(p=>[...p.sources,...p.tools].includes(k)))
+  }));
+  assert.deepEqual(audit,{count:11,invalid:[],unused:[]});
+  await page.selectOption('#against','reposicion');
+  await click('pMode:prueba');
+  await page.reload();
+  await page.waitForSelector('.pDual');
+  assert.match(page.url(),/#problemas\/carga\/prueba\/reposicion$/);
+  assert.match(await content('.pDual'),/reabierto/);
+  await click('pMode:mercado');
+  await click('ref:stru');assert.match(await content('dialog'),/secuencia/);await click('close');
+  for(const width of [320,390,1060,1440]){
+    await page.setViewportSize({width,height:850});
+    for(const id of await page.evaluate(()=>problems.map(p=>p.id))){
+      await page.locator('#matrix [data-go="problem:'+id+'"]').click();
+      assert.equal(await page.locator('.pCase').count(),2);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width,id);
+      assert.equal(await page.evaluate(()=>document.querySelector('#pDetail').scrollWidth-document.querySelector('#pDetail').clientWidth),0,id);
+    }
+  }
+  await page.goto(base+'#problemas/desconocido/invalido/constructor');
+  await page.waitForSelector('.pCase ol');
+  assert.equal(await page.locator('.pCase').count(),1);
+});
+
+test('La guía distingue datos desconocidos, descarte y prueba, y exporta respuestas por problema',async()=>{
+  await page.goto(base+'#problemas/piso/prueba/carga');
+  const set=(i,v)=>page.selectOption('[data-observe="piso"][data-step="'+i+'"]',v);
+  await set(1,'no');
+  assert.match(await page.locator('.pCheck [aria-live]').first().innerText(),/Pausar/);
+  assert.match(await page.locator('.pCheck [aria-live]').last().innerText(),/Siguiente/);
+  for(let i=0;i<4;i++)await set(i,'si');
+  await click('pMode:flujo');await click('pMode:prueba');
+  assert.match(await page.locator('.pCheck [aria-live]').first().innerText(),/Probar en paralelo/);
+  const sheet=await download('fieldFile');
+  assert.match(sheet,/Probar en paralelo/);
+  assert.equal(sheet.split('\r\n').length,12);
+  await page.reload();
+  assert.equal(await page.locator('[data-observe="piso"]').first().inputValue(),'');
+});
+
+test('Las fichas de fuentes permiten volver al flujo o al contraste comercial',async()=>{
+  await page.goto(base+'#problemas/carga/mercado');
+  await click('ref:stru');
+  await click('fromSource:carga:mercado');
+  assert.match(page.url(),/#problemas\/carga\/mercado$/);
+  await click('pMode:flujo');
+  await click('ref:g');
+  await click('fromSource:transito:flujo');
+  assert.match(page.url(),/#problemas\/transito\/flujo$/);
+  assert.match(await content('.pCase'),/70%/);
 });

@@ -2,6 +2,8 @@
 
 Track 3 · Agentes para la cadena de valor · Chile
 
+**V8 · Decisión abierta.** [Comparar once problemas en la web local](docs/problemas.html) o [leer la guía de investigación](docs/evidencia/decision-problemas.md). La vista Problemas permite contrastar dos flujos, revisar su cobertura comercial y descargar la guía de validación con las respuestas de la sesión.
+
 **¿Qué puede montar mañana la obra con los diez paneles que ofrece el proveedor?** La simulación contrasta una orden de 20, el último acuerdo de entrega y las piezas que requiere terreno. El jefe de bodega puede solicitar un cambio y revisar qué respondió planta.
 
 [Abrir el mapa](https://mapa-dinamita-cchc.vercel.app/) · [Probar Despacho](https://mapa-dinamita-cchc.vercel.app/#propuesta/despacho) · [Comparar productos](https://mapa-dinamita-cchc.vercel.app/#competencia) · [Consultar el historial](https://mapa-dinamita-cchc.vercel.app/#historial)

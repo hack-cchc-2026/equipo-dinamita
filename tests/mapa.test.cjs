@@ -12,7 +12,7 @@ before(async () => {
   page = await browser.newPage({reducedMotion:'reduce'});
   page.setDefaultTimeout(4500);
   page.on('pageerror', e => errors.push(e.message));
-  page.on('console', m => {if (m.type()==='error' && !m.text().includes('favicon')) errors.push(m.text())});
+  page.on('console', m => {if (m.type()==='error') errors.push(m.location().url+' '+m.text())});
   await page.goto(base+'#mapa', {timeout:30000});
 });
 after(async () => {

@@ -14,6 +14,14 @@ before(async () => {
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => {if (m.type()==='error') errors.push(m.location().url+' '+m.text())});
   await page.goto(base+'#mapa', {timeout:30000});
+  if (process.env.MAPA_URL && process.env.MAPA_ACCESS_PASS) {
+    assert.equal(new URL(page.url()).origin, 'https://mapa-dinamita-cchc.vercel.app');
+    await page.getByLabel('Clave del equipo').fill(process.env.MAPA_ACCESS_PASS);
+    await page.getByRole('button', {name:'Entrar'}).click();
+    await page.waitForSelector('#content');
+    await page.reload();
+    await page.waitForSelector('#content');
+  }
 });
 after(async () => {
   await browser?.close();

@@ -40,13 +40,13 @@ test('Cada referencia tiene una versión, metadatos y enlaces válidos a la matr
   assert.deepEqual(result.ids,result.meta);
   assert.deepEqual(result.invalid,[]);
   assert.deepEqual(result.scores,[85,75]);
-  assert.equal(result.sources,71);
+  assert.equal(result.sources,79);
 });
 
 test('Navegación sin desborde, fichas, comparación e historial',async()=>{
   for (const width of [320,390,768,1024,1366,1536]){
     await page.setViewportSize({width,height:900});
-    for (const tab of ['top','problems','map','compare','tech','opp','competition','data','validate','mentors','solve','history']){
+    for (const tab of ['dispatch','bench','channels','top','problems','map','compare','tech','opp','competition','data','validate','mentors','solve','history']){
       await click('view:'+tab);
       assert.equal(await button('view:'+tab).getAttribute('aria-pressed'),'true');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width,tab+' '+width);
@@ -57,7 +57,7 @@ test('Navegación sin desborde, fichas, comparación e historial',async()=>{
       if(tab==='competition') assert.equal(await page.locator('.rivals article').count(),11);
     }
   }
-  for (const [idx,n] of [22,10,6,2,2,9,1,17,2].entries()){
+  for (const [idx,n] of [22,10,6,2,2,9,1,17,2,8].entries()){
     const hash='v'+(idx+1);
     await page.locator('.kbEntry[href="#historial/'+hash+'"]').click();
     await page.waitForSelector('.kbEntry[href="#historial/'+hash+'"][aria-current]');
@@ -212,4 +212,61 @@ test('Top 3 del Track 3, pesos, cobertura y cambio de orden por etapa y lectura'
     await page.waitForSelector('.outcome');
     assert.ok(page.url().endsWith('#propuesta/'+route));
   }
+});
+
+test('Pizarra, carga y cierre del despacho no confunden una respuesta con autorización del turno',async()=>{
+  await page.goto(base+'#despacho');
+  await page.setViewportSize({width:390,height:844});
+  for(const [i,label] of ['Proveedor ↔ Bodega','Bodega ↔ Capataz','Capataz ↔ Cuadrilla'].entries()){
+    await click('lane:'+i);
+    assert.ok((await content('#handoff10')).toLowerCase().includes(label.toLowerCase()));
+  }
+  await click('reply10:acepta');
+  assert.match(await content('.dcLoad'),/A10/);
+  assert.match(await content('.dcTrial aside'),/Falta recepción/);
+  await page.reload();
+  assert.match(await content('.dcTrial aside'),/lista v2/);
+  for(const [key,match] of [['rechaza',/no está disponible/],['silencio',/sin asumir/]]){
+    await click('reply10:'+key);
+    assert.match(await content('.dcTrial aside'),match);
+    assert.match(await content('.dcLoad'),/B1/);
+  }
+  for(const [key,match] of [['parcial',/falsa alarma/],['espacio',/Reserva propuesta/],['tarde',/descartar el piloto/]]){
+    await click('event10:'+key);
+    assert.match(await content('.dcTrial aside'),match);
+  }
+  await click('view:channels');
+  for(const key of ['correo','chat','voz','terreno']){
+    await click('channel10:'+key);
+    assert.ok(page.url().endsWith('#canales/'+key));
+    assert.ok((await content('.dcTrial blockquote')).length>40);
+  }
+});
+test('Cada matriz enlaza sus fuentes y separa funciones publicadas de la propuesta',async()=>{
+  await page.goto(base+'#comparador/carga');
+  const result=await page.evaluate(()=>({
+    cases:Object.keys(matrix10).length,
+    missing:problems.filter(p=>!matrix10[p.id]||!wedge10[p.id]||!/^[PS]{3}$/.test(demo10[p.id])),
+    invalid:Object.values(matrix10).filter(m=>m.steps.length!==3||m.rows.length<3||m.rows.some(r=>!r.refs.length||!r.refs.every(k=>links[k]?.[1].startsWith('https://')&&sourceOrigin.has(k))||!/^[D?~]{3}$/.test(r.codes))),
+    n:Object.values(matrix10).flatMap(m=>m.rows).length
+  }));
+  assert.deepEqual(result,{cases:11,missing:[],invalid:[],n:49});
+  for(const width of [320,390,1440]){
+    await page.setViewportSize({width,height:880});
+    for(const key of await page.evaluate(()=>Object.keys(matrix10))){
+      if(width<1100)await page.selectOption('#select10',key);
+      else await click('matrix10:'+key);
+      assert.ok(page.url().endsWith('#comparador/'+key));
+      assert.match(await content('.dcTable tbody tr:last-child'),/Dinamita/);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+    }
+  }
+  await click('matrix10:carga');await click('ref:betsy');
+  assert.match(await content('dialog'),/BETSY/);await click('close');
+  const csv=await download('export10');
+  assert.equal(csv.split('\r\n').length,result.n+12);
+  assert.match(csv,/Wollopit/);
+  await page.goto(base+'#comparador/constructor');
+  await page.waitForSelector('.dcSummary');
+  assert.match(await content('.dcSummary'),/Piezas para montar/);
 });

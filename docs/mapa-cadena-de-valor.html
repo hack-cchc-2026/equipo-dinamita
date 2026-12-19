@@ -396,11 +396,98 @@ header{background:#10151a}.brand small{color:var(--mut)}.brand .icon{color:var(-
 .rankGuard p{margin-top:8px}.rankView .rBar{grid-template-columns:54px 1fr 30px}
 .rankView .rFactor .rBar{grid-template-columns:minmax(150px,52%) 1fr 32px}
 @media(max-width:430px){.rankView .rFactor .rBar{grid-template-columns:1.8fr 1fr 25px}.rankView .rBars .rBar{font-size:10.5px;gap:3px}}
+#dispatchLink{background:#233e39;color:var(--mint);border-color:#417a6f;white-space:nowrap}
+header #dispatchLink[aria-pressed=true]{background:var(--mint);color:#132d29}
+header:has(#dispatchLink[aria-pressed=true]) #topLink{background:#192630;color:var(--soft)}
+.dcView{--pad:clamp(16px,1.7vw,25px);display:grid;gap:16px;padding:7px 0 24px;grid-template-columns:minmax(0,1fr)}
+.dcView h2{font-size:clamp(24px,2.2vw,34px);margin-top:4px;letter-spacing:-.04em}
+.dcView h3{font-size:19px;line-height:1.25}.dcView h4{font-size:15px}
+.dcView .eyebrow{color:var(--mint)}.dcView p{font-size:14px;color:#c1cfdb;line-height:1.56}
+.dcView .rail{font-size:13px;gap:14px}.dcView .rail a{font-weight:500}
+.dcNav,.dcChoices{display:flex;align-items:stretch;gap:4px;border:1px solid #35414a;border-radius:11px;background:#10161b;padding:4px;max-width:100%;flex-wrap:wrap}
+.dcNav button,.dcChoices button{color:#b5c4d0;display:block;font-size:13px;line-height:1.2;border-radius:7px;padding:10px 13px;text-align:center}
+.dcNav button[aria-pressed=true],.dcChoices button[aria-pressed=true],.dcPick button[aria-pressed=true]{background:#24453e;color:#adffee;box-shadow:inset 0 0 0 1px #43796e}
+.dcMap{background-color:#141c22;background-image:radial-gradient(#32414c99 1px,transparent 1px);background-size:19px 19px}
+.dcMap>.between:first-child{padding:18px var(--pad) 0}.dcMap>.between:first-child strong{font-size:16px}
+.dcLine{display:grid;grid-template-columns:repeat(3,1.12fr 1fr) 1.12fr;align-items:center;padding:22px var(--pad) 24px;gap:4px}
+.dcActor,.dcBridge{display:grid;text-align:center;justify-items:center;gap:3px;min-width:0}
+.dcActor svg{width:51px;height:51px;fill:none;stroke:var(--mint);stroke-width:2;stroke-linejoin:round;margin-bottom:4px}
+.dcActor:first-child svg{stroke:var(--blue)}.dcActor:last-child svg{stroke:var(--gold)}
+.dcActor b{font-size:16px}.dcActor small{color:#c3cdd6}
+.dcBridge{position:relative;border-radius:11px;background:#202d37;box-shadow:inset 0 0 0 1px #3a4752;padding:12px 6px;gap:1px}
+.dcBridge span{font-size:12px;color:var(--soft)}.dcBridge strong{font-size:15px}
+.dcBridge[aria-pressed=true]{color:#b7ffee;background:#20413b;box-shadow:inset 0 0 0 1.5px #63cbb0}
+.dcBridge:before,.dcBridge:after{content:"";position:absolute;height:1px;top:50%;width:24%;background:#638092}
+.dcBridge:before{right:100%}.dcBridge:after{left:100%}.dcBridge[aria-pressed=true]:before,.dcBridge[aria-pressed=true]:after{background:#8eead9;height:2px}
+#handoff10,.dcProofGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pad);padding:var(--pad)}
+#handoff10{background:#1a222a;border-top:1px solid #34414c;scroll-margin:10px}
+#handoff10 h3,#handoff10 h4{margin:4px 0 8px}
+.dcMapFoot{background:#1a222a;padding:0 var(--pad) 16px;font-size:13px}.dcView summary{color:var(--mint);font-size:13px}
+.dcTrial,.dcProof{display:grid;gap:16px;padding:var(--pad);background:#171f26}
+.dcTrial h3,.dcProof h3{margin-top:3px}
+.dcPanels{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.dcPanels>div{display:grid;gap:9px}.dcEvidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}
+.dcEvidence p{background:#11181e;border-radius:9px;padding:11px;font-size:13px}.dcEvidence b,.dcProofGrid b{display:block;color:#dae8f4;margin-bottom:5px}
+.dcPanels .between{font-size:14px}.dcLoad{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.dcLoad span{color:#afcde5;background:#223445;text-align:center;padding:9px 0;border-radius:6px;font-size:14px;font-weight:600}
+.dcLoad .dcBad{color:#ffab94;background:#4b2926;box-shadow:inset 0 -2px var(--hot)}.dcLoad .dcFix{background:#204a3d;color:var(--mint);box-shadow:inset 0 -2px var(--mint)}
+.dcPanels aside{background:#10171d;padding:20px;border-left:3px solid var(--gold);border-radius:0 12px 12px 0}
+.dcPanels aside .eyebrow{color:var(--gold)}.dcPanels aside.dcGood{border-color:var(--mint)}.dcPanels aside.dcGood .eyebrow{color:var(--mint)}
+.dcPanels blockquote{color:#f0f5fa;font-size:16px;padding:14px;background:#202e38;line-height:1.5;margin:14px 0;border-radius:10px}
+.dcReply{margin-top:6px}.dcReply button{flex:1;padding-inline:5px}
+.dcBoundary{display:grid;gap:10px;max-width:100ch;padding:9px 0}
+.dcCompare{display:grid;grid-template-columns:235px minmax(0,1fr);gap:16px;align-items:start}
+.dcPick{padding:12px;display:grid;gap:16px}
+.dcPick h4{font-size:12px;margin:4px 7px 6px;color:var(--mint)}.dcPick button{display:block;width:100%;text-align:left;border-radius:8px;color:#c6d2df;padding:10px 8px;font-size:13px}
+.dcPick button:hover{background:#27343e}
+.dcMatrix{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}.dcSummary{padding:var(--pad) var(--pad) 12px}.dcSummary h3{font-size:23px;margin:5px 0}
+.dcLegend,.dcNote{display:flex;align-items:center;gap:5px 9px;flex-wrap:wrap;padding:0 var(--pad) 16px;color:#adbdcc;font-size:12px}
+.dcNote{padding:16px var(--pad)}.dcMobilePick{display:none}
+.dcTable{table-layout:fixed;width:100%;border-collapse:collapse;font-size:13px}
+.dcTable th,.dcTable td{text-align:left;border-top:1px solid #34404a;padding:12px;vertical-align:middle;overflow-wrap:anywhere}
+.dcTable th{width:15%;font-weight:600}.dcTable th:last-child{width:35%}.dcTable thead{font-size:12px;color:#d2dde6;background:#12191f}
+.dcTable tbody tr:last-child{background:#1a3432}.dcTable tbody tr:last-child th{color:var(--mint)}
+.dcTable td:last-child{font-size:13px;color:#cad4de}.dcTable .rail{margin-top:6px}.dcTable .linkBtn{font-size:12px}
+[data-cover]{font-size:12px;display:inline-block;font-weight:550;color:var(--soft)}
+[data-cover="D"]{color:var(--mint)}[data-cover="~"]{color:var(--gold)}[data-cover="S"],[data-cover="P"]{color:var(--vio)}
+.dcProof{gap:8px}.dcProofGrid{padding:10px 0;font-size:14px}.dcProofGrid>div{border-top:1px solid #36434e;padding-top:10px}
+.sr10{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1100px){
+.dcCompare{grid-template-columns:minmax(0,1fr)}.dcPick{display:none}.dcMobilePick{display:grid;gap:5px;font-size:13px;color:var(--soft)}
+.dcMobilePick select{background:#192631;border:1px solid #405264;width:100%;padding:12px 8px;color:#e5f1fa;border-radius:9px;font-size:16px}
+header .brand small,header .brand i{display:none}.dcNav button,.dcChoices button{padding:9px 8px}
+}
+@media(max-width:800px){
+#handoff10,.dcProofGrid,.dcPanels{grid-template-columns:1fr}.dcActor svg{width:36px;height:36px}.dcActor b,.dcBridge strong{font-size:13px}.dcBridge:after,.dcBridge:before{width:12%}
+.dcView .dcNav,.dcView .dcChoices{width:100%}.dcNav button,.dcChoices button{flex:1;font-size:12px;min-height:38px}
+.dcTable,.dcTable tbody,.dcTable tr,.dcTable td,.dcTable th{display:block;width:100%}
+.dcTable thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.dcTable tr{padding:12px 16px;border-top:1px solid var(--edge)}.dcTable tbody th,.dcTable tbody td{padding:4px 0;border:0}.dcTable tbody th{font-size:15px}
+.dcTable td[data-label]{display:flex;justify-content:space-between;gap:10px}.dcTable td[data-label]:before{content:attr(data-label);font-size:12px;color:#b7c7d4}
+.dcTable td span{flex-shrink:0}.dcLegend{display:grid;grid-template-columns:auto 1fr}
+}
+@media(max-width:600px){
+header .brand svg{display:none}header .brand{font-size:12px;gap:4px}header .brand .button{font-size:11px;padding-inline:6px}
+.dcLine{grid-template-columns:1fr .9fr 1fr;grid-template-rows:auto 55px auto;gap:7px;padding:16px 12px}
+.dcActor small{font-size:11px}.dcActor svg{margin:0}.dcBridge{padding:7px 4px}
+.dcBridge[data-go="lane:1"]{grid-column:3;grid-row:2}
+.dcBridge[data-go="lane:1"]:before,.dcBridge[data-go="lane:1"]:after{height:7px;width:1px;left:50%;top:auto}
+.dcBridge[data-go="lane:1"]:before{bottom:100%}.dcBridge[data-go="lane:1"]:after{top:100%}
+.dcActor:nth-child(5){grid-row:3;grid-column:3}.dcBridge:nth-child(6){grid-row:3;grid-column:2}.dcActor:last-child{grid-column:1;grid-row:3}
+.dcLoad{grid-template-columns:repeat(5,1fr)}.dcEvidence{grid-template-columns:1fr;gap:5px}.dcEvidence p{padding:8px 10px}.dcEvidence b{display:inline;margin-right:8px}
+.dcChoices{display:grid;grid-template-columns:1fr 1fr}.dcChoice button{white-space:normal}
+.dcPanels aside{padding:14px}.dcNav button{padding:8px 4px}
+}
+@media(max-width:365px){header .brand{font-size:11px}.dcActor small{font-size:10px}.dcBridge strong{font-size:12px}.dcActor b{font-size:12px}.dcView{--pad:12px}}
+
+.dcThesis{font-size:14px;line-height:1.5;color:#d1dfea;background:#1a302f;border-left:2px solid var(--mint);padding:11px 14px;margin:12px 0 2px;border-radius:0 9px 9px 0}.dcThesis b{color:var(--mint)}
+.dcTable th{position:static}.dcTable td .linkBtn{min-height:28px}
+@media(max-width:800px){.dcTable .rail{margin:1px 0 0}.dcTable td .linkBtn{min-height:38px}}
 </style>
 </head>
 <body>
 <header><div class="wrap between">
-<div class="brand"><svg width="29" height="29" fill="none" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23 15.5 3 22 13H15L9 23ZM11 27l5-9h7l-2 3h7l3 6Z" fill="#ff866d"/></svg>Equipo Dinamita<i></i><small>Hack CChC 2026 · Track 3</small><button id="problemsLink" class="button" data-go="view:problems">Problemas</button><button id="topLink" class="button" data-go="view:top">Top 3</button></div>
+<div class="brand"><svg width="29" height="29" fill="none" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23 15.5 3 22 13H15L9 23ZM11 27l5-9h7l-2 3h7l3 6Z" fill="#ff866d"/></svg>Equipo Dinamita<i></i><small>Hack CChC 2026 · Track 3</small><button id="problemsLink" class="button" data-go="view:problems">Problemas</button><button id="dispatchLink" class="button" data-go="view:dispatch">Despacho</button><button id="topLink" class="button" data-go="view:top">Top 3</button></div>
 <div class="row"><button id="historyLink" data-go="view:history" class="button"><i data-icon="history"></i>Historial</button><button data-go="debate" class="button">Consenso</button><button data-go="sources" class="button"><i data-icon="book"></i>Fuentes<span class="txt">y método</span></button><button data-go="pitch" class="button primary"><i data-icon="play"></i>Guion<span class="demoText">de demo</span></button></div>
 </div></header>
 <main class="wrap">
@@ -408,7 +495,7 @@ header{background:#10151a}.brand small{color:var(--mut)}.brand .icon{color:var(-
 <nav class="tabs" aria-label="Vista del estudio"><button data-go="view:map"><i data-icon="map"></i><span>Mapa<span class="wideText"> de dolores</span></span></button><button data-go="view:compare"><i data-icon="bars"></i>Intensidad</button><button data-go="view:tech"><i data-icon="spark"></i><span>Brechas<span class="wideText"> de IA</span></span></button><button data-go="view:opp"><i data-icon="target"></i><span class="wideText">Prioridad V7</span><span class="smallText">Modelo V7</span></button><button data-go="view:competition"><i data-icon="bars"></i>Competencia</button><button data-go="view:data"><i data-icon="table"></i>Data sources</button><button data-go="view:solve"><i data-icon="play"></i>Propuesta</button><button data-go="view:validate"><i data-icon="book"></i>Validación</button><button data-go="view:mentors"><i data-icon="people"></i>Mentores</button></nav>
 </div>
 <div id="content"></div>
-<section class="section"><h2>Pruebas para contrastar</h2><p class="intro">La decisión sigue abierta. <a href="#problemas">Comparar once problemas antes de elegir la demo</a>.</p>
+<section class="section"><h2>Pruebas para contrastar</h2><p class="intro"><a href="#despacho">Ver Despacho de punta a punta</a> · <a href="#problemas">Comparar once problemas antes de elegir la demo</a>.</p>
 <div class="tiles" id="bets"></div></section>
 <footer class="between"><span>Estudio exploratorio · Las cifras describen las muestras de cada informe.</span><button class="linkBtn" data-go="sources">Consultar fuentes y límites ↗</button></footer>
 </main>
@@ -621,6 +708,19 @@ issues.time.done+=' Beam AI sigue pedidos hasta la entrega.';
 issues.response.done+=' Bot el Constructor registra compromisos con responsable y fecha.';
 
 // Historial editorial. Conservar los IDs de cada corte y agregar los siguientes al final.
+const dispatchRefs={
+ msLoads:["Dynamics 365 · Cargas de salida", "https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/tasks/use-load-planning-workbench-plan-loads-shipments", null, "Producto", "Bodega y transporte", "Permite armar cargas desde líneas de ventas y transferencias pendientes.", "Requiere configurar el almacén y sus procesos. El punto de comparación es una carga ya planificada en el ERP.", "No prueba que una línea equivalga a un panel individual o que el montaje valide la carga."],
+ betsy:["BETSY · ERP de prefabricados", "https://erp-betsy.com/erection-on-building-site/", null, "Producto", "Planta, logística y montaje", "Coordina la secuencia, los elementos y la planificación de equipos de montaje.", "Advierte cuando el cambio de equipo o piezas compromete la entrega y el montaje a tiempo.", "Verificar si recibe cambios desde otro sistema, acuerda una sustitución y devuelve la confirmación a obra."],
+ wollopit:["Wollopit · Software para prefabricados", "https://wollopit.com.au/for/precast-manufacturers/", null, "Producto", "Planta, patio, chofer y obra", "Ofrece planificación de cargas por secuencia de montaje, capacidad y peso, con hojas de carga.", "Un cambio en la fecha de obra puede actualizar producción y despacho y señalar conflictos.", "Es una oferta de desarrollo a medida. Falta probar la corrección de composición con un proveedor externo."],
+ numvi:["NumberVi · VigIA y Last Planner", "https://www.numbervi.cl/", null, "Producto", "Jefatura y equipos de terreno", "Organiza restricciones a partir de reportes de obra y seguimiento de acuerdos.", "Permite asignar dueño, fecha y estado a cada restricción.", "Falta validar el cierre de un cambio con el proveedor antes de una salida."],
+ lean:["Lean Construction Institute · Last Planner System", "https://leanconstruction.org/lean-topics/last-planner-system/", null, "Método", "Planificación, capataces y oficios", "Planificación colaborativa, eliminación de restricciones y seguimiento de compromisos.", "El plan semanal aporta las condiciones para iniciar la actividad. La gestión diaria revisa el cumplimiento.", "Es un marco de trabajo. No cuantifica el problema chileno ni exige usar un software determinado."],
+ gmailApi:["Google · Búsqueda con la API de Gmail", "https://developers.google.com/workspace/gmail/api/guides/filtering", null, "Documentación", "Compras y administración del correo", "Permite filtrar mensajes o hilos por remitente, fecha o etiqueta en un buzón autorizado.", "Para el piloto, acotar la consulta al expediente de una orden y conservar referencias al original.", "Encontrar un correo no demuestra que la propuesta esté aceptada. La demo usa datos simulados."],
+ eleWA:["ElevenLabs · Agentes en WhatsApp", "https://elevenlabs.io/docs/eleven-agents/whatsapp", null, "Documentación", "Proveedor, bodega y administrador de canal", "Permite conversaciones por texto, notas de voz, medios y llamadas en una cuenta empresarial conectada.", "Las llamadas salientes por WhatsApp requieren permiso del destinatario.", "No presupone acceso a grupos personales, identidad verificada del interlocutor ni integración activa en esta web."],
+ eleOut:["ElevenLabs · Mensajes y llamadas salientes", "https://elevenlabs.io/docs/eleven-agents/whatsapp/outbound", null, "Documentación", "Despachador, agente y responsable del canal", "Describe plantillas, permisos y resultados de solicitudes de llamada por WhatsApp.", "Un rechazo o permiso bloqueado impide avanzar por ese canal.", "La autorización para llamar es distinta de la autorización para modificar la carga. Segunda página del mismo proveedor."]
+};
+for(const [id,[title,url,year,type,actors,description,fact,bias]] of Object.entries(dispatchRefs)){
+ links[id]=[title,url,fact];metadata[id]=[year,type,actors,description,bias];
+}
 const trackRefs={
  hackBases:['Hack CChC 2026 · Bases v4','',2026,'Pauta','Organización, jurados y equipos','Versión del 17 de diciembre. Págs. 9–10 y 16. Selección, final y alcance del Track 3.','La primera instancia pondera avance y la final demostración funcional, ambos con 30%. Las dos usan escala 1–7.','La pauta define criterios. El puntaje y el cruce con dolor y brecha son estimaciones propias.'],
  hackKick:['Hack CChC 2026 · Kick off','',2026,'Pauta','Organización y equipos','Diapositivas 9 y 11. Alcance de los tracks y requisitos operacionales del agente.','Identificar responsable, activación, autonomía, corrección e infraestructura.','Complementa las bases. No es una segunda fuente de incidencia del problema.']
@@ -681,7 +781,12 @@ const releases=[
  before:'¿Qué problema conecta a empresas distintas, tiene un costo operativo defendible y permite mostrar una acción verificable?',
  finding:'En preselección pesa el avance construido. En la final pesa la demostración. Las dos pautas asignan 30% a ese criterio. El dolor y la brecha son ajustes de nuestro análisis.',
  change:'Agrupamos once problemas por decisión. Para cada uno identificamos usuario, nodos, origen de los datos, acción y resultado. Conservamos el modelo histórico separado.',
- check:'Recalificar con el avance real desde el check-in y comparar contra el software del cliente. Los escenarios son simulaciones.',target:'top-3',label:'Comparar las prioridades'}
+ check:'Recalificar con el avance real desde el check-in y comparar contra el software del cliente. Los escenarios son simulaciones.',target:'top-3',label:'Comparar las prioridades'},
+ {id:'v10',short:'Flujo',date:'19 dic 2026',title:'Un compromiso, tres tramos',kind:'Pizarra y competencia',ids:Object.keys(dispatchRefs),
+ before:'¿Quién cambia el resultado cuando la planta prepara diez paneles y uno no sirve para montar?',
+ finding:'La pizarra del equipo conecta la entrega, la disponibilidad y el turno. BETSY y Wollopit ya relacionan montaje y transporte. BorK y Brody ofrecen seguimiento por varios canales.',
+ change:'Reunimos el caso en un flujo con tres relaciones y un límite de decisión. Cada problema incluye una matriz por función. Correo, mensajería y voz son opciones simuladas. El top 3 de V9 se conserva como antecedente.',
+ check:'Pedir dos listas reales con hora de cierre y un caso donde el cambio era imposible. Comparar el resultado con el ERP configurado y una llamada del bodeguero. La pizarra orienta el diseño y no agrega otra observación estadística.',target:'despacho',label:'Recorrer Despacho'}
 ];
 const latestRelease=releases.at(-1);
 const sourceOrigin=new Map(releases.flatMap(v=>v.ids.map(id=>[id,v])));
@@ -1054,10 +1159,11 @@ function matching(){
 function showSource(id){
  const r=catalog.find(x=>x.id===id);
  const related=ids.filter(k=>issues[k].cite.includes(id)||issues[k].market.includes(id));
- const linkedProblems=problems.filter(p=>p.tools.includes(id)||p.sources.includes(id));
+ const linkedProblems=problems.filter(p=>p.tools.includes(id)||p.sources.includes(id)||matrix10[p.id].rows.some(row=>row.refs.includes(id)));
  openBox(r.group+' · '+r.type+' · '+years(r),r.title,
  '<p>'+r.description+'</p>'+box('Agentes y actores involucrados',r.actors)+'<p>'+r.fact+'</p>'+box('Qué no permite concluir',r.bias)+
  (r.url?'<a href="'+r.url+'" target="_blank" rel="noreferrer">Abrir publicación original ↗</a>':(r.type==='Mentoría'?'<small>Síntesis de la conversación. La transcripción es privada.</small>':'<small>Documento aportado al equipo. No se publicó el PDF.</small>'))+
+ (Object.hasOwn(dispatchRefs,id)?action('view:'+(['eleOut','eleWA','gmailApi'].includes(id)?'channels':'bench'),'Ver en Despacho'):'')+
  (Object.hasOwn(trackRefs,id)?action('view:top','Ver el top 3 del Track 3'):'')+
  (linkedProblems.length?'<h3>Problemas que usan esta fuente</h3><div class="rail">'+linkedProblems.map(p=>action('fromSource:'+p.id+':'+(p.tools.includes(id)?'mercado':'flujo'),p.title,'sourceTag')).join('')+'</div>':'')+
  (related.length?'<h3>Relaciones en el mapa</h3><div class="rail">'+related.map(k=>'<button class="sourceTag" data-go="locate:'+k+'">'+issues[k].name+icon('right')+'</button>').join('')+'</div>':'<p>Referencia de contexto. No aporta un porcentaje a la matriz.</p>')+action('release:'+r.version,'Ver historial · '+r.version.toUpperCase())+action('versionData:'+r.version,'Fuentes de esta versión')+action('view:data','Ver todas las fuentes'))
@@ -1076,7 +1182,7 @@ function dataRows(){
 function dataView(){
  return `<div class="between subTop"><div><h2>Data sources</h2><p class="desc">Selecciona un título para ver dónde influye o una versión para consultar el historial.</p></div>${action('export','Descargar CSV','button')}</div>
  <div class="audit">${groupOptions.map((g,i)=>`<button data-go="filter:${i}" aria-pressed="${g===sourceFilter}"><b>${catalog.filter(r=>r.group===g).length}</b><span>${g}<small>${['Informes iniciales','Otras perspectivas','Una iniciativa','Productos y anuncios'][i]}</small></span></button>`).join('')}</div>
- <div class="panel bias"><div><h3>V9 · Pauta del hackathon</h3><p>Sumamos bases y presentación. Ambas orientan la selección. Ninguna mide dolor en obra. Tres mentorías con dos personas. Varias páginas del mismo proveedor cuentan como referencias distintas. <a href="#historial">Ver historial</a></p></div>
+ <div class="panel bias"><div><h3>V10 · Despacho y mercado</h3><p>Sumamos cuatro ofertas de software, tres referencias de integración y una de Last Planner. Son evidencia de capacidades publicadas. Tres mentorías con dos personas. Varias páginas del mismo proveedor cuentan como referencias distintas. <a href="#historial">Ver historial</a></p></div>
  <div><h3>¿Qué falta corroborar?</h3><p>Gemines 2026 sigue siendo la base cuantitativa de la matriz. Falta medir incidencias evitables y el costo actual de resolverlas. <a href="#problemas">Comparar problemas</a></p></div></div>
  <div class="filters"><label><span class="caption">Buscar fuente, actor o agente</span><input id="query" type="search" value="${esc(searchText)}" placeholder="Ej. Clara, bodega, facturas…"></label>
  <label><span class="caption">Colección</span><select id="collection"><option value="">Todas las fuentes</option>${groupOptions.map(g=>'<option '+(sourceFilter===g?'selected':'')+'>'+g+'</option>').join('')}</select></label>
@@ -1205,7 +1311,7 @@ function solutionView(){
  const title=declined?'Solicitud detenida':step===2?v[10]:step===1?'Esperando respuesta':v[3];
  const why=declined?'La persona responsable detuvo la acción. Queda registrada la propuesta original. Cambia el aviso para reevaluar antes del corte.':step===2?v[11]:step===1?'La solicitud quedó registrada. El agente espera una respuesta explícita de '+v[8].toLowerCase()+'. El plan sigue sin cambios.':v[4];
  const ready=complete?'ok':step===1?'wait':!step&&scenario===1?'ok':'warn';
- return `<div class="between solTop"><div><h2>Propuesta de solución</h2><p class="desc">El agente ayuda al jefe de bodega a corregir un despacho parcial antes de que salga el camión. Terreno decide el montaje.</p></div><div class="rail">${action('explainScore','Cómo leer los puntos')}<a class="linkBtn" href="#mentores/${demoKey(solution)}">Mentores para este caso ↗</a></div></div>
+ return `<div class="between solTop"><div><h2>Propuesta de solución</h2><a class="linkBtn" href="#despacho">Ver el flujo entre empresas ↗</a><p class="desc">El agente ayuda al jefe de bodega a corregir un despacho parcial antes de que salga el camión. Terreno decide el montaje.</p></div><div class="rail">${action('explainScore','Cómo leer los puntos')}<a class="linkBtn" href="#mentores/${demoKey(solution)}">Mentores para este caso ↗</a></div></div>
  <div class="pair">${stages.map(([label,t,key],i)=>'<button class="stage" data-go="solution:'+key+'" aria-pressed="'+(key===solution)+'"><span class="stageNo">0'+(i+1)+'</span><span><small>'+label+'</small><b>'+t+'</b></span><span class="stageScore">'+score(key)+'<small>/100</small></span></button>').join('')}</div>
  <div class="solLayout">
  <section class="panel runBoard"><div class="between"><span class="eyebrow">Torre B · OC-1847 · Piso 4</span><span class="timeTag">${d.time}</span></div>
@@ -1581,7 +1687,7 @@ const marketGroups={all:'Todos',directa:'Directa',logistica:'Logística',multiob
 let marketGroup='all';
 function competitorView(){
  const list=rivals.filter(r=>marketGroup==='all'||r[1]===marketGroups[marketGroup]);
- return `<div class="between solTop"><div><h2>Competencia</h2><p class="desc">Funciones que los fabricantes describen públicamente. Esta selección corresponde al análisis anterior. <a href="#problemas/carga/mercado">Ver cobertura por problema y nuevas alternativas</a>.</p></div>${action('solution:sync','Probar el caso','button accent')}</div>
+ return `<div class="between solTop"><div><h2>Competencia</h2><p class="desc">Funciones que los fabricantes describen públicamente. Esta selección corresponde al análisis anterior. <a href="#comparador/carga">Abrir las matrices por problema</a>.</p></div>${action('solution:sync','Probar el caso','button accent')}</div>
  <div class="panel compareTest"><div><span class="eyebrow green">Prueba de diferenciación</span><h3>Los dos camiones llevan diez paneles. Solo uno permite montar el frente A.</h3>
  <p>Dar a cada sistema la misma orden, el último acuerdo y la lista de terreno. Cambiar A10 por B1. ¿Detecta la diferencia, pide autorización y obtiene una carga corregida antes de las 15:00?</p></div>
  <div><span class="eyebrow amber">Hipótesis abierta</span><p>Si el sistema actual ya lo hace, descartamos esa ventaja. Si la lista de piezas llega tarde, tampoco podemos anticiparnos. Mediremos tiempo, errores y confirmaciones frente al proceso actual.</p><a href="#historial/v6">Por qué bajamos de 93 a 85 puntos ↗</a></div></div>
@@ -2041,12 +2147,12 @@ function problemDetail(p){
  flujo:()=>block('Quién absorbe el costo',p.pain)+flowBrief(flowData[p.id])+
  '<ol>'+p.flow.map(s=>'<li>'+s+'</li>').join('')+'</ol>'+
  block('Dónde se corta el flujo',p.breakpoint,'pRisk')+block('Qué sabemos · '+p.signal,p.evidence)+refs(p.sources),
- mercado:()=>block('Qué se ofrece hoy · '+p.coverage,p.market)+refs(p.tools)+
+ mercado:()=>benchLink(p.id,'Comparar software por función')+block('Qué se ofrece hoy · '+p.coverage,p.market)+refs(p.tools)+
  block('Qué podría aportar un agente',p.gap,'pFocus')+block('Cuándo dejarlo pasar',p.kill,'pRisk'),
  prueba:()=>block('Preguntar a '+p.who.toLowerCase(),p.ask,'pFocus')+block('Reconstruir con evidencia',p.test)+block('Qué medir',p.metric)+block('Descartar si ocurre esto',p.kill,'pRisk')+assessment(p)
  };
  return `<section class="pCase"><div class="eyebrow">${flowData[p.id].group}</div><h3>${p.title}</h3><a class="linkBtn" href="#top-3/${p.id}">Ver prioridad y responsable ↗</a><p class="caption">Dato decisivo · ${p.input}</p>${modes[problemMode]()}
- <div class="between rule">${action('locate:'+p.issue,'Ubicar en la cadena')}${['carga','turno'].includes(p.id)?action('solution:'+(p.id==='turno'?'crew':'sync'),'Simular caso'):''}</div></section>`;
+ ${benchLink(p.id,"Matriz de competencia")}<div class="between rule">${action('locate:'+p.issue,'Ubicar en la cadena')}${['carga','turno'].includes(p.id)?action('solution:'+(p.id==='turno'?'crew':'sync'),'Simular caso'):''}</div></section>`;
 }
 function problemsView(){
  const p=problemByKey(problemKey);
@@ -2580,7 +2686,7 @@ function rankSection(v,pos){
  <p>Para el piloto, cargar los antecedentes indicados con fecha, versión e identificador de obra. El usuario responsable debe poder corregir la fuente, detener la solicitud y reabrirla. Registrar motivo, hora y autorización. Sin respuesta, mantener pendiente y escalar.</p>
  <p><b>Qué medir</b> · ${p.metric}</p></details>
  <div class="rStop"><b>Lo descartaríamos si…</b> ${p.kill.charAt(0).toLowerCase()+p.kill.slice(1)}</div>
- <div class="rail">${demo?'<a class="button accent" href="#propuesta/'+demo+'">Simular '+(v.id==='descarga'?'falta de espacio':'caso')+'</a>':''}<a href="#problemas/${v.id}/prueba">Cómo validarlo</a><a href="#problemas/${v.id}/mercado">Competencia</a></div></div>
+ <div class="rail">${demo?'<a class="button accent" href="#propuesta/'+demo+'">Simular '+(v.id==='descarga'?'falta de espacio':'caso')+'</a>':''}<a href="#problemas/${v.id}/prueba">Cómo validarlo</a>${benchLink(v.id,'Comparar software')}</div></div>
  <aside><div class="between"><h3>Por qué ocupa este lugar</h3><b>${v.points}/100</b></div>
  <div class="rFactor"><b>Potencial según pauta · ${gradeLabel(v.jury)}/7</b>
  ${v.ratings.map((n,i)=>scaleBar(juryNames[juryStage][i]+' · '+juryWeights[i]+'%',n,'mint')).join('')}
@@ -2607,7 +2713,7 @@ function topView(){
  <span class="rNum">0${i+1}</span><strong>${v.name}</strong><small>${v.owner}</small><span class="rPoints">${v.points}<small>/100</small></span>
  <div class="rBars">${scaleBar('Pauta',v.jury,'mint')}${scaleBar('Dolor',v.pain,'hot')}${scaleBar('Brecha',v.gap,'vio')}</div></button>`).join('')}</div>
  ${rankSection(list[index],index+1)}
- <div class="rankInsight"><strong>¿Por qué cambian el segundo y el tercer lugar?</strong> La simulación de cuadrillas cubre más decisiones que la de descarga. Al sumar dolor y brecha, la descarga sube por la espera documentada y la posibilidad de verificar la recepción física antes del viaje. En cuadrillas, Brody ya consulta restricciones. La carga sigue primera en las dos etapas.</div>
+ <div class="rankInsight"><strong>¿Por qué cambian el segundo y el tercer lugar?</strong> La simulación de cuadrillas cubre más decisiones que la de descarga. Al sumar dolor y brecha, la descarga sube por la espera documentada y la posibilidad de verificar la recepción física antes del viaje. En cuadrillas, Brody ya consulta restricciones. La carga sigue primera en las dos etapas. <a href="#comparador/carga">Revisar el contraste de V10 antes de elegir</a>.</div>
  <section id="allRanks"><div class="between"><h2>5 decisiones · 11 problemas</h2>${action('rankFile','Descargar evaluación','button')}</div>
  <p class="desc">Selecciona una fila para ver el recorrido, la decisión humana y la evidencia. El número indica el lugar en el ranking general.</p>
  <div class="panel"><div class="rankRow rLabels"><span>Problema y responsable</span><span>Pauta</span><span>Dolor</span><span>Brecha</span><span>Total</span></div>
@@ -2618,10 +2724,195 @@ function topView(){
  <div class="between rLegend"><span>Escala de 1 a 7 · Total sobre 100 · Juicios del equipo sujetos a validación</span>${action('rankMethod','Ver pauta y supuestos')}</div></section></section>`;
 }
 
-const routeNames={top:'top-3',problems:'problemas',competition:'competencia',history:'historial',mentors:"mentores",solve:"propuesta",validate:"validacion",map:'mapa',compare:'intensidad',tech:'brechas',opp:'oportunidades',data:'data-sources'};
+const matrix10={
+ acuerdo:{"name": "Promesa de hoy", "steps": ["Registrar parciales", "Seguir fecha y cantidad", "Probar acuerdo bilateral fuera del ERP"], "rows": [{"name": "ICONSTRUYE", "codes": "D??", "note": "Registra entregas parciales y rechazos al recibir.", "refs": ["ic"]}, {"name": "SourceDay", "codes": "DD~", "note": "División de líneas y revisión por comprador dentro del portal. El acuerdo por correo externo queda por verificar.", "refs": ["sourceSplit", "sourceAgent"]}, {"name": "BorK", "codes": "~D~", "note": "Pide confirmaciones por correo y mensajería y escala desvíos. Falta comprobar la autoridad de cada remitente.", "refs": ["bor"]}, {"name": "Brody", "codes": "~D~", "note": "Sigue cambios del pedido con el proveedor. Verificar si distingue entre una propuesta y una aceptación.", "refs": ["brodyBuy"]}]},
+ carga:{"name": "Piezas para montar", "steps": ["Preparar carga por pieza", "Cruzar con montaje", "Conseguir corrección entre empresas antes del corte"], "rows": [{"name": "Dynamics 365", "codes": "~??", "note": "Construye cargas desde líneas de venta y transferencia. Una línea podría representar varias piezas.", "refs": ["msLoads"]}, {"name": "StruSoft IMPACT", "codes": "DD?", "note": "Planifica transporte desde la secuencia de montaje y las pilas de elementos.", "refs": ["stru"]}, {"name": "BETSY", "codes": "~D~", "note": "Vincula elementos, transporte y equipos. Advierte si un cambio pone en riesgo el montaje.", "refs": ["betsy"]}, {"name": "Wollopit", "codes": "DD~", "note": "Ofrece hojas de carga por secuencia, actualización de despacho y alertas ante cambios de fecha.", "refs": ["wollopit"]}, {"name": "Brody", "codes": "?~~", "note": "Gestiona compromisos de entrega y confirmaciones entre empresas. Falta probar el cambio B1 por A10 antes de sellar.", "refs": ["brodyBuy", "brodyPlan"]}, {"name": "BAU AI · Dario", "codes": "~~?", "note": "Compara líneas al recibir y pide el saldo mediante un borrador. Esa evidencia llega después del viaje.", "refs": ["bau"]}, {"name": "ICONSTRUYE", "codes": "~??", "note": "Gestiona compras y recepción parcial. Probar con la lista preliminar del fabricante.", "refs": ["ic"]}, {"name": "BorK", "codes": "??~", "note": "Persigue confirmaciones por correo, WhatsApp y voz. Verificar si obtiene una nueva lista aceptada por planta para ese frente.", "refs": ["bor"]}, {"name": "Beam AI", "codes": "~?~", "note": "Sigue compras hasta la entrega. Falta demostrar validación por código de montaje y respuesta de planta.", "refs": ["beamBuy"]}]},
+ descarga:{"name": "Capacidad de descarga", "steps": ["Reservar ventana", "Reprogramar viaje", "Verificar acceso y bomba con obra antes de salir"], "rows": [{"name": "UNICON Chile", "codes": "D~~", "note": "Programa hormigón y bomba y permite seguir el viaje. Reservar la bomba no acredita que pueda operar.", "refs": ["unicon"]}, {"name": "ConcreteDirect", "codes": "DD?", "note": "Modifica y confirma pedidos con seguimiento de entregas.", "refs": ["cdirect"]}, {"name": "Veyor", "codes": "DD~", "note": "Reprograma entregas. Probar una restricción física aparecida después de reservar.", "refs": ["veyor"]}, {"name": "project44", "codes": "DD?", "note": "Ajusta citas en patios ante retrasos. Falta probar el acceso a obra.", "refs": ["proj44"]}, {"name": "Brody", "codes": "D~~", "note": "Coordina entregas y pide confirmaciones de equipos. Falta probar acceso, bomba y corte del proveedor juntos.", "refs": ["brodyBuy"]}]},
+ transito:{"name": "Llegada incierta", "steps": ["Seguir viaje", "Mover la cita", "Liberar un recurso de obra con autorización"], "rows": [{"name": "Drivin", "codes": "D??", "note": "Monitorea viajes y comunica cambios al destinatario.", "refs": ["drivin"]}, {"name": "project44", "codes": "DD~", "note": "Orquesta excepciones logísticas y reprograma citas. Validar con una grúa ya reservada por obra.", "refs": ["proj44"]}, {"name": "UNICON Chile", "codes": "D~~", "note": "Ofrece seguimiento y programación de bomba. Falta probar una reasignación durante el viaje.", "refs": ["unicon"]}, {"name": "BAU AI · Dario", "codes": "D~~", "note": "Coordina camiones, puertas y equipos. Pedir una prueba con una hora de llegada desactualizada.", "refs": ["bau"]}]},
+ piso:{"name": "Pieza recibida sin ubicar", "steps": ["Consultar inventario", "Seguir pieza o defecto", "Confirmar juego utilizable en el piso"], "rows": [{"name": "ICONSTRUYE", "codes": "D~?", "note": "Registra existencias y traspasos. El registro de bodega puede quedar desactualizado.", "refs": ["icStore"]}, {"name": "Kojo", "codes": "D~?", "note": "Muestra stock disponible y entregas a obra.", "refs": ["kojo"]}, {"name": "Matrak", "codes": "~D~", "note": "Relaciona defectos y responsables por elemento. Falta comprobar el conjunto físicamente en el frente.", "refs": ["matrak"]}, {"name": "O3", "codes": "~~~", "note": "Evalúa disponibilidad planificada por paquete. La inspección física con el capataz queda por comprobar.", "refs": ["oReady"]}]},
+ turno:{"name": "Salida de la cuadrilla", "steps": ["Coordinar equipo", "Gestionar restricciones", "Reacordar con subcontratista ante contradicción"], "rows": [{"name": "Brody", "codes": "DD~", "note": "Confirma por llamada y texto y ajusta con aprobación. Es el sustituto más cercano. Probar dos respuestas contradictorias.", "refs": ["brodyPlan"]}, {"name": "Bot el Constructor", "codes": "~D~", "note": "Convierte WhatsApp en compromisos y cierres con responsable y fecha.", "refs": ["botCl"]}, {"name": "IMPERA", "codes": "~D?", "note": "Registra restricciones y avances de terreno con trazabilidad.", "refs": ["impera"]}, {"name": "NumberVi", "codes": "~D?", "note": "Asigna estado, fecha y responsable a los bloqueos. Verificar confirmación externa.", "refs": ["numvi"]}, {"name": "BETSY", "codes": "DD~", "note": "Relaciona cuadrillas y piezas de montaje. Advierte si el cambio de equipo altera la entrega.", "refs": ["betsy"]}, {"name": "Procore Dispatch", "codes": "D??", "note": "Asigna y comunica recursos entre proyectos. Verificar la liberación por inspección.", "refs": ["proDispatch"]}]},
+ traspaso:{"name": "Préstamo entre obras", "steps": ["Consultar recurso", "Reasignar entre obras", "Acordar devolución sin afectar a la otra obra"], "rows": [{"name": "ICONSTRUYE", "codes": "DD?", "note": "Dispone de traspasos. Consultar si exige verificar ambas reservas futuras.", "refs": ["icStore"]}, {"name": "Trimble B2W", "codes": "DD~", "note": "Reasigna personal, equipos y materiales y detecta conflictos de programación.", "refs": ["trimble"]}, {"name": "Kojo", "codes": "D~?", "note": "Visibilidad para varias obras desde bodega. Verificar reserva y costo de devolución.", "refs": ["kojo"]}, {"name": "Procore Dispatch", "codes": "DD?", "note": "Coordina equipos y cuadrillas. La ficha no demuestra el mismo alcance para una pieza de consumo.", "refs": ["proDispatch"]}]},
+ reposicion:{"name": "Reposición útil", "steps": ["Reportar diferencia", "Pedir corrección", "Exigir aceptación técnica del reemplazo en obra"], "rows": [{"name": "Field Materials", "codes": "DD?", "note": "Registra daños con fotos y notifica al proveedor solicitando solución.", "refs": ["fieldTrack"]}, {"name": "Matrak", "codes": "DD~", "note": "Asigna correcciones por elemento y conserva el historial hasta el cierre.", "refs": ["matrak"]}, {"name": "BAU AI · Dario", "codes": "D~?", "note": "Detecta faltantes y redacta solicitud de saldo para que la envíe el equipo.", "refs": ["bau"]}, {"name": "ICONSTRUYE", "codes": "D??", "note": "Registra rechazos. Probar aceptación del repuesto por revisión y frente.", "refs": ["ic"]}]},
+ cambio:{"name": "Revisión técnica", "steps": ["Controlar versiones", "Revisar especificación", "Obtener acuse de compras y montaje"], "rows": [{"name": "PlanOK Documentos", "codes": "D~~", "note": "Gestiona versiones, permisos, revisores y plazos. Validar propagación a órdenes pendientes.", "refs": ["planDocs"]}, {"name": "Part3", "codes": "~D?", "note": "Compara antecedentes con especificaciones para revisión profesional.", "refs": ["part3"]}, {"name": "SourceDay", "codes": "~?~", "note": "Gestiona cambios comerciales de órdenes. Hace falta vincular la decisión del especificador.", "refs": ["sourceAgent"]}]},
+ credito:{"name": "Bloqueo comercial", "steps": ["Retener orden", "Revisar liberación", "Reconfirmar despacho tras la decisión"], "rows": [{"name": "Dynamics 365", "codes": "DD?", "note": "Ofrece reglas de crédito y aprobación de liberaciones del lado vendedor.", "refs": ["msHold"]}, {"name": "SourceDay", "codes": "?~~", "note": "Gestiona cambios de promesa. El desencadenante de crédito debe comprobarse.", "refs": ["sourceAgent"]}, {"name": "BorK", "codes": "??~", "note": "Pide fechas y escala excepciones. El motivo de bloqueo y su autorización requieren validación.", "refs": ["bor"]}]},
+ cobro:{"name": "Partida observada", "steps": ["Registrar avance", "Gestionar cobro", "Aislar la objeción con evidencia y permiso contractual"], "rows": [{"name": "ICONSTRUYE", "codes": "DD~", "note": "Gestiona avances, estados de pago y retenciones.", "refs": ["sub"]}, {"name": "ControlObraX", "codes": "DD~", "note": "Administra subcontratos, documentos, anticipos y retenciones.", "refs": ["controlX"]}, {"name": "Field Materials", "codes": "~~?", "note": "Concilia cantidades facturadas y recibidas de compras. Una guía de materiales no acredita avance de obra.", "refs": ["fieldTrack"]}]}
+};
+// Una decisión y tres relaciones. Las excepciones detalladas quedan en el comparador.
+const handoffs=[
+ {number:1,title:'Compromiso de entrega',roles:'Proveedor ↔ Bodega',question:'¿Qué enviará planta y cuándo?',hurt:'El proveedor puede preparar una cantidad correcta con piezas de otra partida. Una orden de 20 no dice qué diez se pactaron para hoy.',from:'Compras aporta la OC y el acuerdo aceptado. El despachador entrega la lista preliminar y su hora de cierre.',to:'El jefe de bodega pide corregir la carga. Planta devuelve una versión confirmada, una negativa o una fecha para el saldo.',ids:['carga','acuerdo','transito'],refs:['g','partialField','brodyBuy','bor']},
+ {number:3,title:'Disponibilidad para montar',roles:'Bodega ↔ Capataz',question:'¿Le sirve a terreno lo que viene?',hurt:'Una guía conforme puede ocultar un juego incompleto. Incluso con el juego correcto, la obra podría no tener acceso o espacio para recibir.',from:'El capataz define el mínimo por frente y revisión desde el plan semanal. Bodega informa reserva, acceso y espacio disponible.',to:'El bodeguero entrega al capataz una lista de diferencias y la respuesta de planta. Terreno valida si existe una alternativa. Calidad conserva el visto bueno.',ids:['descarga','piso','reposicion'],refs:['i21','lean','fieldReady','betsy']},
+ {number:2,title:'Compromiso de ejecución',roles:'Capataz ↔ Cuadrilla',question:'¿Conviene movilizar al equipo?',hurt:'Una cuadrilla externa puede viajar con una promesa de entrega y encontrar el frente ocupado, sin material recibido o sin inspección.',from:'Bodega aporta recepción y ubicación. Inspección informa calidad. El jefe de obra y el capataz externo confirman acceso y hora de salida.',to:'El jefe de obra propone mantener, condicionar o cambiar el turno. El subcontratista confirma antes de movilizar. La demo de despacho termina al avisar del riesgo.',ids:['turno'],refs:['fieldFollow','brodyPlan','impera','botCl']}
+];
+const alternatives=['traspaso','cambio','credito','cobro'];
+const routes10=[
+ ['error','Pieza equivocada'],['parcial','Parcial pactado'],['espacio','Sin espacio'],['tarde','Lista tardía']
+];
+const answers10={pendiente:'Pendiente',acepta:'Planta acepta',rechaza:'Rechaza',silencio:'Sin respuesta'};
+let lane=0,case10='error',reply10='pendiente',benchmark='carga',channel10='correo';
+function fromDispatch(id,scope,reply){
+ lane=Math.max(0,handoffs.findIndex(h=>String(h.number)===id));
+ case10=routes10.some(([k])=>k===scope)?scope:'error';
+ reply10=case10==='error'&&Object.hasOwn(answers10,reply)?reply:'pendiente';
+}
+function canvasAction(a,k){
+ if(a==='export10'){matrixCsv();return true}
+ if(!['lane','event10','reply10','channel10','matrix10'].includes(a))return false;
+ if(a==='matrix10'){
+  benchmark=k;view='bench';render();
+  const control=innerWidth<=1100?$('#select10'):$('#content .dcPick [aria-pressed=true]');
+  control?.focus({preventScroll:true});
+  if($('.dcMatrix').getBoundingClientRect().top<0)window.scrollTo(0,0);
+  return true;
+ }
+ if(a==='lane')lane=Number(k);
+ if(a==='event10'){case10=k;reply10='pendiente'}
+ if(a==='reply10')reply10=k;
+ if(a==='channel10')channel10=k;
+ render();
+ const el=$('#content [data-go="'+a+':'+k+'"]');
+ el?.focus({preventScroll:true});
+ if(innerWidth<770&&a==='lane')$('#handoff10').scrollIntoView({block:'nearest'});
+ return true;
+}
+function canvasTabs(){
+ return `<nav class="dcNav" aria-label="Despacho">${[['dispatch','Flujo de despacho'],['bench','Comparar software'],['channels','Canales y voz']].map(([k,t])=>`<button data-go="view:${k}" aria-pressed="${k===view}">${t}</button>`).join('')}</nav>`;
+}
+function pill10(a,k,label,active){
+ return `<button data-go="${a}:${k}" aria-pressed="${active}">${label}</button>`
+}
+function actor10(symbol,name,detail){
+ return `<div class="dcActor"><svg viewBox="-3 -3 58 58" aria-hidden="true"><path d="${shapes[symbol]}"/></svg><b>${name}</b><small>${detail}</small></div>`
+}
+function bridge10(i){
+ const h=handoffs[i];
+ return `<button class="dcBridge" data-go="lane:${i}" aria-pressed="${i===lane}"><span>Tramo ${h.number}</span><strong>${['Entrega','Montaje','Turno'][i]}</strong></button>`
+}
+function benchLink(id,label='Comparar alternativas'){
+ return `<a class="linkBtn" href="#comparador/${id}">${label} ↗</a>`
+}
+function dispatchView(){
+ const h=handoffs[lane];
+ return `<section class="dcView">
+ <div class="between dcTitle"><div><div class="eyebrow">Despacho · Track 3</div><h2>¿Podemos montar mañana?</h2></div>${canvasTabs()}</div>
+ <section class="panel dcMap">
+ <div class="between"><strong>El compromiso del turno depende de lo que salga de planta.</strong><small>Numeración de la pizarra · 1 → 3 → 2</small></div>
+ <div class="dcLine">${actor10('truck','Proveedor','Lista de carga')}${bridge10(0)}${actor10('store','Bodega','OC y recepción')}${bridge10(1)}${actor10('crane','Capataz','Plan semanal')}${bridge10(2)}${actor10('helmet','Cuadrilla','Inicio de faena')}</div>
+ <div id="handoff10" aria-live="polite">
+ <div><div class="eyebrow">${h.roles}</div><h3>${h.question}</h3><p>${h.hurt}</p></div>
+ <div><h4>Quién aporta los datos</h4><p>${h.from}</p></div><div><h4>Quién recibe y decide</h4><p>${h.to}</p></div>
+ </div>
+ <div class="between dcMapFoot">${benchLink(h.ids[0],'Comparar soluciones del tramo')}<details><summary>Fuentes del tramo</summary>${sourceRow(h.refs)}</details></div>
+ </section>
+ ${trial10()}
+ <section class="dcBoundary"><h3>Qué demostraríamos en el hackathon</h3><p>Una orden, un frente y una decisión reversible. Probar si el jefe de bodega consigue que el proveedor corrija la lista antes del cierre y que el capataz se entere. El plan semanal y el ERP aportan datos. La planificación de cuadrillas sigue en manos de obra.</p>
+ <div class="rail"><a href="#comparador/carga">Intentar refutar la ventaja</a><a href="#canales">Probar correo, WhatsApp y voz</a><a href="#propuesta/despacho">Demo paso a paso</a><a href="#top-3">Ver prioridad anterior</a></div></section></section>`
+}
+function trial10(){
+ const wrong=case10==='error',fixed=wrong&&reply10==='acepta',late=case10==='tarde',blocked=case10==='espacio';
+ const pieces=wrong&&!fixed?[...requiredPanels.slice(0,-1),'B1']:requiredPanels;
+ const state={
+ pendiente:['14:10','Pedir el cambio antes de las 15:00','Bodega → Planta','Para la OC-1847 necesitamos A10 en lugar de B1. ¿Pueden cambiarla y enviar la lista corregida antes de las 15:00?','A la espera de planta. El capataz recibe un aviso de riesgo.'],
+ acepta:['14:32','Cambio confirmado en la lista','Planta → Bodega','Adjunto lista v2 con A1 a A10. Retiramos B1. Las otras diez siguen para el viernes.','Bodega valida la revisión e informa al capataz. Falta recepción física, calidad y acceso para liberar el turno.'],
+ rechaza:['14:32','El faltante sigue abierto','Planta → Bodega','A10 no está disponible. No podemos hacer el cambio.','Pedir fecha para A10. Compras decide si acepta el cambio de condiciones. Terreno evalúa otra partida.'],
+ silencio:['15:00','Escalar sin asumir aceptación','Agente → Jefe de bodega','Cerró la ventana de cambio. Falta confirmar A10. Última lista disponible con B1.','Avisar al capataz. Verificar qué salió y preparar una alternativa. No confirmar el turno.'],
+ parcial:['14:10','Mantener el parcial acordado','Agente → Bodega','Diez hoy y diez el viernes. Las piezas de hoy coinciden con el mínimo del frente A.','Mantener el saldo con su fecha. Evitar una falsa alarma por comparar contra las veinte de la orden.'],
+ espacio:['14:10','Reprogramar antes de salir','Bodega → Planta','La zona de descarga sigue ocupada. ¿Pueden confirmar mañana a las 07:30?','Reserva propuesta. Planta y obra deben aceptar. El capataz revisa el efecto en el turno.'],
+ tarde:['15:10','La prevención ya no es viable','Bodega → Capataz','La primera lista llegó con el camión en ruta. Incluye B1 y falta A10.','Verificar recepción y reposición. Si la lista siempre llega tarde, descartar el piloto de corrección previa.']
+ }[wrong?reply10:case10];
+ const shown=late?[...requiredPanels.slice(0,-1),'B1']:pieces;
+ const result=assessDispatch({load:shown,due:10});
+ return `<article class="panel dcTrial">
+ <div class="between"><div><div class="eyebrow">Prueba simulada · OC-1847 · Frente A</div><h3>Diez paneles hoy. ¿Cuáles?</h3></div>
+ <div class="dcChoices">${routes10.map(([k,t])=>pill10('event10',k,t,k===case10)).join('')}</div></div>
+ <div class="dcPanels"><div>
+ <div class="dcEvidence"><p><b>ERP · Compras</b>20 paneles F4, revisión C.</p><p><b>Correo aceptado</b>10 hoy y 10 el viernes.</p><p><b>Plan · Capataz</b>A1 a A10 para montar.</p></div>
+ <div class="between"><b>Lista de planta · ${fixed?'v2':'v1'}</b><span>${10-result.missing.length} de 10 requeridos</span></div>
+ <div class="dcLoad">${shown.map(n=>`<span class="${n==='B1'?'dcBad':n==='A10'&&fixed?'dcFix':''}">${n}</span>`).join('')}</div>
+ <p>${result.missing.length?'Falta A10. B1 pertenece a otro frente.':fixed?'A10 reemplaza a B1. La corrección aún debe verificarse en obra.':'Las diez referencias coinciden.'} ${late?'La lista llegó después del cierre.':'Hora límite de cambio en planta · 15:00.'}</p>
+ ${wrong?'<div class="dcChoices dcReply" aria-label="Respuesta simulada">'+Object.entries(answers10).map(([k,t])=>pill10('reply10',k,t,k===reply10)).join('')+'</div>':''}
+ </div>
+ <aside aria-live="polite" class="${fixed||case10==='parcial'?'dcGood':''}"><div class="eyebrow">${state[0]} · ${state[2]}</div><h3>${state[1]}</h3><blockquote>${state[3]}</blockquote><p>${state[4]}</p></aside></div>
+ <small>Datos ficticios · Ningún envío real. Aquí el parcial ya se acordó. La demo anterior también prueba el caso de 20 exigibles hoy.</small></article>`
+}
+const wedge10={
+ acuerdo:'SourceDay ya permite acordar parciales. Solo avanzar si los pactos fuera del ERP generan falsas alarmas que el equipo aún debe conciliar.',
+ carga:'BETSY y Wollopit conectan montaje y logística. La prueba pendiente es conseguir que una planta externa corrija la lista a tiempo, con evidencia que bodega y capataz puedan verificar.',
+ descarga:'Ya existen agendas y cambios de cita. La posible diferencia es comprobar acceso, receptor y bomba antes del límite y recuperar una ventana viable confirmada por ambas partes.',
+ transito:'project44 ya reprograma por atraso. El valor adicional depende de poder liberar una grúa a tiempo con autorización de la obra.',
+ piso:'El inventario ya se registra. Probar si reconstruir la última custodia evita una búsqueda o un pedido duplicado mejor que un código y una zona fija.',
+ turno:'Brody ya confirma fechas y cuadrillas. Probar si resolver dos versiones incompatibles del mismo frente evita el viaje. Si basta una llamada, descartar.',
+ traspaso:'B2W ya reasigna recursos. Verificar si proteger la siguiente reserva de la obra que presta compensa el costo del traslado.',
+ reposicion:'Field Materials y Matrak ya tramitan incidencias. El margen está en mantener el caso abierto hasta que la pieza correcta vuelva a estar disponible en obra.',
+ cambio:'PlanOK ya gestiona versiones. La oportunidad depende de identificar órdenes pendientes afectadas y conseguir el acuse del instalador antes del montaje.',
+ credito:'El ERP ya controla la liberación. Solo habría valor si conectar al responsable y reconfirmar el despacho reduce una espera administrativa evitable.',
+ cobro:'Ya existen estados de pago digitales. Evaluar si es posible separar una objeción con respaldo suficiente y tramitar lo aceptado bajo ese contrato.'
+};
+const coverage10={D:'Documentado','~':'Relacionado','?':'Sin verificar',S:'Simulado',P:'Propuesto'};
+const demo10={acuerdo:'SPP',carga:'SSS',descarga:'PSP',transito:'PPP',piso:'PPP',turno:'SSP',traspaso:'PPP',reposicion:'PPP',cambio:'PPP',credito:'PPP',cobro:'PPP'};
+function cell10(key,t){
+ return `<td data-label="${t}"><span data-cover="${key}">${coverage10[key]}</span></td>`
+}
+function comparison10(id){
+ const m=matrix10[id],p=problemByKey(id);
+ const row=(title,status,desc,refs)=>`<tr><th scope="row">${title}</th>${[...status].map((s,i)=>cell10(s,m.steps[i])).join('')}<td>${desc}${refs?'<div class="rail">'+refs.map((k,i)=>action('ref:'+k,refs.length===1?'Ver fuente':'Fuente '+(i+1))).join('')+'</div>':''}</td></tr>`;
+ return `<table class="dcTable"><caption class="sr10">Comparación funcional · ${m.name}</caption><thead><tr><th>Solución</th>${m.steps.map(t=>'<th>'+t+'</th>').join('')}<th>Alcance y respaldo</th></tr></thead>
+ <tbody>${m.rows.map(r=>row(r.name,r.codes,r.note,r.refs)).join('')}
+ ${row('Dinamita · objetivo',demo10[id],flowData[id].task+' '+flowData[id].output)}</tbody></table>`
+}
+function benchView(){
+ const id=benchmark, m=matrix10[id],p=problemByKey(id),f=flowData[id],h=handoffs.find(x=>x.ids.includes(id));
+ const groups=[...handoffs,{title:'Fuera del piloto',ids:alternatives}];
+ return `<section class="dcView"><div class="between dcTitle"><div><div class="eyebrow">Diferenciación · 11 casos</div><h2>¿Qué resuelve ya el mercado?</h2></div>${canvasTabs()}</div>
+ <div class="dcCompare">
+ <nav class="panel dcPick" aria-label="Matrices por problema">${groups.map(x=>`<div><h4>${x.number?'Tramo '+x.number+' · ':''}${x.title}</h4>${x.ids.map(k=>pill10('matrix10',k,matrix10[k].name,k===id)).join('')}</div>`).join('')}</nav>
+ <div class="dcMatrix"><label class="dcMobilePick">Comparar por problema<select id="select10">${groups.map(x=>`<optgroup label="${x.title}">${x.ids.map(k=>`<option value="${k}" ${id===k?'selected':''}>${matrix10[k].name}</option>`).join('')}</optgroup>`).join('')}</select></label>
+ <div class="panel dcTableBox">
+ <div class="dcSummary"><div class="eyebrow">${h?h.roles:'Otra oportunidad'} · ${f.owner}</div><h3>${m.name}</h3><p>${f.statement}</p><div class="dcThesis"><b>Ventaja por demostrar</b> · ${wedge10[id]}</div></div>
+ <div class="dcLegend"><span data-cover="D">Documentado</span> Función publicada <span data-cover="~">Relacionado</span> Otro momento o alcance <span data-cover="?">Sin verificar</span> Evidencia insuficiente</div>
+ ${comparison10(id)}
+ <div class="dcNote">Cada celda se refiere al paso indicado. La ausencia de documentación deja la capacidad abierta. Dinamita muestra simulaciones o propuestas, sin integraciones operativas. Ninguna fila acredita resultados en terreno.</div>
+ </div>
+ <section class="panel dcProof"><div class="eyebrow">Hipótesis de ventaja · Sin validar</div><h3>${id==='carga'?'La comparación de códigos se resuelve con una regla. ¿Quién consigue el cambio?':m.steps[2]}</h3>
+ <p>${p.gap}</p>
+ <div class="dcProofGrid"><div><b>Prueba frente al software actual</b><p>${p.test}</p></div><div><b>Medir</b><p>${p.metric}</p></div><div><b>Descartar si…</b><p>${p.kill}</p></div></div>
+ <div class="rail"><a href="#problemas/${id}/prueba">Guía de validación</a><a href="#top-3/${id}">Prioridad V9</a>${h?'<a href="#despacho/'+h.number+'">Ver tramo del flujo</a>':''}${action('export10','Descargar 11 matrices','button')}</div></section>
+ ${id==='carga'?'<div class="dcBoundary"><h3>Prueba decisiva para el piloto</h3><p>Dar a planta, al ERP configurado, a Brody o BorK y a Dinamita la misma orden, el mismo correo y el mismo plazo. Comparar también con una planilla y una llamada. Contar solo cambios confirmados en la lista antes del corte y verificados al recibir. Descontar falsos avisos y minutos de coordinación.</p><p>Una defensa futura podría venir de vincular códigos de distintos proveedores, revisiones, límites de cada planta y resultados verificados en obra con permiso de uso. Si el sistema existente ya lo resuelve, conviene integrarlo o abandonar ese alcance. Llamar o leer mensajes ya se ofrece.</p>'+sourceRow(['betsy','wollopit','bor','brodyPlan'])+'</div>':''}
+ </div></div></section>`
+}
+function matrixCsv(){
+ const rows=[['Problema','Usuario','Alternativa','Paso 1','Cobertura 1','Paso 2','Cobertura 2','Paso 3','Cobertura 3','Alcance','Referencias','Motivo de descarte']];
+ for(const [id,m] of Object.entries(matrix10)){
+  const f=flowData[id];
+  for(const r of [...m.rows,{name:'Dinamita',codes:demo10[id],note:f.task+' '+f.output,refs:[]}]){
+   rows.push([m.name,f.owner,r.name,...m.steps.flatMap((step,i)=>[step,coverage10[r.codes[i]]]),r.note,r.refs.map(k=>links[k][1]).join(' | '),problemByKey(id).kill]);
+  }
+ }
+ downloadTable(rows,'despacho-comparacion.csv');
+}
+const channelsData={
+ correo:['Gmail','Encontrar la promesa vigente','Compras → Bodega','OC-1847 · Rev. C. Confirmamos diez paneles hoy y los diez restantes el viernes.','Buscar solo el hilo autorizado de la orden, con remitente y fecha. Guardar el enlace a la aceptación y separar una propuesta posterior.','Con dos versiones contradictorias, pedir confirmación. El ERP conserva la orden.',['gmailApi','sourceAgent']],
+ chat:['WhatsApp','Resolver la diferencia por escrito','Bodega → Despachador','Hola, soy el asistente de bodega de Torre B. En la lista aparece B1. ¿Pueden cambiarla por A10 antes de las 15:00 y responder con la lista actualizada?','Canal empresarial individual habilitado. Aceptar texto o audio y mostrar la transcripción para corregir códigos. Pedir una lista con versión y hora.','Un “sí” sin referencia deja la corrección pendiente. Si el mensaje inicia la conversación, usar la plantilla aprobada que corresponda.',['eleWA','eleOut','bor']],
+ voz:['Llamada','Escalar una duda urgente','Agente de voz → Planta','Hola, soy el asistente de IA de la obra Torre B. ¿Tienes un minuto para revisar el despacho? Necesitamos el panel A diez en lugar del B uno. ¿Alcanzan a hacer el cambio antes de las tres?','Opción con ElevenLabs. Solo si hay tiempo de actuar, contacto autorizado y permiso para llamar por WhatsApp. Repetir los códigos y solicitar confirmación escrita.','Si rechazan el permiso, hay ruido o no se identifica al responsable, pasar a bodega. Medir si la llamada mejora el cierre frente al mensaje.',['eleWA','eleOut','brodyBuy']],
+ terreno:['Aviso de obra','Actualizar el compromiso del turno','Bodega → Capataz','Planta confirmó la lista v2 con A10. Quedan diez para el viernes. Antes de citar al equipo, falta verificar recepción, calidad y acceso.','Vincular la respuesta a frente, orden y versión. Mostrar al usuario fuente y hora. Conservar el historial de cambios y permitir detener o reabrir el caso.','Jefatura y subcontratista acuerdan la salida. Ningún mensaje genera por sí solo una recepción, un pago o la liberación del turno.',['lean','impera','botCl']]
+};
+function channelView(){
+ const [label,title,route,message,operation,limit,keys]=channelsData[channel10];
+ return `<section class="dcView"><div class="between dcTitle"><div><div class="eyebrow">Diseño de interacción · Caso ficticio</div><h2>Un compromiso, varios canales</h2></div>${canvasTabs()}</div>
+ <div class="panel dcTrial"><div class="between"><h3>OC-1847 · Frente A</h3><small>Simulación local · Sin conexiones, llamadas ni envíos</small></div>
+ <div class="dcChoices">${Object.entries(channelsData).map(([k,v])=>pill10('channel10',k,v[0],channel10===k)).join('')}</div>
+ <div class="dcPanels"><aside aria-live="polite"><div class="eyebrow">${route}</div><h3>${title}</h3><blockquote>${message}</blockquote><small>Ejemplo · ${label}</small></aside>
+ <div><h4>Qué haría el agente</h4><p>${operation}</p><h4>Dónde se detiene</h4><p>${limit}</p>${sourceRow(keys)}</div></div></div>
+ <section class="dcBoundary"><h3>Qué vale la pena construir primero</h3><p>Probar con una orden exportada, una lista de piezas y una conversación simulada. Una regla compara cantidades y códigos. El modelo interpreta mensajes, detecta ambigüedad y prepara la solicitud. Bodega revisa las acciones externas. Registrar evidencia y respuesta antes de actualizar el estado.</p><p>Agregar voz natural solo si reduce el tiempo hasta una respuesta válida. Comparar texto, audio y llamada con los mismos códigos difíciles, una negativa y un contacto sin permiso.</p><div class="rail"><a href="#despacho">Probar el flujo</a>${benchLink('carga')}</div></section></section>`
+}
+document.addEventListener('change',e=>{if(e.target.id==='select10')canvasAction('matrix10',e.target.value)});
+
+const routeNames={dispatch:'despacho',bench:'comparador',channels:'canales',top:'top-3',problems:'problemas',competition:'competencia',history:'historial',mentors:"mentores",solve:"propuesta",validate:"validacion",map:'mapa',compare:'intensidad',tech:'brechas',opp:'oportunidades',data:'data-sources'};
 function readHash(){
  const [path,id,scope]=location.hash.slice(1).split('/');
  view=Object.keys(routeNames).find(k=>routeNames[k]===path)||'map';
+ if(view==='dispatch')fromDispatch(id,scope,location.hash.split('/')[3]);
+ if(view==='bench')benchmark=Object.hasOwn(matrix10,id)?id:'carga';
+ if(view==='channels')channel10=Object.hasOwn(channelsData,id)?id:'correo';
  if(view==='top')topRoute(id,scope,location.hash.split('/')[3]);
  if(view==='problems')problemRoute(id,scope,location.hash.split('/')[3]);
  if(view==='competition')marketGroup=Object.hasOwn(marketGroups,id)?id:'all';
@@ -2637,13 +2928,14 @@ function readHash(){
 window.addEventListener('hashchange',()=>{close();readHash();render();window.scrollTo(0,0)});
 
 function render(){
- const hash='#'+routeNames[view]+(view==='top'?'/'+topPick+'/'+juryStage+(juryOnly?'/pauta':''):view==='problems'?'/'+problemKey+'/'+problemMode+(against?'/'+against:''):view==='competition'&&marketGroup!=='all'?'/'+marketGroup:view==='history'?'/'+selectedRelease.id:view==='data'&&sourceVersion?'/'+sourceVersion:view==='mentors'?(mentorFocus?'/'+mentorFocus.key:mentorArea==='all'?'':'/'+mentorArea):view==='solve'?'/'+demoKey(solution)+(scenario?'/'+scenario:''):view==='validate'?(segment==='all'?'':'/'+segment):view==='opp'&&(pick!=='sync'||strict)?'/'+pick+(strict?'/frecuencia':''):view==='map'&&byScore?'/'+chosen+'/prioridad':view==='tech'||(view==='map'&&chosen!=='sync')?'/'+chosen:'');
+ const hash='#'+routeNames[view]+(view==='dispatch'?'/'+handoffs[lane].number+'/'+case10+'/'+reply10:view==='bench'?'/'+benchmark:view==='channels'?'/'+channel10:view==='top'?'/'+topPick+'/'+juryStage+(juryOnly?'/pauta':''):view==='problems'?'/'+problemKey+'/'+problemMode+(against?'/'+against:''):view==='competition'&&marketGroup!=='all'?'/'+marketGroup:view==='history'?'/'+selectedRelease.id:view==='data'&&sourceVersion?'/'+sourceVersion:view==='mentors'?(mentorFocus?'/'+mentorFocus.key:mentorArea==='all'?'':'/'+mentorArea):view==='solve'?'/'+demoKey(solution)+(scenario?'/'+scenario:''):view==='validate'?(segment==='all'?'':'/'+segment):view==='opp'&&(pick!=='sync'||strict)?'/'+pick+(strict?'/frecuencia':''):view==='map'&&byScore?'/'+chosen+'/prioridad':view==='tech'||(view==='map'&&chosen!=='sync')?'/'+chosen:'');
  if(location.hash!==hash){if(location.hash&&location.hash.split('/')[0]!==hash.split('/')[0])history.pushState(null,'',hash);else history.replaceState(null,'',hash)}
- $('#bets').parentElement.hidden=['data','opp','solve','validate','mentors','history','competition','problems','top'].includes(view);
+ $('#bets').parentElement.hidden=['data','opp','solve','validate','mentors','history','competition','problems','top','dispatch','bench','channels'].includes(view);
 
- document.querySelectorAll('.tabs button,#historyLink,#problemsLink,#topLink').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go==='view:'+view)));
- document.title=({top:'Top 3 del Track 3',problems:'Matriz de problemas','competition':'Competencia','history':'Historial de la base de conocimiento','mentors':mentorFocus?.name||'Guía de mentores','solve':'Propuesta de solución','validate':'Validación','opp':'Oportunidades','data':'Data sources','map':'Mapa de dolores','tech':'Brechas de IA','compare':'Intensidad'})[view]+' · Equipo Dinamita';
- $('#content').innerHTML=view==='top'?topView():view==='problems'?problemsView():view==='competition'?competitorView():view==='history'?historyView():view==='mentors'?mentorView():view==='solve'?solutionView():view==='validate'?validationView():view==='data'?dataView():view==='opp'?opportunities():view==='compare'?compareView()+contrast(false):mapView(view==='tech')+(view==='tech'?contrast(true)+techTable():'');
+ document.querySelectorAll('.tabs button,#historyLink,#problemsLink,#topLink,#dispatchLink').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go==='view:'+view)));
+ if(view==='bench'||view==='channels')$('#dispatchLink').setAttribute('aria-pressed','true');
+ document.title=({dispatch:'Despacho y montaje',bench:'Comparador de software',channels:'Canales del agente',top:'Top 3 del Track 3',problems:'Matriz de problemas','competition':'Competencia','history':'Historial de la base de conocimiento','mentors':mentorFocus?.name||'Guía de mentores','solve':'Propuesta de solución','validate':'Validación','opp':'Oportunidades','data':'Data sources','map':'Mapa de dolores','tech':'Brechas de IA','compare':'Intensidad'})[view]+' · Equipo Dinamita';
+ $('#content').innerHTML=view==='dispatch'?dispatchView():view==='bench'?benchView():view==='channels'?channelView():view==='top'?topView():view==='problems'?problemsView():view==='competition'?competitorView():view==='history'?historyView():view==='mentors'?mentorView():view==='solve'?solutionView():view==='validate'?validationView():view==='data'?dataView():view==='opp'?opportunities():view==='compare'?compareView()+contrast(false):mapView(view==='tech')+(view==='tech'?contrast(true)+techTable():'');
  if(view==='mentors')mentorResults();
  if(view==='data')dataRows();
  const g=$('#network');if(g&&g.clientWidth<680){const k=chosen==='permit'?204:chosen==='ownercare'?805:chosen==='job'?617:chosen==='design'?335:chosen==='crew'?452:chosen==='inside'?380:255;g.scrollLeft=k*g.scrollWidth/1004-g.clientWidth/2}
@@ -2655,7 +2947,7 @@ function select(k,mode){
 }
 function go(code){
  const [a,k]=code.split(':');
- if(topAction(a,k)||problemAction(code)||demoAction(code))return;
+ if(canvasAction(a,k)||topAction(a,k)||problemAction(code)||demoAction(code))return;
  if(a==='competitor'){marketGroup=k;render();$('.segments [aria-pressed=true]').focus({preventScroll:true});return}
  if(a==='scenario'){close();view='solve';solution='sync';resetDemo(Number(k));render();window.scrollTo(0,0);return}
  if(a==='portrait'){
@@ -2698,7 +2990,7 @@ function go(code){
  if(a==='case')return example(Number(k)||0);
  if(a==='zoom')return openBox('Mapa ampliado',issues[chosen].name,'<div class="graph">'+scene(view==='tech')+'</div>',true);
  close();
- if(a==='view'){if(k==='top')topRoute();if(k==='competition')marketGroup='all';if(k==='history')selectedRelease=latestRelease;if(k==='data'){sourceVersion='';searchText='';sourceFilter='';sortYear=0}if(k==='mentors')mentorRoute();if(k==='solve'&&view!=='solve'){solution=(((view==='opp'?pick:chosen)==='crew')?'crew':'sync');resetDemo()} if(k==='validate')segment='all';if(view==='map'&&byScore&&k==='opp'){strict=false;pick=review[chosen]?chosen:'sync'}view=k;render();window.scrollTo(0,0);return}
+ if(a==='view'){if(k==='bench'&&view==='dispatch')benchmark=handoffs[lane].ids[0];if(k==='top')topRoute();if(k==='competition')marketGroup='all';if(k==='history')selectedRelease=latestRelease;if(k==='data'){sourceVersion='';searchText='';sourceFilter='';sortYear=0}if(k==='mentors')mentorRoute();if(k==='solve'&&view!=='solve'){solution=(((view==='opp'?pick:chosen)==='crew')?'crew':'sync');resetDemo()} if(k==='validate')segment='all';if(view==='map'&&byScore&&k==='opp'){strict=false;pick=review[chosen]?chosen:'sync'}view=k;render();window.scrollTo(0,0);return}
  if(a==='severity'){severity=Number(k);render();$('#content [data-go="severity:'+k+'"]').focus({preventScroll:true});return}
  if(a==='prev'||a==='next'){select(ids[(ids.indexOf(chosen)+(a==='next'?1:-1)+ids.length)%ids.length]);$('#detail [data-go="'+a+'"]').focus({preventScroll:true});return}
  if(a==='market')return select(k,'tech');if(a==='locate'){byScore=false;return select(k,'map')}

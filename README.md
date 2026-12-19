@@ -2,6 +2,8 @@
 
 Track 3 · Agentes para la cadena de valor · Chile
 
+**V10 · [¿Podemos montar mañana?](https://mapa-dinamita-cchc.vercel.app/#despacho)** La pizarra reúne entrega, disponibilidad y movilización en un solo flujo. El [comparador](https://mapa-dinamita-cchc.vercel.app/#comparador/carga) contiene 11 matrices y permite exportar la cobertura y sus fuentes. La vista [Canales y voz](https://mapa-dinamita-cchc.vercel.app/#canales) usa mensajes ficticios. [Encargo de segunda revisión](docs/evidencia/revision-fable.md).
+
 **V9 · [Top 3 del Track 3](https://mapa-dinamita-cchc.vercel.app/#top-3).** Once casos en cinco grupos. La vista separa preselección y final según las bases v4 del 17 de diciembre, págs. 9–10 y 16. El modo combinado usa 60% pauta estimada, 20% dolor y 20% brecha. Las notas son estimaciones internas. El análisis y los datos de entrada por responsable se encuentran en `flowData`.
 
 **V8 · Decisión abierta.** [Comparar once problemas en la web local](docs/problemas.html) o [leer la guía de investigación](docs/evidencia/decision-problemas.md). La vista Problemas permite contrastar dos flujos, revisar su cobertura comercial y descargar la guía de validación con las respuestas de la sesión.

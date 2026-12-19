@@ -40,13 +40,13 @@ test('Cada referencia tiene una versión, metadatos y enlaces válidos a la matr
   assert.deepEqual(result.ids,result.meta);
   assert.deepEqual(result.invalid,[]);
   assert.deepEqual(result.scores,[85,75]);
-  assert.equal(result.sources,69);
+  assert.equal(result.sources,71);
 });
 
 test('Navegación sin desborde, fichas, comparación e historial',async()=>{
   for (const width of [320,390,768,1024,1366,1536]){
     await page.setViewportSize({width,height:900});
-    for (const tab of ['problems','map','compare','tech','opp','competition','data','validate','mentors','solve','history']){
+    for (const tab of ['top','problems','map','compare','tech','opp','competition','data','validate','mentors','solve','history']){
       await click('view:'+tab);
       assert.equal(await button('view:'+tab).getAttribute('aria-pressed'),'true');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width,tab+' '+width);
@@ -57,7 +57,7 @@ test('Navegación sin desborde, fichas, comparación e historial',async()=>{
       if(tab==='competition') assert.equal(await page.locator('.rivals article').count(),11);
     }
   }
-  for (const [idx,n] of [22,10,6,2,2,9,1,17].entries()){
+  for (const [idx,n] of [22,10,6,2,2,9,1,17,2].entries()){
     const hash='v'+(idx+1);
     await page.locator('.kbEntry[href="#historial/'+hash+'"]').click();
     await page.waitForSelector('.kbEntry[href="#historial/'+hash+'"][aria-current]');
@@ -166,4 +166,50 @@ test('Las fichas de fuentes permiten volver al flujo o al contraste comercial',a
   await click('fromSource:transito:flujo');
   assert.match(page.url(),/#problemas\/transito\/flujo$/);
   assert.match(await content('.pCase'),/70%/);
+});
+
+test('Top 3 del Track 3, pesos, cobertura y cambio de orden por etapa y lectura',async()=>{
+  await page.goto(base+'#top-3');
+  const result=await page.evaluate(()=>({
+    groups:Object.keys(flowGroups).length,
+    invalid:problems.filter(p=>{
+      const v=flowData[p.id];
+      return !v||!v.owner||!v.output||!v.task||!v.inputs.length||!flowGroups[v.group]||
+        v.path.some(k=>!nodes[k])||[v.seleccion,v.final].some(a=>a.length!==4)||
+        [v.gap,v.pain,...v.seleccion,...v.final].some(n=>n<1||n>7);
+    }),
+    weights:juryWeights,
+    totals:rankedFlows().slice(0,3).map(x=>[x.id,x.points])
+  }));
+  assert.deepEqual(result,{groups:5,invalid:[],weights:[25,30,25,20],totals:[['carga',80],['descarga',73],['turno',70]]});
+  assert.equal(await page.locator('.flowGroup').count(),5);
+  assert.equal(await page.locator('#allRanks button.rankRow').count(),11);
+  await click('juryMode:pauta');
+  await click('juryStage:final');
+  assert.match(await content('.topCards .rankCard:nth-child(2)'),/Cuadrilla/);
+  await page.locator('#allRanks [data-go="rankCase:reposicion"]').click();
+  await page.reload();
+  assert.match(await content('#decisionCase'),/Demo funcional/);
+  assert.match(await content('#decisionCase'),/repuesto/);
+  assert.equal((await download('rankFile')).split('\r\n').length,12);
+  await click('rankMethod');
+  assert.match(await content('dialog'),/Preselección/);
+  await click('close');
+  await click('view:top');
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:840});
+    for(const id of await page.evaluate(()=>Object.keys(flowData))){
+      await page.locator('#allRanks [data-go="rankCase:'+id+'"]').click();
+      assert.equal(await page.locator('.ioPath > div').count(),3);
+      assert.ok(await page.locator('.flowNodes button').count()>=3);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('.rBody,.rankCard,.rBars,.rankRow,.flowNodes,.panel')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.className)),[],id+' '+width);
+    }
+  }
+  for(const [key,route] of [['carga','despacho'],['turno','cuadrilla'],['descarga','despacho/4']]){
+    await page.goto(base+'#top-3/'+key+'/seleccion');
+    await page.locator('#decisionCase a.accent').click();
+    await page.waitForSelector('.outcome');
+    assert.ok(page.url().endsWith('#propuesta/'+route));
+  }
 });

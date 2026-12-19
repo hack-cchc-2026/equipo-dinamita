@@ -329,3 +329,28 @@ test('Los enlaces de ventaja abren la matriz correcta y conservan la pauta',asyn
   await click('view:top');
   assert.doesNotMatch(page.url(),/moat/);
 });
+
+test('Los doce problemas tienen un pitch propio, exportable y listo para copiar',async()=>{
+  await page.goto(base+'#top-4/procurement');
+  await page.waitForSelector('#decisionCase .casePitch');
+  const pitches=await page.evaluate(()=>Object.fromEntries(problems.map(p=>[p.id,flowData[p.id].pitch])));
+  assert.equal(new Set(Object.values(pitches)).size,12);
+  const csv=await download('rankFile');
+  for(const [id,text] of Object.entries(pitches)){
+    assert.ok(text.split(' ').length<=55);
+    assert.ok(csv.includes(text));
+    await page.locator('#allRanks [data-go="rankCase:'+id+'"]').click();
+    assert.equal(await content('#decisionCase blockquote'),text);
+  }
+  // Avoid changing the system clipboard during testing.
+  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>window.testPitch=text}}));
+  await page.goto(base+'#problemas/descarga/flujo/procurement');
+  await page.waitForSelector('.pDual .casePitch');
+  assert.deepEqual(await page.locator('.pDual blockquote').allTextContents(),[pitches.descarga,pitches.procurement]);
+  await page.locator('[data-copy-pitch="procurement"]').click();
+  assert.equal(await page.evaluate(()=>window.testPitch),pitches.procurement);
+  await page.evaluate(()=>delete navigator.clipboard);
+  await page.goto(base+'#comparador/carga');
+  await page.waitForSelector('.dcSummary .casePitch');
+  assert.equal(await content('.dcSummary blockquote'),pitches.carga);
+});

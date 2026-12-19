@@ -544,6 +544,12 @@ header .brand svg{display:none}header .brand{font-size:12px;gap:4px}header .bran
 .m11 .rail a{margin-left:auto}
 @media(max-width:820px){.m11nav a{font-size:13px;padding:9px}.m11 table tr{padding:8px 6px}.m11 table td::before{padding:0;min-width:0;width:100%}}
 
+.casePitch{background:linear-gradient(115deg,#1c3335,#1a262f);border:1px solid #365057;border-left:3px solid var(--mint);border-radius:12px;padding:14px 18px;min-width:0}
+.casePitch .eyebrow{color:var(--mint);letter-spacing:.08em}
+.casePitch .linkBtn{font-size:13px;color:var(--mint);display:inline-flex;align-items:center;gap:6px}
+.casePitch blockquote{font-size:16px;line-height:1.54;color:#e8f1f4;margin:8px 0 0;text-wrap:pretty}
+.pDual .casePitch{padding:12px}.pDual .casePitch blockquote{font-size:14px}
+.dcSummary .casePitch{margin:12px 0}
 </style>
 </head>
 <body>
@@ -1405,6 +1411,7 @@ function procBrief(){
  <h3>Planchas de yeso-cartón</h3>
  ${[['Pedido original','120 · jueves','mint',100],['Oferta del proveedor','60 · viernes','hot',50],['Mínimo para empezar','60 · jueves','gold',50]].map(([label,n,c,v])=>`<div class="p11bar" style="--ink:var(--${c})"><div class="between"><span>${label}</span><b>${n}</b></div><div><i style="width:${v}%"></i></div></div>`).join('')}
  <div class="p11deadline"><b>Miércoles · 16:00</b>Última hora para cambiar el turno. El material ofrecido llegaría un día tarde.</div></div></div>
+ ${casePitch("procurement")}
  <div class="p11steps">${[['01','Administrador','Comparte el pedido','Reenvía una orden o un mensaje con material, proveedor, obra y fecha.'],['02','Capataz y bodega','Definen el mínimo','Confirman stock utilizable, cantidad que falta y hasta cuándo pueden esperar.'],['03','Agente y proveedor','Buscan un acuerdo','Piden cantidad y horario para cada entrega. Si la obra cambia, también avisan al proveedor.'],['04','Administrador','Decide el turno','Aprueba el acuerdo o reorganiza el trabajo. Bodega verifica lo recibido después.']].map(([i,who,t,d])=>`<article><small>${i} · ${who}</small><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
  <div class="p11cols"><article class="panel"><h3>¿Para qué pyme?</h3><p>Una obra con varios proveedores donde la misma persona compra y organiza el trabajo. Puede usar ERP, correo o mensajería. La gerencia sería quien contrata el servicio.</p><a href="#validacion/pyme">Validar con tres roles ↗</a></article>
  <article class="panel"><h3>¿Qué queda fuera del piloto?</h3><p>Buscar precios, emitir nuevas órdenes, sustituir productos y administrar inventario. Empezamos con materiales ya pedidos y proveedores conocidos.</p><a href="${procBase}/mercado">¿Qué ofrecen otros agentes? ↗</a></article></div>`
@@ -2369,6 +2376,26 @@ function problemAction(code){
  }
  return true;
 }
+function casePitch(id){
+ return `<section class="casePitch" aria-label="Pitch de ${flowData[id].name}">
+ <div class="between"><span class="eyebrow">Pitch · 20 segundos</span>
+ <button class="linkBtn" data-copy-pitch="${id}" aria-live="polite"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>Copiar pitch</button></div>
+ <blockquote>${esc(flowData[id].pitch)}</blockquote></section>`
+}
+document.addEventListener('click',async event=>{
+ const button=event.target.closest('[data-copy-pitch]');
+ if(!button||button.disabled)return;
+ const label=button.innerHTML;
+ button.disabled=true;
+ try{
+  await navigator.clipboard.writeText(flowData[button.dataset.copyPitch].pitch);
+  button.textContent='Copiado ✓';
+ }catch{
+  window.getSelection().selectAllChildren(button.closest('.casePitch').querySelector('blockquote'));
+  button.textContent='Texto seleccionado · usa Copiar';
+ }
+ setTimeout(()=>{button.innerHTML=label;button.disabled=false},2400);
+});
 function problemDetail(p){
  const block=(label,copy,cls='')=>`<div class="pBlock ${cls}"><h4>${label}</h4><p>${copy}</p></div>`;
  const refs=keys=>`<div class="rail refs">${keys.map(k=>'<button class="sourceTag" data-go="ref:'+k+'">'+links[k][0]+icon('right')+'</button>').join('')}</div>`;
@@ -2380,7 +2407,7 @@ function problemDetail(p){
  block('Qué podría aportar un agente',p.gap,'pFocus')+block('Cuándo dejarlo pasar',p.kill,'pRisk'),
  prueba:()=>block('Preguntar a '+p.who.toLowerCase(),p.ask,'pFocus')+block('Reconstruir con evidencia',p.test)+block('Qué medir',p.metric)+block('Descartar si ocurre esto',p.kill,'pRisk')+assessment(p)
  };
- return `<section class="pCase"><div class="eyebrow">${flowData[p.id].group}</div><h3>${p.title}</h3><a class="linkBtn" href="#top-4/${p.id}">Ver prioridad y responsable ↗</a><p class="caption">Dato decisivo · ${p.input}</p>${modes[problemMode]()}
+ return `<section class="pCase"><div class="eyebrow">${flowData[p.id].group}</div><h3>${p.title}</h3>${casePitch(p.id)}<a class="linkBtn" href="#top-4/${p.id}">Ver prioridad y responsable ↗</a><p class="caption">Dato decisivo · ${p.input}</p>${modes[problemMode]()}
  ${benchLink(p.id,"Matriz de competencia")}<div class="between rule">${action('locate:'+p.issue,'Ubicar en la cadena')}${['carga','turno'].includes(p.id)?action('solution:'+(p.id==='turno'?'crew':'sync'),'Simular caso'):''}</div></section>`;
 }
 function problemsView(){
@@ -2437,6 +2464,7 @@ const flowData={
   "crew"
  ],
  "statement": "Una pyme compra 120 planchas para el jueves. El proveedor ofrece la mitad el viernes. ¿Hay margen para salvar el turno?",
+  "pitch": "Una pyme pidió 120 planchas para el jueves. Le ofrecen 60 para el viernes. Antes de las cuatro, el administrador debe decidir si mantiene la cuadrilla. Nuestro agente pregunta al capataz con cuánto puede partir y negocia con el proveedor una entrega que el administrador pueda aprobar.",
  "inputs": [
   "Administrador · mensaje, orden y contacto",
   "Capataz y bodega · mínimo útil, stock y hora límite",
@@ -2474,6 +2502,7 @@ const flowData={
    "store"
   ],
   "statement": "Se reclaman diez unidades que ya estaban pactadas para otro día. El último mensaje puede ser una propuesta pendiente.",
+  "pitch": "Compras pidió 20 unidades y hoy llegaron 10. ¿Faltan diez o se acordaron dos viajes? Nuestro agente revisa la orden y los mensajes, pide confirmación a ambas partes y le dice a bodega cuánto debe recibir hoy y qué queda pendiente.",
   "inputs": [
    "Compras · orden del ERP y saldo",
    "Proveedor · correo con fechas y cantidades",
@@ -2512,6 +2541,7 @@ const flowData={
   "crew"
  ],
  "statement": "Llegan diez piezas, pero una corresponde a otro frente. La cuadrilla necesita A1 a A10 y la planta preparó B1 en lugar de A10.",
+  "pitch": "Hay diez paneles en el camión, pero uno es de otro piso. Si bodega se entera al descargar, la cuadrilla podría perder el turno. Nuestro agente compara la carga con la lista de montaje y pide a planta que confirme el cambio antes de salir.",
  "inputs": [
   "Compras · orden y último acuerdo por correo",
   "Jefe de terreno · lista mínima por frente",
@@ -2549,6 +2579,7 @@ const flowData={
    "co"
   ],
   "statement": "Un viaje atrasado mantiene una grúa reservada aunque podría usarse en otro frente.",
+  "pitch": "Un camión viene atrasado y la grúa lo espera mientras otra cuadrilla la necesita. Nuestro agente confirma la hora de llegada con el transportista y propone al coordinador de recepción cuándo liberar la grúa sin perder la descarga.",
   "inputs": [
    "Transportista · última posición y hora estimada",
    "Bodega · ventana de recepción",
@@ -2586,6 +2617,7 @@ const flowData={
    "prov"
   ],
   "statement": "La obra perdió acceso, espacio o bomba. Si nadie avisa antes del límite, planta envía el camión a esperar.",
+  "pitch": "La planta tiene el camión listo, pero la obra perdió el acceso para descargar. Nuestro agente consulta al jefe de terreno y busca otro horario con la planta antes de que salga el camión. Si falta una confirmación, avisa quién debe responder.",
   "inputs": [
    "Bodega · espacio y receptor por mensaje",
    "Jefe de terreno · estado del acceso y bomba",
@@ -2623,6 +2655,7 @@ const flowData={
    "crew"
   ],
   "statement": "La guía se firmó, pero al pie del frente falta una pieza o está dañada. Buscarla o volver a comprarla consume el turno.",
+  "pitch": "La guía está firmada, pero al instalador le falta una pieza. ¿Quedó en bodega, cambió de piso o llegó dañada? Nuestro agente sigue los registros de entrega y consulta a quien la recibió para que bodega sepa dónde buscar o cuándo pedir una reposición.",
   "inputs": [
    "Receptor · guía y foto",
    "Bodeguero · movimientos y reservas",
@@ -2661,6 +2694,7 @@ const flowData={
    "crew"
   ],
   "statement": "La cuadrilla externa está por salir y el frente sigue ocupado o con calidad pendiente. Viajar puede hacer perder el turno.",
+  "pitch": "Cuatro instaladores están por salir. El material llegó, pero otro equipo sigue trabajando en el mismo lugar. Nuestro agente contrasta lo que informan bodega y terreno y propone otro turno para que el jefe de obra y el capataz decidan antes del viaje.",
   "inputs": [
    "Bodega · reserva y ubicación",
    "Inspector · liberación de calidad",
@@ -2697,6 +2731,7 @@ const flowData={
    "carrier"
   ],
   "statement": "La obra A pide una pieza que B tiene reservada. Un traslado urgente puede mover el atraso de una obra a otra.",
+  "pitch": "Una obra necesita una pieza urgente. La obra vecina la tiene, pero podría necesitarla mañana. Nuestro agente revisa ambas programaciones, el costo del traslado y la fecha de devolución. Los dos jefes pueden decidir si el préstamo resuelve el atraso o solo lo traslada.",
   "inputs": [
    "Jefe A · necesidad y plazo",
    "Jefe B · reserva y próximo uso",
@@ -2735,6 +2770,7 @@ const flowData={
    "prov"
   ],
   "statement": "La alternativa aprobada no llega a compras y se instala una especificación anterior.",
+  "pitch": "Oficina técnica aprobó un cambio de material, pero compras y el instalador todavía usan el plano anterior. Nuestro agente identifica los pedidos afectados y pide a ambos confirmar la versión vigente antes de comprar o instalar algo que luego haya que reemplazar.",
   "inputs": [
    "Proyectista · plano vigente",
    "Proveedor · ficha alternativa",
@@ -2773,6 +2809,7 @@ const flowData={
    "co"
   ],
   "statement": "El proveedor marca el caso como resuelto al despachar. Terreno sigue esperando un repuesto que sirva.",
+  "pitch": "El proveedor cerró el reclamo al enviar el repuesto. La cuadrilla sigue parada porque nadie sabe si la pieza sirve. Nuestro agente verifica la referencia con calidad y mantiene a compras al tanto hasta que terreno confirme que puede volver a trabajar.",
   "inputs": [
    "Bodega · guía y foto del daño",
    "Proveedor · promesa y nueva guía",
@@ -2809,6 +2846,7 @@ const flowData={
    "co"
   ],
   "statement": "El proveedor detuvo la orden por una condición comercial y la obra sigue esperando transporte.",
+  "pitch": "En obra esperan un camión que todavía no puede salir. El proveedor retuvo el pedido por una condición de crédito. Nuestro agente deriva el antecedente faltante al responsable y, cuando crédito autoriza la salida, pide a planta una fecha que la obra pueda usar.",
   "inputs": [
    "Proveedor · categoría del bloqueo",
    "Finanzas · estado autorizado",
@@ -2849,6 +2887,7 @@ const flowData={
    "dev"
   ],
   "statement": "Una cantidad observada frena un expediente completo. Nadie distingue qué se puede tramitar por separado.",
+  "pitch": "El mandante cuestiona una cantidad y se frena todo el estado de pago. Nuestro agente cruza cada partida con sus respaldos y pide solo lo que falta. Así el administrador puede solicitar al mandante que tramite lo conforme por separado, si el contrato lo permite.",
   "inputs": [
    "Subcontratista · avance y cobro",
    "Inspección · acta observada",
@@ -2903,8 +2942,8 @@ function topAction(a,k){
  if(a==='rankMethod'){rankMethod();return true}
  if(a==='rankList'){$('#allRanks').scrollIntoView();return true}
  if(a==='rankFile'){
-  downloadTable([['Familia','Problema','Usuario objetivo','Señal','Etapa',...juryNames[juryStage],'Potencial según pauta','Dolor','Brecha',juryOnly?'Solo pauta / 100':'Prioridad interna / 100','Datos de origen','Resultado','Condición de descarte'],
-   ...rankedFlows().map(x=>[x.group,x.name,x.owner,problemByKey(x.id).signal,juryStage,...x.ratings,x.jury.toFixed(2),x.pain,x.gap,x.points,x.inputs.join(' / '),x.output,problemByKey(x.id).kill])],'prioridad-'+juryStage+'.csv');
+  downloadTable([['Familia','Problema','Pitch breve','Usuario objetivo','Señal','Etapa',...juryNames[juryStage],'Potencial según pauta','Dolor','Brecha',juryOnly?'Solo pauta / 100':'Prioridad interna / 100','Datos de origen','Resultado','Condición de descarte'],
+   ...rankedFlows().map(x=>[x.group,x.name,x.pitch,x.owner,problemByKey(x.id).signal,juryStage,...x.ratings,x.jury.toFixed(2),x.pain,x.gap,x.points,x.inputs.join(' / '),x.output,problemByKey(x.id).kill])],'prioridad-'+juryStage+'.csv');
   return true;
  }
  showingMoat=false;
@@ -3021,7 +3060,7 @@ function rankSection(v,pos){
  const p=problemByKey(v.id),demo={procurement:'procurement/demo',carga:'despacho',turno:'cuadrilla',descarga:'despacho/4'}[v.id];
  return `<article id="decisionCase" tabindex="-1" class="panel">
  <div class="between rTitle"><div><div class="eyebrow">#${pos} de 12 · ${v.group}</div><h2>${v.name}</h2></div><button class="linkBtn" data-go="moat">Ver matriz de ventaja competitiva ↓</button></div>
- <div class="rBody"><div><p class="rProblem">${v.statement}</p>${flowBrief(v)}
+ <div class="rBody"><div>${casePitch(v.id)}${flowBrief(v)}
  <details class="rankGuard"><summary>Control humano, integración y métrica</summary>
  <p>Para el piloto, cargar los antecedentes indicados con fecha, versión e identificador de obra. El usuario responsable debe poder corregir la fuente, detener la solicitud y reabrirla. Registrar motivo, hora y autorización. Sin respuesta, mantener pendiente y escalar.</p>
  <p><b>Qué medir</b> · ${p.metric}</p></details>
@@ -3267,7 +3306,7 @@ function benchView(){
  <nav class="panel dcPick" aria-label="Matrices por problema">${groups.map(x=>`<div><h4>${x.number?'Tramo '+x.number+' · ':''}${x.title}</h4>${x.ids.map(k=>pill10('matrix10',k,matrix10[k].name,k===id)).join('')}</div>`).join('')}</nav>
  <div class="dcMatrix"><label class="dcMobilePick">Comparar por problema<select id="select10">${groups.map(x=>`<optgroup label="${x.title}">${x.ids.map(k=>`<option value="${k}" ${id===k?'selected':''}>${matrix10[k].name}</option>`).join('')}</optgroup>`).join('')}</select></label>
  <div class="panel dcTableBox">
- <div class="dcSummary"><div class="eyebrow">${h?h.roles:'Otra oportunidad'} · ${f.owner}</div><h3>${m.name}</h3><p>${f.statement}</p><div class="dcThesis"><b>Ventaja por demostrar</b> · ${wedge10[id]}</div></div>
+ <div class="dcSummary"><div class="eyebrow">${h?h.roles:'Otra oportunidad'} · ${f.owner}</div><h3>${m.name}</h3>${casePitch(id)}<div class="dcThesis"><b>Ventaja por demostrar</b> · ${wedge10[id]}</div></div>
  <div class="dcLegend"><span data-cover="D">Documentado</span> Función publicada <span data-cover="~">Relacionado</span> Otro momento o alcance <span data-cover="?">Sin verificar</span> Evidencia insuficiente</div>
  ${comparison10(id)}
  <div class="dcNote">Cada celda se refiere al paso indicado. La ausencia de documentación deja la capacidad abierta. Dinamita muestra simulaciones o propuestas, sin integraciones operativas. Ninguna fila acredita resultados en terreno.</div>

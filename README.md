@@ -1,30 +1,15 @@
-# Equipo Dinamita · Hack CChC 2026
+# Equipo Dinamita 🧨
+Hack 2026 CChC · Track 3 · Agentes para la cadena de valor
 
-Track 3 · Agentes para la cadena de valor · Chile
+## Acta de la reunión de obra
 
-**¿Qué puede montar mañana la obra con los diez paneles que ofrece el proveedor?** La simulación contrasta una orden de 20, el último acuerdo de entrega y las piezas que requiere terreno. El jefe de bodega puede solicitar un cambio y revisar qué respondió planta.
+- 08:00 — Llegó el café.
+- 08:05 — Llegaron diez cucharitas.
+- 08:10 — Descubrimos que las tazas vienen el viernes.
+- 08:11 — Se solicita cambio de carga antes de que salga el camión.
 
-[Abrir el mapa](https://mapa-dinamita-cchc.vercel.app/) · [Probar Despacho](https://mapa-dinamita-cchc.vercel.app/#propuesta/despacho) · [Comparar productos](https://mapa-dinamita-cchc.vercel.app/#competencia) · [Consultar el historial](https://mapa-dinamita-cchc.vercel.app/#historial)
+**Acuerdo del día** — Contar hasta diez es fácil. Lo difícil es que lleguen las diez cosas que sirven juntas.
 
-![Mapa de dolores de la cadena de valor](docs/mapa-cadena-preview.png)
+[Probar Despacho](https://mapa-dinamita-cchc.vercel.app/#propuesta/despacho) · [Abrir el mapa](https://mapa-dinamita-cchc.vercel.app/)
 
-## Base de conocimiento
-
-- [Caso de despacho parcial y prueba para el jurado](docs/evidencia/cristobal-02-despacho.md)
-- [Competencia y cálculo de prioridad](docs/evidencia/competencia-despacho.md)
-- [Diagnóstico inicial](docs/dolores-y-agentes.md) y [nueve informes](docs/informes-cadena-de-valor.md)
-- [Catálogo de fuentes con exportación CSV](https://mapa-dinamita-cchc.vercel.app/#data-sources)
-
-La web usa escenarios y respuestas simulados. No se conecta a un ERP, no envía mensajes y no ejecuta cambios externos. Las fuentes comerciales documentan funciones anunciadas. Las tres conversaciones corresponden a dos mentores. Los indicadores de la encuesta no son tasas de fallas por viaje.
-
-## Desarrollo
-
-Trabajamos en `dev`. La rama `main` contiene la versión de producción. Para probar sin instalar dependencias, abrir [el HTML autónomo](docs/mapa-cadena-de-valor.html) o ejecutar `python3 -m http.server 8000 --directory docs` y visitar [el mapa local](http://localhost:8000/mapa-cadena-de-valor.html).
-
-El HTML incluye estilos, datos, componentes y rutas con fragmentos para que una copia funcione sin conexión. Las fuentes externas requieren internet. Para incorporar evidencia, agregar la ficha y sus vinculaciones en `fieldAndMarket`, registrar su identificador una sola vez al final de `releases` y documentar la decisión y la prueba pendiente. Mantener los cortes anteriores. Si cambia la priorización, revisar `review`, el guion, el ejemplo de cálculo y las pruebas.
-
-## Pruebas y publicación
-
-Con Node.js 20 o superior y Google Chrome instalado, ejecutar `npm ci` y `npm test`. Las pruebas cubren vínculos de fuentes, historial, versiones del CSV, filtros, pantallas de 320 a 1536 píxeles y escenarios de bodega y cuadrilla.
-
-Desde `main`, con Vercel CLI autenticada en el proyecto, ejecutar `sh scripts/deploy-map.sh`. El script publica únicamente el HTML. Para verificar la versión pública, ejecutar `MAPA_URL=https://mapa-dinamita-cchc.vercel.app/ npm test`. Mantener grabaciones, transcripciones y notas privadas fuera del repositorio público.
+La demo usa datos y respuestas simulados. Ninguna taza sufrió daños durante el desarrollo.

@@ -1,0 +1,6 @@
+{
+  "name": "equipo-dinamita",
+  "private": true,
+  "scripts": { "test": "node --test tests/mapa.test.cjs" },
+  "devDependencies": { "playwright-core": "1.66.1" }
+}

@@ -1,5 +1,7 @@
 # Quién paga el costo de un despacho incompleto
 
+> Diagnóstico inicial de nueve informes. Consulta el [caso vigente de 10 sobre 20](evidencia/cristobal-02-despacho.md) y la [actualización de competencia](evidencia/competencia-despacho.md).
+
 **Equipo Dinamita · Hack 2026 CChC · [Agentes para la cadena de valor](https://innovacion.cchc.cl/hack2026cchc) · 19 de diciembre de 2026**
 
 **Recomendación para el equipo.** Probar con una constructora que lleva varias obras y con un proveedor que entrega por partes. La pregunta que vale la pena contestar antes de despachar es **¿con lo que va a llegar se puede ejecutar la partida prevista?** La respuesta exige combinar la lista de materiales, el programa de obra y la confirmación del proveedor. Cuando falta algo, el valor está en conseguir una decisión a tiempo y verificar que se cumpla.

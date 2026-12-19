@@ -483,11 +483,72 @@ header .brand svg{display:none}header .brand{font-size:12px;gap:4px}header .bran
 .dcThesis{font-size:14px;line-height:1.5;color:#d1dfea;background:#1a302f;border-left:2px solid var(--mint);padding:11px 14px;margin:12px 0 2px;border-radius:0 9px 9px 0}.dcThesis b{color:var(--mint)}
 .dcTable th{position:static}.dcTable td .linkBtn{min-height:28px}
 @media(max-width:800px){.dcTable .rail{margin:1px 0 0}.dcTable td .linkBtn{min-height:38px}}
+.p11,.m11{--space:clamp(15px,2vw,28px);--pale:#c2cbd4;overflow-wrap:anywhere}
+.p11{display:grid;gap:16px}.p11>*{min-width:0}.p11 h2,.p11 h3,.m11 h3{margin-top:5px}
+.p11nav,.p11choices{display:flex;gap:4px;flex-wrap:wrap}
+.p11nav a,.p11choices button{padding:10px 14px;border-radius:9px;border:1px solid var(--edge);color:#ced7df;text-decoration:none;font-size:14px;background:#191e24}
+.p11nav [aria-current],.p11choices [aria-pressed=true]{border-color:#60998e;color:#aef6e7;background:#183731}
+.p11 p,.m11 p{color:var(--pale);line-height:1.55;margin:9px 0}.p11 p b{color:#edf3f6}
+.p11 .button{text-decoration:none}.p11 .rail{gap:14px;font-size:14px}
+.p11hero,.p11cols,.p11result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.p11hero{padding:clamp(18px,3vw,46px);gap:clamp(18px,5vw,78px);align-items:center;grid-template-columns:1.14fr 1fr;background:radial-gradient(ellipse at 80% 100%,#183b38,transparent 68%),#192028}
+.p11hero h2{font-size:clamp(26px,3vw,44px);letter-spacing:-.04em;line-height:1.12;max-width:23ch;margin:14px 0 20px;text-wrap:balance}
+.p11hero p{font-size:clamp(15px,1.16vw,18px);max-width:64ch}.p11hero .rail{margin-top:22px}.p11hero .accent{padding:13px 20px}
+.p11order{border-radius:16px;border:1px solid #37514e;padding:var(--space);background:#11191dec}
+.p11bar{margin:17px 0;font-size:14px}.p11bar b{color:var(--ink)}.p11bar>div:last-child{height:9px;background:#2d3740;border-radius:4px;margin-top:7px}
+.p11bar i{display:block;height:100%;background:var(--ink);border-radius:4px}.p11order .p11bar i{background:repeating-linear-gradient(90deg,transparent 0 calc(100% / 12 - 2px),#121c20 calc(100% / 12 - 2px) calc(100% / 12)),var(--ink)}
+.p11deadline{font-size:14px;color:#dfd5c7;border-top:1px solid #354445;padding-top:12px}.p11deadline b{display:block;color:var(--gold)}
+.p11steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--edge);border-radius:14px;background:#161a1f}
+.p11steps article,.p11cols>article,.p11sim,.m11{padding:var(--space)}.p11steps article+article{border-left:1px solid var(--edge)}
+.p11steps small,.p11proof small,.p11thread small{color:var(--mint);font-weight:600;font-size:13px}
+.p11steps p{font-size:14px;margin-bottom:0}.p11proof article{display:grid;grid-template-columns:1fr 1.8fr 1fr;align-items:center;gap:12px;padding:14px var(--space)}
+.p11proof article+article,.p11foot,.p11result,.m11 .p11cols{border-top:1px solid var(--edge)}.p11proof p{margin:0}
+.p11 .refs{margin:0;gap:5px}.p11foot{padding:14px 0}.p11sim .p11cols{margin:20px 0}.p11choices button{padding:10px 12px}
+.p11result{padding-top:18px;align-items:start}.p11result aside{background:#202c35;border-radius:14px;padding:var(--space)}
+.p11result h3{font-size:24px}.p11result details{margin-top:20px;font-size:14px}.p11result summary{cursor:pointer}.p11thread article{padding:6px 14px;border-left:2px solid #40505f;margin:7px 0;background:#1e242c;border-radius:0 9px 9px 0}.p11thread article:nth-child(even){border-color:#75b5a6}
+.p11thread p{margin:3px 0;font-size:14px}.p11hint,.ctx11{font-size:14px}
+.ctx11{display:flex;align-items:center;justify-content:space-between;gap:5px 18px;flex-wrap:wrap;background:#192d30;padding:10px 16px;margin:0 0 12px;border-radius:10px;color:#cfdfec}
+.ctx11 b{color:var(--mint)}.ctx11 a{font-weight:550}
+.rankOne{grid-column:1/-1;font-size:14px;line-height:1.4;color:#c7d1dc;padding-top:7px}
+.rankCard{align-content:start;grid-template-rows:auto auto 1fr auto}.rankCard .rBars{align-self:end}
+@media(min-width:1180px){.topCards{grid-template-columns:repeat(4,minmax(0,1fr))}.rankCard{gap:4px 8px;padding:16px}.rankCard strong{font-size:17px}.rPoints{font-size:24px}}
+@media(min-width:700px) and (max-width:1179px){.topCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.audit{grid-template-columns:repeat(5,minmax(0,1fr))}.audit button{padding:12px;gap:8px}}
+@media(max-width:899px){.audit{grid-template-columns:repeat(2,minmax(0,1fr))}.rankCard .rBars{grid-column:1/-1;gap:10px;margin-top:4px}.rankOne{font-size:13px}}
+.m11{margin-top:18px;scroll-margin-top:15px}.m11 h3{font-size:23px}.m11 table{width:100%;table-layout:fixed;border-collapse:collapse;min-width:0}
+.m11 table :is(th,td){text-align:center;font-size:15px;color:var(--txt);padding:14px 8px;border-bottom:1px solid #343b43;position:static;white-space:normal;vertical-align:middle;background:transparent;text-transform:none;letter-spacing:normal}
+.m11 tr>:first-child{width:36%;text-align:left}.m11 tbody th{font-weight:450}.m11 tr>:last-child{background:#15332f}.m11 tbody tr:last-child th{color:var(--mint);font-weight:600}
+.m11keys{display:flex;flex-wrap:wrap;gap:6px 18px;color:#c7d1dc;font-size:13px;margin:15px 0}.m11keys span{display:inline-flex;gap:6px;align-items:center}
+.m11mark,.m11keys b{padding:3px 8px;border-radius:6px;font-size:14px;font-weight:650;display:inline-block}
+[data-mark="D"]{background:#264233;color:#93efb4}[data-mark="~"]{background:#392f1f;color:var(--gold)}[data-mark="?"]{color:#b1bcca}[data-mark="S"]{background:#22534a;color:#9ff0df}[data-mark="P"]{background:#39304e;color:#deccff}
+.m11 .p11cols{margin-top:18px;padding-top:18px}.m11 .m11note{font-size:13px;margin:14px 0}.m11 .rail{gap:6px;font-size:13px}
+@media(max-width:820px){
+.p11hero,.p11cols,.p11result,.p11proof article{grid-template-columns:1fr}.p11steps{grid-template-columns:1fr 1fr}
+.p11steps article+article{border:0}.p11steps article{padding:14px}.p11steps h3{font-size:16px}.p11title{gap:14px}.p11sim .p11cols{margin:14px 0}
+.p11nav{width:100%;display:grid;grid-template-columns:auto auto auto auto;gap:3px}.p11nav a{text-align:center;font-size:13px;padding:11px 4px}
+.p11 .p11bar .between{gap:4px}.p11proof article{gap:6px}.p11 .p11choices button{font-size:13px}
+.m11 table,.m11 tbody{display:block}.m11 table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.m11 table tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:10px 0;gap:0;border-bottom:1px solid var(--edge)}
+.m11 table tbody th:first-child{grid-column:1/-1;width:auto;font-size:15px;padding:4px 0 9px;border:none;font-weight:600}
+.m11 table tbody td{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:4px;font-size:12px;padding:6px 2px;border:none;border-radius:7px}
+.m11 table td:before{content:attr(data-col);font-size:11px;color:#d1dbe5;line-height:1.2}.m11mark{font-size:13px}
+}
+@media(max-width:480px){.p11{gap:12px}.p11hero h2{margin:8px 0 12px}.p11hero .rail{margin-top:14px}.p11order{padding:13px}.p11bar{font-size:13px}.p11steps{grid-template-columns:1fr}.p11steps article+article{border-top:1px solid var(--edge)}.p11steps article{padding:12px 15px}.p11steps p{margin-top:4px}.p11 .eyebrow{font-size:11px}.p11nav a{font-size:12px}.p11nav{gap:2px}.m11keys{gap:6px}.m11 .p11cols{gap:8px}.m11 table tbody td{font-size:11px}.m11mark{padding:3px 5px}.ctx11{font-size:13px}}
+@media(max-width:360px){.p11nav a{font-size:11px;padding:12px 2px}.m11 table td:before{font-size:10px}.audit button{padding:10px;gap:5px}.p11hero{padding:14px}.p11hero .rail{gap:9px}}
+
+.m11nav{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 20px;padding-bottom:15px;border-bottom:1px solid var(--edge)}
+.m11nav a{font-size:14px;text-decoration:none;background:#20272f;color:#d0d9de;border-radius:8px;padding:9px 15px}
+.m11nav a:hover,.m11nav [aria-current]{background:#27423c;color:var(--mint)}
+.m11 table td:before{word-break:normal}
+.m11nav [aria-current]{box-shadow:inset 0 0 0 1px #51897d}
+.m11 .rail a{margin-left:auto}
+@media(max-width:820px){.m11nav a{font-size:13px;padding:9px}.m11 table tr{padding:8px 6px}.m11 table td::before{padding:0;min-width:0;width:100%}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap between">
-<div class="brand"><svg width="29" height="29" fill="none" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23 15.5 3 22 13H15L9 23ZM11 27l5-9h7l-2 3h7l3 6Z" fill="#ff866d"/></svg>Equipo Dinamita<i></i><small>Hack CChC 2026 · Track 3</small><button id="problemsLink" class="button" data-go="view:problems">Problemas</button><button id="dispatchLink" class="button" data-go="view:dispatch">Despacho</button><button id="topLink" class="button" data-go="view:top">Top 3</button></div>
+<div class="brand"><svg width="29" height="29" fill="none" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23 15.5 3 22 13H15L9 23ZM11 27l5-9h7l-2 3h7l3 6Z" fill="#ff866d"/></svg>Equipo Dinamita<i></i><small>Hack CChC 2026 · Track 3</small><button id="problemsLink" class="button" data-go="view:problems">Problemas</button><button id="dispatchLink" class="button" data-go="view:dispatch">Despacho</button><button id="topLink" class="button" data-go="view:top">Top 4</button></div>
 <div class="row"><button id="historyLink" data-go="view:history" class="button"><i data-icon="history"></i>Historial</button><button data-go="debate" class="button">Consenso</button><button data-go="sources" class="button"><i data-icon="book"></i>Fuentes<span class="txt">y método</span></button><button data-go="pitch" class="button primary"><i data-icon="play"></i>Guion<span class="demoText">de demo</span></button></div>
 </div></header>
 <main class="wrap">
@@ -495,7 +556,7 @@ header .brand svg{display:none}header .brand{font-size:12px;gap:4px}header .bran
 <nav class="tabs" aria-label="Vista del estudio"><button data-go="view:map"><i data-icon="map"></i><span>Mapa<span class="wideText"> de dolores</span></span></button><button data-go="view:compare"><i data-icon="bars"></i>Intensidad</button><button data-go="view:tech"><i data-icon="spark"></i><span>Brechas<span class="wideText"> de IA</span></span></button><button data-go="view:opp"><i data-icon="target"></i><span class="wideText">Prioridad V7</span><span class="smallText">Modelo V7</span></button><button data-go="view:competition"><i data-icon="bars"></i>Competencia</button><button data-go="view:data"><i data-icon="table"></i>Data sources</button><button data-go="view:solve"><i data-icon="play"></i>Propuesta</button><button data-go="view:validate"><i data-icon="book"></i>Validación</button><button data-go="view:mentors"><i data-icon="people"></i>Mentores</button></nav>
 </div>
 <div id="content"></div>
-<section class="section"><h2>Pruebas para contrastar</h2><p class="intro"><a href="#despacho">Ver Despacho de punta a punta</a> · <a href="#problemas">Comparar once problemas antes de elegir la demo</a>.</p>
+<section class="section"><h2>Pruebas para contrastar</h2><p class="intro"><a href="#despacho">Ver Despacho de punta a punta</a> · <a href="#problemas">Comparar doce problemas antes de elegir la demo</a>.</p>
 <div class="tiles" id="bets"></div></section>
 <footer class="between"><span>Estudio exploratorio · Las cifras describen las muestras de cada informe.</span><button class="linkBtn" data-go="sources">Consultar fuentes y límites ↗</button></footer>
 </main>
@@ -532,7 +593,7 @@ a26:['Procore · Mayo 2026','https://www.procore.com/press/new-procore-ai-experi
 };
 const issues={
 vis:{name:'Visibilidad del pedido',title:'¿Dónde está el pedido?',num:84,unit:'%',type:'Empresas afectadas',path:['prov','buy','co'],line:'Proveedor → Despacho → Obra',detail:'de los mandantes tuvieron problemas en obra por desconocer el estado de un envío.',question:'¿Qué pedido se midió?',answer:'Un pedido de materiales o insumos que ya salió del proveedor y va camino a la obra. Gemines no identifica el producto ni una orden específica.',parts:[[70,'Ocasionalmente','#ffa381'],[14,'Frecuentemente','#f15d53'],[16,'Sin problemas','#687482']],note:'El 84% describe a las empresas encuestadas. No sabemos cuántos envíos fallaron ni cuánto costó cada incidente.',base:'43 mandantes · Gemines 2026, pp. 24 y 53',cite:['g','g18'],more:'La pregunta 25 delimita el tramo desde la salida del proveedor hasta el arribo a la obra. La 25a pregunta «¿La falta de visibilidad del pedido le ha generado problemas en obra?». No especifica un período. Solo 5% tenía visibilidad en tiempo real, 35% parcial, 30% dependía del contacto directo y 30% carecía de información hasta la llegada.',tech:'Ya hay agentes',done:'ICONSTRUYE ofrece seguimiento. BorK pide fecha, cantidad y despacho por mensajería y escala los desvíos. BAU AI también vincula faltantes y programación.',gap:'Probar si, ante un aviso contradictorio, se puede acordar una alternativa entre proveedor, bodega e instalador antes de que salga la cuadrilla.',market:['ds','bor','bau'],kpi:'Minutos desde el primer indicio hasta una alternativa confirmada por ambas partes.',priority:'Integrar el seguimiento'},
-sync:{name:'Despacho y avance',title:'Llegó, ¿se puede instalar?',num:67,unit:'%',type:'Desafío logístico',path:['prov','buy','co','sub','crew'],line:'Proveedor → Constructora → Montajista',detail:'de los 43 mandantes mencionó la dificultad de sincronizar el despacho con el avance real de la obra.',question:'¿Dónde se frena el trabajo?',answer:'Puede faltar una pieza del juego, estar reservada para otro piso o seguir pendiente una validación de calidad. Cada causa necesita una respuesta distinta.',note:'El 65% también señaló las ventanas horarias y el 30% discrepancias de producto o cantidad. Eran respuestas múltiples.',base:'43 mandantes · Gemines 2026, pp. 23 y 53',cite:['g','c13','b18','i21','u25'],more:'La pregunta 24 pide identificar los principales desafíos logísticos. En los casos 12 y 13 de CChC 2021, un conjunto de moldajes podía salir incompleto de fábrica o desarmarse en obra. La frecuencia actual de cada causa no se midió.',tech:'Cobertura parcial',done:'BAU AI relaciona entregas con la programación. ONBuild gestiona restricciones de instalación y Octave registra ubicación de materiales.',gap:'Conseguir del proveedor y del instalador una alternativa viable para la partida, incluyendo disponibilidad física, reserva, calidad y acceso. Verificar el resultado sin exigir que todos usen el mismo sistema.',market:['bau','o3','loop'],kpi:'Decisiones confirmadas antes de movilizar y minutos de espera por causa.',priority:'Probar primero'},
+sync:{name:'Despacho y avance',title:'¿Alcanza el material para empezar?',num:67,unit:'%',type:'Desafío logístico',path:['prov','buy','co','sub','crew'],line:'Proveedor → Constructora → Montajista',detail:'de los 43 mandantes mencionó la dificultad de sincronizar el despacho con el avance real de la obra.',question:'¿Dónde se frena el trabajo?',answer:'Puede faltar una pieza del juego, estar reservada para otro piso o seguir pendiente una validación de calidad. Cada causa necesita una respuesta distinta.',note:'El 65% también señaló las ventanas horarias y el 30% discrepancias de producto o cantidad. Eran respuestas múltiples.',base:'43 mandantes · Gemines 2026, pp. 23 y 53',cite:['g','c13','b18','i21','u25'],more:'La pregunta 24 pide identificar los principales desafíos logísticos. En los casos 12 y 13 de CChC 2021, un conjunto de moldajes podía salir incompleto de fábrica o desarmarse en obra. La frecuencia actual de cada causa no se midió.',tech:'Cobertura parcial',done:'BorK pide confirmaciones y escala desvíos. Brody consulta entregas y ajusta el programa con autorización. BAU AI, ONBuild y Octave cubren recepción, restricciones o ubicación.',gap:'Conseguir del proveedor y del instalador una alternativa viable para la partida, incluyendo disponibilidad física, reserva, calidad y acceso. Verificar el resultado sin exigir que todos usen el mismo sistema.',market:['bau','o3','loop','bor','brodyPlan','supplyCL'],kpi:'Decisiones confirmadas antes de movilizar y minutos de espera por causa.',priority:'Probar primero'},
 time:{name:'Plazos de entrega',title:'La promesa cambia',num:79,unit:'%',type:'Entre los dos más críticos',path:['prov','buy','co'],line:'Proveedor → Compras → Constructora',detail:'incluyó el cumplimiento de los plazos entre los dos aspectos más problemáticos de la relación con proveedores.',question:'¿Son entregas atrasadas?',answer:'Es la proporción de encuestados que priorizó este dolor. El informe no cuenta las entregas tardías. En otra pregunta, 67% indicó frecuencia media o alta.',note:'Solo 9% puso el seguimiento logístico entre los dos principales problemas. Un aviso tiene valor cuando deja tiempo para cambiar el plan.',base:'43 mandantes · Gemines 2026, pp. 20 y 53',cite:['g','g18'],more:'La empresa puede conocer la ubicación de un envío que sigue llegando fuera de plazo. La promesa del proveedor y el horario en que la obra puede recibir son datos diferentes.',tech:'Ya hay agentes',done:'BorK solicita confirmaciones y BAU AI anuncia reservas de entrega por acceso y hora.',gap:'Evaluar si la fecha propuesta permite completar el conjunto requerido, conseguir autorización y conservar la versión aceptada por las dos partes.',market:['bor','bau'],kpi:'Horas de anticipación al detectar una promesa inviable.',priority:'Integrar alertas'},
 crew:{name:'Gravedad en subcontratos',title:'Riesgo para la cuadrilla',num:58,unit:'%',type:'Gravedad alta',path:['co','sub','crew'],line:'Constructora ↔ Subcontratista',detail:'calificó con gravedad alta los problemas con subcontratistas. La valoración proviene de los mandantes.',question:'¿Qué significa gravedad alta?',answer:'Notas de 5 a 7 sobre 7. La gravedad media fue 4,4. El promedio estimado de órdenes o contratos con problemas fue 11%, una medida distinta.',note:'El 86% señaló que los problemas con subcontratistas afectan la continuidad. No equivale al porcentaje de contratos paralizados.',base:'Gemines 2026, pp. 25 y 54 · Base por tipo sin detallar',cite:['g','b18','u25'],more:'No se midió qué proporción de incidentes se debe específicamente a una cuadrilla que espera. Ese es un caso para probar. Una mala coordinación de obra también puede perjudicar al subcontratista.',tech:'Cobertura parcial',done:'ICONSTRUYE administra avances y pagos de subcontratistas. ONBuild identifica restricciones antes de ejecutar.',gap:'Confirmar piezas, acceso y liberación de calidad con la contraparte antes del viaje. Si una condición falla, obtener un nuevo turno con autorización.',market:['sub','o3'],kpi:'Movilizaciones fallidas por falta de condiciones de montaje.',priority:'Probar primero'},
 after:{name:'Posventa de insumos',title:'El reemplazo sigue pendiente',num:56,unit:'%',type:'Frecuencia media o alta',path:['co','buy','prov'],line:'Constructora ↔ Proveedor de insumos',detail:'señaló problemas de frecuencia media o alta en el servicio de posventa de sus proveedores.',question:'¿De qué posventa hablamos?',answer:'De resolver fallas del material comprado para obra. El 98% espera una reposición rápida. Eso mide expectativas, sin indicar cuántos recibieron una reposición tardía.',note:'La rama rosa corresponde a la garantía del propietario. Este indicador pertenece a la relación verde de compras.',base:'41–43 respuestas por ítem · Gemines 2026, pp. 20–21 y 53',cite:['g','i21'],more:'Cuando hay problemas, 67% contacta al ejecutivo comercial y 23% a posventa. Se podían elegir varios contactos (p. 27). Confirmar que la pieza sustituta llegó y que el usuario la pudo utilizar permitiría comprobar el cierre.',tech:'Cobertura parcial',done:'ICONSTRUYE informa rechazos y devoluciones. BorK gestiona consultas al proveedor. Los procesos de garantía inmobiliaria pertenecen a otro vínculo.',gap:'Pedir lote y evidencia, coordinar la pieza correcta con calidad y confirmar con el instalador que la reposición destrabó la partida.',market:['ds','bor'],kpi:'Tiempo hasta reposición conforme y reclamos reabiertos.',priority:'Segunda opción'},
@@ -728,6 +789,14 @@ const trackRefs={
 for(const [id,[title,url,year,type,actors,description,fact,bias]] of Object.entries(trackRefs)){
  links[id]=[title,url,fact];metadata[id]=[year,type,actors,description,bias];
 }
+const pymeRefs={
+ teamBrief:['Equipo Dinamita · Definición del problema y solución','',2026,'Propuesta interna','Administrador de obra, proveedor, capataz y gerencia','Documento de seis páginas elaborado por el equipo tras la mentoría. Propone un agente de procurement para pymes y un piloto con pedidos críticos.','Págs. 4–6. El ejemplo de 120 planchas exige confirmar un nuevo acuerdo. El ahorro es ilustrativo.','Recicla cifras de Gemines y testimonios previos. No agrega una encuesta ni valida el segmento.'],
+ secondReview:['Fable · Segunda revisión del caso de despacho','',2026,'Revisión interna','Equipo de producto y revisores de la propuesta','Revisa la pizarra, las bases y la demostración de piezas. Propone aclarar el compromiso cuando se pacta el parcial.','Primero acordar qué cantidad sirve y para qué frente. Un mensaje predeterminado solo simula la acción.','Relectura de evidencia compartida con el equipo. No es una entrevista ni una prueba de campo.'],
+ supplyCL:['Su-Pply · Solicitud, cotización y orden de compra','https://www.su-pply.cl/',null,'Producto','Obra, compras, proveedor y aprobador','Recibe solicitudes por móvil o correo, pide información faltante y coordina cotizaciones.','Aplica políticas de aprobación y envía la orden al proveedor y al ERP.','Verificar qué hace después de la compra ante un cambio de fecha y una cantidad mínima por partida.']
+};
+for(const [id,[title,url,year,type,actors,description,fact,bias]] of Object.entries(pymeRefs)){
+ links[id]=[title,url,fact];metadata[id]=[year,type,actors,description,bias];
+}
 const releases=[
  {id:'v1', short:'Mapa', date:'19 dic 2026', title:'Primer mapa de dolores', kind:'Punto de partida',
  ids:[...baseIds,'ic','ds','sub','bor','bau','fm','loop','o3','pro','gar','a24','a25','a26'],
@@ -786,7 +855,12 @@ const releases=[
  before:'¿Quién cambia el resultado cuando la planta prepara diez paneles y uno no sirve para montar?',
  finding:'La pizarra del equipo conecta la entrega, la disponibilidad y el turno. BETSY y Wollopit ya relacionan montaje y transporte. BorK y Brody ofrecen seguimiento por varios canales.',
  change:'Reunimos el caso en un flujo con tres relaciones y un límite de decisión. Cada problema incluye una matriz por función. Correo, mensajería y voz son opciones simuladas. El top 3 de V9 se conserva como antecedente.',
- check:'Pedir dos listas reales con hora de cierre y un caso donde el cambio era imposible. Comparar el resultado con el ERP configurado y una llamada del bodeguero. La pizarra orienta el diseño y no agrega otra observación estadística.',target:'despacho',label:'Recorrer Despacho'}
+ check:'Pedir dos listas reales con hora de cierre y un caso donde el cambio era imposible. Comparar el resultado con el ERP configurado y una llamada del bodeguero. La pizarra orienta el diseño y no agrega otra observación estadística.',target:'despacho',label:'Recorrer Despacho'},
+ {id:'v11',short:'Pymes',date:'19 dic 2026',title:'Abastecimiento para pymes',kind:'Propuesta del equipo y revisión crítica',ids:Object.keys(pymeRefs),
+ before:'¿Cómo saber si alcanzará el material antes de comprometer la cuadrilla?',
+ finding:'Gemines respalda la coordinación como dolor sectorial. El 95% de las 43 empresas factura más de 90.000 UF. El segmento pyme queda por validar. BorK y Brody ya persiguen confirmaciones.',
+ change:'Cada ficha del Top 4 contrasta seis capacidades con tres alternativas. Sumamos procurement y separamos oferta, aprobación y recepción en la demo de 120 planchas. En carga, revisamos la pertinencia y la técnica a 6 y 5. El dolor baja a 5 por evidencia indirecta y la brecha a 3 por la oferta existente. En V9 carga tenía 80, descarga 73 y cuadrilla 70 en preselección combinada.',
+ check:'Comparar en una pyme el último cambio de entrega con una llamada y el sistema actual. Medir si se logró un acuerdo útil antes de la hora límite.',target:'propuesta/procurement',label:'Probar el caso'}
 ];
 const latestRelease=releases.at(-1);
 const sourceOrigin=new Map(releases.flatMap(v=>v.ids.map(id=>[id,v])));
@@ -820,7 +894,7 @@ function historyView(){
 const catalog=[...releases].reverse().flatMap(v=>v.ids).map(id=>{
  const [year,type,actors,description,bias]=metadata[id];
  const [title,url,fact]=links[id];
- const group=baseIds.includes(id)?'Base original':type==='Implementación'?'IA-Revi':['Producto','Anuncio','Caso de producto'].includes(type)?'Oferta tecnológica':'Contraste externo';
+ const group=baseIds.includes(id)?'Base original':['Propuesta interna','Revisión interna'].includes(type)?'Equipo':type==='Implementación'?'IA-Revi':['Producto','Anuncio','Caso de producto'].includes(type)?'Oferta tecnológica':'Contraste externo';
  return {id,title,url,fact,year,type,actors,description,group,bias:bias||(type==='Anuncio'?'Anuncio del fabricante. Las tres publicaciones de Procore no son mediciones independientes.':'Función declarada por el proveedor. No se probó su adopción, desempeño ni disponibilidad para este cliente.'),version:sourceOrigin.get(id).id,added:sourceOrigin.get(id)===latestRelease};
 });
 
@@ -1029,14 +1103,15 @@ let pick='sync',strict=false;
 const shortSource=k=>'<button class="sourceTag" data-go="ref:'+k+'">'+(k==='dsi'?'Dynamic Systems':links[k][0].split(' · ')[0])+icon('right')+'</button>';
 function sourceRow(keys){return '<div class="rail refs">'+[...new Set(keys)].map(shortSource).join('')+'</div>'}
 function consensus(){
- openBox('V3 a V9 · Revisión del equipo','Qué cambió con el contraste',
+ openBox('V3 a V11 · Revisión del equipo','Qué cambió con el contraste',
+ box('V11 · Abastecimiento pyme','Coordinar material y tarea antes de comprometer el turno. La revisión de Fable y el documento del equipo convergen en aclarar el parcial al pactarlo. El segmento pyme y el valor frente a una llamada siguen abiertos.')+action('proc:evidencia','Ver cruce de informes')+
  '<p>Seis agentes revisaron una fuente nueva cada uno. Contrastaron sus conclusiones con los revisores de Gemines 2026, IDIEM 2018 e Integración 2021. Es una revisión documental. Aún falta probarla con empresas.</p>'+
  box('Compras y transporte × Gemines','El volumen de órdenes muestra actividad. Polpaico documenta un cargo posible por espera. Descartamos convertir cualquiera de los dos en frecuencia de fallas. Para hormigón, confirmar la descarga antes del corte del proveedor.')+sourceRow(['g','orders','concrete'])+
  box('Productividad y subcontratos × IDIEM','Un atraso de proyecto no identifica su causa. El reclamo de pago tiene hitos propios. Separar recepción, calidad, instalación y conformidad comercial. Evitar imputar dos veces el mismo minuto de espera.')+sourceRow(['b18','height','billd'])+
  box('Adopción e implementación × Integración','Una foto de la entrega llega tarde para decidir la salida del camión. La adopción multisectorial tampoco mide esa función. Comparar con planilla, reservas y conciliación actuales usando solo la información disponible en cada corte.')+sourceRow(['i21','wip','dsi'])+
  box('V6 · Mercado','El seguimiento de faltantes ya tiene oferta. La prioridad de Despacho pasó de 93 a 85 puntos. La reasignación entre obras requiere otra investigación.')+action('view:competition','Comparar productos')+
- box('V9 · Pauta de evaluación','Las simulaciones muestran la decisión de carga, descarga y cuadrilla. La evaluación de avance corresponde al jurado.')+action('view:top','Revisar prioridades')+
- box('V8 · Decisión abierta','El mercado ya cubre cambios de órdenes y secuencias de carga. Antes de elegir, reconstruir el incidente y medir el margen de acción.')+action('view:problems','Comparar once problemas')+
+ box('V9 · Pauta de evaluación','El equipo simuló las decisiones de carga, descarga y cuadrilla. La evaluación de avance corresponde al jurado.')+action('view:top','Revisar prioridades')+
+ box('V8 · Decisión abierta','El mercado ya cubre cambios de órdenes y secuencias de carga. Antes de elegir, reconstruir el incidente y medir el margen de acción.')+action('view:problems','Comparar doce problemas')+
  box('V7 · Prueba anterior','Probar si bodega y terreno pueden corregir una lista de carga antes de salir. El mentor reconoció el problema y dejó abierta la priorización. Comparar con la herramienta que ya usa la obra.')+sourceRow(['partialField','brodyBuy','bau'])+action('solution:sync','Probar 10 de 20','button accent'))
 }
 function contrast(tech){
@@ -1118,7 +1193,7 @@ function opportunities(){
  const [name,n,metric,,base,title,why,demo]=candidates[pick],q=issues[pick],r=review[pick];
  const omitted={...withheld};
  if(strict){omitted.sync='P24 mide desafíos logísticos.';omitted.crew='P27 mide gravedad por contraparte.'}
- return `<div class="between subTop"><div><h2>Dolor y brecha de IA agéntica</h2><p class="desc">Puntajes de demo anteriores a V8. <a href="#top-3">Ver el top 3 con las pautas del hackathon</a>.</p></div>
+ return `<div class="between subTop"><div><h2>Dolor y brecha de IA agéntica</h2><p class="desc">Puntajes de demo anteriores a V8. <a href="#top-4">Ver el top 4 con las pautas del hackathon</a>.</p></div>
  <div class="switch"><button data-go="scope:all" aria-pressed="${!strict}">Lectura ampliada</button><button data-go="scope:same" aria-pressed="${strict}">Solo frecuencia</button></div></div>
  <div class="oppLayout"><section class="panel board"><div class="between"><span class="eyebrow">Intensidad del dolor ↑</span><button class="linkBtn" data-go="criteria">Criterios y pesos ${icon('book')}</button></div>
  <div class="oppGrid plot">${grid}<span></span><span>Menor</span><span>Media</span><span>Mayor</span></div>
@@ -1145,8 +1220,8 @@ let searchText='',sourceFilter='',sortYear=0,sourceVersion='';
 const normalize=s=>s.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const years=r=>r.year||'s. f.';
-const groupOptions=['Base original','Contraste externo','IA-Revi','Oferta tecnológica'];
-const relatedNames=id=>ids.filter(k=>issues[k].cite.includes(id)||issues[k].market.includes(id)).map(k=>issues[k].name).join(' · ');
+const groupOptions=['Base original','Contraste externo','IA-Revi','Oferta tecnológica','Equipo'];
+const relatedNames=id=>[...((problemByKey('procurement').sources.includes(id)||problemByKey('procurement').tools.includes(id))?['Procurement pyme']:[]),...ids.filter(k=>issues[k].cite.includes(id)||issues[k].market.includes(id)).map(k=>issues[k].name)].join(' · ');
 function matchesQuery(r){
  const tokens=normalize([r.title,r.actors,r.description,r.fact,r.type,r.group,years(r),r.bias,relatedNames(r.id)].join(' ')).split(/[^a-z0-9]+/);
  return normalize(searchText).split(/[^a-z0-9]+/).filter(Boolean).every(word=>tokens.some(token=>token.startsWith(word)));
@@ -1164,7 +1239,7 @@ function showSource(id){
  '<p>'+r.description+'</p>'+box('Agentes y actores involucrados',r.actors)+'<p>'+r.fact+'</p>'+box('Qué no permite concluir',r.bias)+
  (r.url?'<a href="'+r.url+'" target="_blank" rel="noreferrer">Abrir publicación original ↗</a>':(r.type==='Mentoría'?'<small>Síntesis de la conversación. La transcripción es privada.</small>':'<small>Documento aportado al equipo. No se publicó el PDF.</small>'))+
  (Object.hasOwn(dispatchRefs,id)?action('view:'+(['eleOut','eleWA','gmailApi'].includes(id)?'channels':'bench'),'Ver en Despacho'):'')+
- (Object.hasOwn(trackRefs,id)?action('view:top','Ver el top 3 del Track 3'):'')+
+ (Object.hasOwn(trackRefs,id)?action('view:top','Ver el Top 4 del Track 3'):'')+
  (linkedProblems.length?'<h3>Problemas que usan esta fuente</h3><div class="rail">'+linkedProblems.map(p=>action('fromSource:'+p.id+':'+(p.tools.includes(id)?'mercado':'flujo'),p.title,'sourceTag')).join('')+'</div>':'')+
  (related.length?'<h3>Relaciones en el mapa</h3><div class="rail">'+related.map(k=>'<button class="sourceTag" data-go="locate:'+k+'">'+issues[k].name+icon('right')+'</button>').join('')+'</div>':'<p>Referencia de contexto. No aporta un porcentaje a la matriz.</p>')+action('release:'+r.version,'Ver historial · '+r.version.toUpperCase())+action('versionData:'+r.version,'Fuentes de esta versión')+action('view:data','Ver todas las fuentes'))
 }
@@ -1181,10 +1256,10 @@ function dataRows(){
 }
 function dataView(){
  return `<div class="between subTop"><div><h2>Data sources</h2><p class="desc">Selecciona un título para ver dónde influye o una versión para consultar el historial.</p></div>${action('export','Descargar CSV','button')}</div>
- <div class="audit">${groupOptions.map((g,i)=>`<button data-go="filter:${i}" aria-pressed="${g===sourceFilter}"><b>${catalog.filter(r=>r.group===g).length}</b><span>${g}<small>${['Informes iniciales','Otras perspectivas','Una iniciativa','Productos y anuncios'][i]}</small></span></button>`).join('')}</div>
- <div class="panel bias"><div><h3>V10 · Despacho y mercado</h3><p>Sumamos cuatro ofertas de software, tres referencias de integración y una de Last Planner. Son evidencia de capacidades publicadas. Tres mentorías con dos personas. Varias páginas del mismo proveedor cuentan como referencias distintas. <a href="#historial">Ver historial</a></p></div>
- <div><h3>¿Qué falta corroborar?</h3><p>Gemines 2026 sigue siendo la base cuantitativa de la matriz. Falta medir incidencias evitables y el costo actual de resolverlas. <a href="#problemas">Comparar problemas</a></p></div></div>
- <div class="filters"><label><span class="caption">Buscar fuente, actor o agente</span><input id="query" type="search" value="${esc(searchText)}" placeholder="Ej. Clara, bodega, facturas…"></label>
+ <div class="audit">${groupOptions.map((g,i)=>`<button data-go="filter:${i}" aria-pressed="${g===sourceFilter}"><b>${catalog.filter(r=>r.group===g).length}</b><span>${g}<small>${['Informes iniciales','Otras perspectivas','Una iniciativa','Productos y anuncios','Análisis interno'][i]}</small></span></button>`).join('')}</div>
+ <div class="panel bias"><div><h3>V11 · Qué respalda la propuesta</h3><p>El PDF del equipo y la revisión de Fable interpretan datos anteriores. Su-Pply aporta otra referencia comercial. Cada página cuenta como referencia, aunque repita proveedor. <a href="#historial/v11">Ver cambios</a></p></div>
+ <div><h3>¿Qué falta corroborar?</h3><p>El 95% de los 43 mandantes de Gemines factura más de 90.000 UF. Falta medir frecuencia y costo en pymes. <a href="#propuesta/procurement/evidencia">Cruzar los informes</a></p></div></div>
+ <div class="filters"><label><span class="caption">Buscar fuente, actor o agente</span><input id="query" type="search" value="${esc(searchText)}" placeholder="Ej. procurement, bodega…"></label>
  <label><span class="caption">Colección</span><select id="collection"><option value="">Todas las fuentes</option>${groupOptions.map(g=>'<option '+(sourceFilter===g?'selected':'')+'>'+g+'</option>').join('')}</select></label>
  <label><span class="caption">Incorporación</span><select id="sourceVersion"><option value="">Todas las versiones</option>${[...releases].reverse().map(v=>'<option value="'+v.id+'" '+(sourceVersion===v.id?'selected':'')+'>'+v.id.toUpperCase()+' · +'+v.ids.length+(v.ids.length===1?' fuente':' fuentes')+'</option>').join('')}</select></label><button class="linkBtn" data-go="reset">Limpiar</button><span aria-live="polite" id="countRows" class="caption"></span></div>
  <div class="panel dataPanel"><table><thead><tr><th>Fuente y tipo</th><th><button id="yearOrder" data-go="sort">Año ↕</button></th><th>Resumen breve</th><th>Agentes y actores</th><th>Dato clave y límite</th></tr></thead><tbody id="records"></tbody></table></div><p class="caption foot">Año de publicación o corte fechado. «s. f.» indica una página sin fecha de publicación confirmada. Revisión del 19 de diciembre de 2026. El CSV conserva los filtros y los enlaces originales.</p>`;
@@ -1285,7 +1360,7 @@ function currentVariant(){
 }
 const demoKey=k=>k==='crew'?'cuadrilla':'despacho';
 function demoLink(k,label='Probar la solución'){
- return demos[k]?action('solution:'+k,label,'button accent'):''
+ if(k==='sync')return action('proc:resumen','Ver propuesta pyme','button accent');return demos[k]?action('solution:'+k,label,'button accent'):''
 }
 function sceneDemo(k,s,completed){
  const crew=k==='crew',signal=completed?'#80e5cd':s===1?'#80e5cd':'#ffad70';
@@ -1304,7 +1379,114 @@ function demoFacts(){
  const d=demos[solution],v=d.variants[scenario];
  return [...(solution==='sync'?dispatchFacts(scenario):d.facts),[solution==='sync'?'14:10':'08:15',v[1],v[2],'Respuesta de obra']];
 }
+const procurementTabs={resumen:'Resumen',demo:'Demo',evidencia:'Informes',mercado:'Ventaja'};
+let procTab='resumen',procReply='pendiente',procDecision='',minimum=60;
+const procBase='#propuesta/procurement';
+function startProc(tab){
+ solution='procurement';procTab=Object.hasOwn(procurementTabs,tab)?tab:'resumen';
+ procReply='pendiente';procDecision='';minimum=60;
+}
+function procNav(){
+ return `<nav class="p11nav" aria-label="Abastecimiento para pymes">${Object.entries(procurementTabs).map(([k,t])=>`<a href="${procBase+(k==='resumen'?'':'/'+k)}" ${procTab===k?'aria-current="page"':''}>${t}</a>`).join('')}</nav>`
+}
+function procView(){
+ return `<section class="p11"><div class="between p11title"><div><span class="eyebrow">Propuesta del equipo · Track 3</span><h2>Procurement para pymes</h2></div>${procNav()}</div>
+ ${({resumen:procBrief,demo:procDemo,evidencia:procEvidence,mercado:procMarket})[procTab]()}
+ <div class="rail p11foot"><b>Otros casos de la cadena</b> <a href="#propuesta/despacho" data-go="solution:sync">Carga y descarga</a><a href="#propuesta/cuadrilla" data-go="solution:crew">Movilización</a><a href="#top-4/procurement">Top 4 y criterios</a></div></section>`
+}
+function procBrief(){
+ return `<div class="panel p11hero"><div>
+ <span class="eyebrow green">Abastecimiento de materiales · Después de la compra</span>
+ <h2>¿Podemos empezar mañana con lo que va a llegar?</h2>
+ <p>El administrador de una constructora pyme debe organizar la cuadrilla hoy. El proveedor cambió la entrega por WhatsApp y ya no está claro si alcanzará el material.</p>
+ <p><b>El agente consulta al capataz cuánto necesita, pide otra entrega al proveedor y lleva una opción al administrador antes de que sea tarde.</b></p>
+ <div class="rail"><a class="button accent" href="${procBase}/demo">Probar la demo ${icon('go')}</a><a href="${procBase}/evidencia">Ver el respaldo</a></div></div>
+ <div class="p11order"><div class="between"><span class="eyebrow">Piso 4 · Tabiquería</span><small>Ejemplo simulado</small></div>
+ <h3>Planchas de yeso-cartón</h3>
+ ${[['Pedido original','120 · jueves','mint',100],['Oferta del proveedor','60 · viernes','hot',50],['Mínimo para empezar','60 · jueves','gold',50]].map(([label,n,c,v])=>`<div class="p11bar" style="--ink:var(--${c})"><div class="between"><span>${label}</span><b>${n}</b></div><div><i style="width:${v}%"></i></div></div>`).join('')}
+ <div class="p11deadline"><b>Miércoles · 16:00</b>Última hora para cambiar el turno. El material ofrecido llegaría un día tarde.</div></div></div>
+ <div class="p11steps">${[['01','Administrador','Comparte el pedido','Reenvía una orden o un mensaje con material, proveedor, obra y fecha.'],['02','Capataz y bodega','Definen el mínimo','Confirman stock utilizable, cantidad que falta y hasta cuándo pueden esperar.'],['03','Agente y proveedor','Buscan un acuerdo','Piden cantidad y horario para cada entrega. Si la obra cambia, también avisan al proveedor.'],['04','Administrador','Decide el turno','Aprueba el acuerdo o reorganiza el trabajo. Bodega verifica lo recibido después.']].map(([i,who,t,d])=>`<article><small>${i} · ${who}</small><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
+ <div class="p11cols"><article class="panel"><h3>¿Para qué pyme?</h3><p>Una obra con varios proveedores donde la misma persona compra y organiza el trabajo. Puede usar ERP, correo o mensajería. La gerencia sería quien contrata el servicio.</p><a href="#validacion/pyme">Validar con tres roles ↗</a></article>
+ <article class="panel"><h3>¿Qué queda fuera del piloto?</h3><p>Buscar precios, emitir nuevas órdenes, sustituir productos y administrar inventario. Empezamos con materiales ya pedidos y proveedores conocidos.</p><a href="${procBase}/mercado">¿Qué ofrecen otros agentes? ↗</a></article></div>`
+}
+function procEvidence(){
+ return `<div class="p11cols"><article class="panel"><span class="eyebrow green">Gemines 2026 · pág. 23</span><h3>¿Dónde se complica la logística?</h3>
+ ${[['Coordinar despachos y avance',67],['Cumplir ventanas horarias',65],['Errores de cantidad o producto',30],['Información tras el despacho',28]].map(([t,v])=>`<div class="p11bar" style="--ink:var(--${v>60?'mint':'blue'})"><div class="between"><span>${t}</span><b>${v}%</b></div><div><i style="width:${v}%"></i></div></div>`).join('')}
+ <p>43 mandantes, respuesta múltiple. Los porcentajes corresponden a desafíos mencionados. La entrega parcial es un ejemplo para probar la coordinación.</p>${sourceRow(['g'])}</article>
+ <article class="panel"><span class="eyebrow amber">Límites · págs. 11–12, 20, 24 y 26</span><h3>¿Cuánto sabemos de las pymes?</h3>
+ <p><b>El 95% factura más de 90.000 UF.</b> La muestra se concentra en grandes empresas. Hay que validar el problema con administradores que también compran.</p>
+ <p><b>79%</b> incluyó los plazos entre los dos atributos más problemáticos. <b>84%</b> tuvo problemas por falta de visibilidad en tránsito, 70% ocasionalmente y 14% con frecuencia.</p>
+ <p><b>93%</b> usa correo y <b>88%</b> mensajería. El 65% deja constancia escrita ante problemas. Falta saber si ese registro llega a tiempo a quien decide.</p>
+ <a href="#intensidad">Comparar indicadores ↗</a></article></div>
+ <h3>Cómo influyen los nueve informes</h3>
+ <div class="panel p11proof">${[
+ ['Gemines 2026','Señal sectorial','La coordinación con el avance encabeza la lista. Pedir cantidad y fecha para la tarea específica.',['g']],
+ ['Integración CChC 2021','Casos 12, 13 y 17','Un juego de moldajes puede llegar incompleto. En ventanas importa la secuencia de instalación. Pedir el mínimo útil por frente.',['i21']],
+ ['IDIEM y PMG 2018','Caso Baumax','El abastecimiento externo representó 28% de las causas registradas de actividades sin valor agregado en este caso. Medir esperas sin extrapolar el porcentaje.',['b18']],
+ ['CDT 2013 y CDT–UBB 2025','Observaciones en obra','Incluso dentro de la obra hay esperas por traslado y distribución. Preguntar a bodega por el stock realmente utilizable.',['c13','u25']],
+ ['Gemines 2018 y 2020','Contexto contractual','Las prioridades de entrega y pago difieren. Guardar quién aceptó cada cambio y cuándo. Estos estudios no cuantifican el beneficio del agente.',['g18','g20']],
+ ['Pagadores 2025','Contexto financiero','Los dos estudios miden pagos sobre poblaciones distintas. No permiten atribuir días de ahorro a una mejor coordinación.',['p25','m25']],
+ ['Mentorías y revisión del equipo','Criterio cualitativo','Separar bodega y terreno. Preguntar qué parte sirve cuando se acuerda el parcial. La obra también puede pedir un cambio. El documento y Fable reinterpretan la evidencia.',['partialField','fieldFollow','teamBrief','secondReview']]
+ ].map(([t,k,d,refs])=>`<article><div><small>${k}</small><h4>${t}</h4></div><p>${d}</p>${sourceRow(refs)}</article>`).join('')}</div>
+ <div class="p11cols"><article class="panel"><h3>¿Cuánto podría ahorrar?</h3><p>Ejemplo del equipo por obra y mes. $1,5 millones en horas más $1–1,5 millones en fletes y reprogramación suman $2,5–3 millones. Evitar la mitad del costo daría <b>$1,25–1,5 millones CLP</b>.</p><p>Simulación de diez fallas mensuales. Falta medir recurrencia, costo evitable y precio del servicio. Se excluye el supuesto ahorro por atrasos generales.</p></article>
+ <article class="panel"><h3>¿Qué cambiaría nuestra decisión?</h3><p>Si el aviso llega cuando ya no hay opción, o una llamada resuelve lo mismo en menos tiempo, se descarta esta ventaja. Comparar con los últimos tres pedidos de cada obra, incluidos los que salieron bien.</p><a href="#problemas/procurement/prueba">Registrar la prueba ↗</a></article></div>`
+}
+function procMarket(){
+ return `<div class="p11cols"><article class="panel"><h3>Lo que el mercado ya ofrece</h3><p>Su-Pply gestiona solicitudes y cotizaciones. BorK pide confirmaciones. Brody conecta compromisos y planificación. Usar WhatsApp, correo o voz por sí solo aporta poca diferenciación.</p></article>
+ <article class="panel"><h3>La ventaja que buscamos probar</h3><p>Conseguir un parcial que permita empezar y dejar fecha para el saldo, sin agregar carga administrativa. Comparar tiempo de gestión y falsas confirmaciones con una llamada y con el software de la pyme.</p></article></div>
+ <div class="panel dcTableBox"><div class="dcSummary"><h3>Qué cubre cada alternativa</h3><p>Funciones publicadas por el proveedor. «Sin verificar» indica falta de evidencia. Dinamita usa datos simulados.</p></div>${comparison10('procurement')}</div>
+ <div class="rail"><a class="button accent" href="#top-4/procurement/seleccion/moat">Ver matriz de ventaja</a><a class="button" href="#comparador/procurement">Ver las 12 matrices</a><a href="#competencia">Explorar el mercado</a><a href="#validacion/pyme">Preparar entrevistas</a></div>`
+}
+// Every branch is a scripted conversation. Only the administrator can accept a counteroffer.
+function procStatus(){
+ if(procDecision==='rechazar')return ['Cambio descartado','El administrador mantiene el pedido en revisión y organiza otro frente. Avisar al proveedor y pedir un nuevo acuerdo.'];
+ if(procDecision==='aprobar')return ['Parcial aprobado','Se acordaron 60 el jueves de 8 a 10 y 60 el viernes de 8 a 10. Bodega aún debe verificar la recepción y terreno debe autorizar el inicio.'];
+ if(procDecision==='escalar')return ['Escalado al administrador','El turno sigue sin confirmar. El responsable debe decidir si cambia la tarea o consulta otra fuente autorizada.'];
+ if(procReply==='acepta'&&minimum>60)return ['Faltan 60 el jueves','El proveedor ofrece 60 a tiempo, pero el frente requiere 120. Escalar antes de las 16:00.'];
+ return ({
+ pendiente:['Turno en riesgo','Se necesitan '+minimum+' planchas el jueves. La oferta para el viernes no cubre el inicio. Falta respuesta a la solicitud del agente.'],
+ acepta:['Esperando aprobación','La nueva oferta alcanza para empezar. Solo el administrador puede aceptar el cambio del pedido.'],
+ rechaza:['Jueves sin cobertura','El proveedor mantiene 60 para el viernes. Las otras 60 siguen sin fecha. Proponer otro frente sin comprometer gasto.'],
+ silencio:['Sin confirmación','Son las 15:30. Se agotó el margen de espera. Escalar ahora sin declarar un atraso de hecho.']
+ })[procReply]
+}
+function procDemo(){
+ const [state,reason]=procStatus(),canApprove=minimum===60&&procReply==='acepta';
+ const choice=(k,v,t,on)=>`<button data-go="${k}:${v}" aria-pressed="${on}">${t}</button>`;
+ const messages=[
+ ['10:00','Administrador · mensaje','Necesito las 120 planchas para tabiques del piso 4 el jueves entre 8 y 10. Ya están compradas.'],
+ ['10:05','Proveedor · WhatsApp','Por stock, el viernes puedo llevar la mitad.'],
+ ['10:07','Agente → terreno','¿Cuántas necesitan para partir? ¿Cuánto queda en bodega y hasta qué hora pueden mover el turno?'],
+ ['10:12','Capataz y bodega','Bodega está en cero. Necesitamos '+minimum+' para empezar. Hoy a las 16:00 cerramos el turno.'],
+ ['10:14','Agente → proveedor',minimum===60?'¿Puedes entregar 60 el jueves de 8 a 10 y las otras 60 el viernes en el mismo horario?':'Necesitamos las 120 el jueves de 8 a 10. ¿Puedes cumplir o qué cantidad y saldo propones?']
+ ];
+ if(procReply!=='pendiente')messages.push(procReply==='silencio'?['15:30','Agente · seguimiento','Sin respuesta tras el recordatorio. Quedan 30 minutos para decidir.']:['11:00','Proveedor',procReply==='acepta'?'Puedo dejar 60 el jueves de 8 a 10 y 60 el viernes de 8 a 10.':'El jueves no puedo. Solo 60 el viernes, el saldo te lo confirmo después.']);
+ return `<div class="panel p11sim"><div class="between"><div><span class="eyebrow green">Miércoles · Piso 4 · Tabiquería</span><h3>120 planchas para el jueves</h3></div><small>Simulación local · Mensajes ficticios, sin envíos</small></div>
+ <div class="p11cols"><div><h4>1 · ¿Cuántas necesita el capataz?</h4><div class="p11choices">${[60,120].map(n=>choice('minimum',n,n+' planchas',n===minimum)).join('')}</div></div>
+ <div><h4>2 · ¿Qué responde el proveedor?</h4><div class="p11choices">${[['pendiente','Pendiente'],['acepta','60 el jueves'],['rechaza','Solo viernes'],['silencio','Sin respuesta']].map(([k,t])=>choice('reply',k,t,procReply===k)).join('')}</div></div></div>
+ <div class="p11result"><aside aria-live="polite"><span class="eyebrow">3 · Decisión antes de las 16:00</span><h3>${state}</h3><p>${reason}</p>
+ <div class="p11bar" style="--ink:var(--${canApprove?'mint':'gold'})"><div class="between"><span>Oferta del jueves</span><b>${procReply==='acepta'?60:0} / ${minimum} necesarias</b></div><div><i style="width:${procReply==='acepta'?6000/minimum:0}%"></i></div></div>
+ <div class="rail">${procDecision?'':canApprove?action('resolve:aprobar','Aprobar parcial','button accent')+action('resolve:rechazar','Rechazar','button'):procReply==='pendiente'?'<small>Elige una respuesta del proveedor para continuar.</small>':action('resolve:escalar','Escalar a jefatura','button accent')}${action('resolve:reset','Reiniciar')}</div>
+ <details><summary>¿Qué queda registrado?</summary><p>Proveedor · ${procReply==='acepta'?'60 jueves y 60 viernes':procReply==='silencio'?'Sin nueva confirmación':'60 viernes, saldo por definir'}. Mínimo · ${minimum}. Decisión · ${state}. Recepción · Sin verificar.</p></details></aside>
+ <div class="p11thread"><h4>Cómo se llegó a la decisión</h4>${messages.map(([h,t,m])=>`<article><small>${h} · ${t}</small><p>${m}</p></article>`).join('')}</div></div></div>
+ <p class="p11hint">Prueba la misma oferta de 60 el jueves con ambos mínimos. Solo uno permite aprobar. La simulación usa reglas y mensajes predefinidos. Un piloto tendría que interpretar respuestas libres y confirmar la entrega real.</p>`
+}
+function procurementAction(a,k){
+ if(!['minimum','reply','resolve'].includes(a))return false;
+ if(a==='minimum'){minimum=Number(k);procReply='pendiente'}
+ if(a==='reply')procReply=k;
+ procDecision=a==='resolve'?k:'';
+ if(k==='reset')startProc('demo');
+ render();
+ const el=$('#content [data-go="'+a+':'+k+'"]')||$('.p11result aside');
+ el.tabIndex=el.tagName==='BUTTON'?0:-1;el.focus({preventScroll:true});
+ if(a==='resolve'&&k==='reset')$('.p11sim').scrollIntoView({block:'nearest'});
+ else if(a==='resolve'||(a==='reply'&&innerWidth<820))$('.p11result aside').scrollIntoView({block:'nearest'});
+ return true;
+}
+
 function solutionView(){
+ if(solution==='procurement')return procView();
  const d=demos[solution],crew=solution==='crew',v=currentVariant(),complete=step===2&&!declined&&!rejected&&!v[12]&&!(crew&&scenario===2);
  const stages=[['Despacho','¿Sirven las 10 piezas?','sync'],['Cuadrilla','¿Viajan los instaladores?','crew']];
  const facts=demoFacts();
@@ -1353,6 +1535,7 @@ function demoAction(code){
    'Datos ficticios. La recepción y el pago se registran por separado.'];
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data.join('\n\n')],{type:'text/plain;charset=utf-8'}));a.download='OC-1847-'+demoKey(solution)+'-'+scenario+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return true;
  }
+ if(a==='proc'){close();view='solve';startProc(k);render();window.scrollTo(0,0);return true}
  if(a==='solution'||a==='validate'){
   close();if(a==='solution'){view='solve';solution=k;resetDemo()}else{view='validate';segment=k}
   render();window.scrollTo(0,0);return true
@@ -1377,21 +1560,23 @@ function demoAction(code){
  }
  if(a==='pitch'){
   openBox('Hack CChC · Track 3','Guion de 5 minutos',
-  '<p>«El proveedor avisa que solo puede enviar diez de los veinte paneles. ¿Cuáles necesita la obra mañana? Ayudamos al jefe de bodega a corregir la carga antes de que salga el camión».</p>'+
-  [['0:00–0:35 · El dolor','El 67% de los 43 mandantes de Gemines mencionó coordinar despacho y avance como desafío. La frecuencia de parciales imprevistos sigue por medir.'],
-  ['0:35–1:20 · Parcial pactado','Muestra la orden de 20 y el acuerdo de 10 para hoy. Ratifica la cita. Las otras 10 ya tienen fecha.'],
-  ['1:20–2:00 · Parcial imprevisto','Cambia solo el acuerdo a 20 para hoy. Las piezas sirven. Pide aprobación de Compras y una fecha para el saldo.'],
-  ['2:00–3:20 · Falta A10','Conserva el pedido y cambia una pieza. Terreno necesita A10 y en el camión va B1. Autoriza la solicitud, simula la respuesta y muestra el registro. Bodega aún debe verificar la recepción.'],
-  ['3:20–4:05 · Sin respuesta','Simula el vencimiento. Si falta la lista de terreno, el agente escala. La jefatura conserva la decisión de movilizar.'],
-  ['4:05–5:00 · Diferencia y piloto','Brody ya confirma entregas y Dario concilia faltantes. Prueba si corrigen la composición antes de salir. Esta demo usa datos simulados y reglas locales. Compara tiempo y errores en una orden real con bodega, proveedor y terreno.']].map(([t,m])=>box(t,m)).join('')+
-  '<p>Para las preguntas, prepara la lista de piezas, el último acuerdo y el criterio para abandonar el piloto.</p>'+action('scenario:1','Empezar con el parcial pactado','button accent'));return true
+  '<p>Una pyme pidió 120 planchas para mañana. El proveedor ofrece la mitad un día tarde. A las cuatro hay que decidir si se mantiene la cuadrilla.</p>'+
+  [['0:00–0:45 · Dolor','El 67% de 43 mandantes menciona sincronizar entrega y avance. El 95% de la muestra supera 90.000 UF. Las pymes son nuestra hipótesis de cliente.'],
+  ['0:45–1:30 · Dos conversaciones','El proveedor ofrece 60 el viernes. El agente consulta a bodega y al capataz. Necesitan 60 el jueves. El plazo para decidir vence hoy a las 16:00.'],
+  ['1:30–3:00 · Conseguir un acuerdo','Pedir 60 el jueves y el saldo el viernes. Simular la respuesta positiva. El administrador aprueba. La recepción sigue pendiente.'],
+  ['3:00–4:00 · Cambiar un dato','Si se necesitan 120, la misma oferta deja 60 pendientes para empezar. Simular también silencio. Escalar a las 15:30.'],
+  ['4:00–5:00 · Prueba piloto','Reconocer que BorK y Brody ya confirman entregas. Comparar acuerdos útiles antes del corte y minutos de gestión frente al ERP y una llamada. Esta demo usa mensajes fijos, sin integración de IA ni envíos.']].map(([t,m])=>box(t,m)).join('')+
+  action('proc:demo','Abrir demo pyme','button accent')+action('scenario:1','Ver ejemplo anterior de paneles'));return true
  }
  return false
 }
 
-const topics={all:'Todas',despacho:'Despacho',cuadrilla:'Cuadrilla',tech:'Agente y producto',piloto:'Piloto y retorno'};
+const topics={all:'Todas',pyme:'Pymes',despacho:'Despacho',cuadrilla:'Cuadrilla',tech:'Agente y producto',piloto:'Piloto y retorno'};
 let segment='all';
 const prompts=[
+ ['Administrador de obra','pyme','¿Me muestras la última entrega que te hizo cambiar la programación?','¿Quién supo primero del cambio, qué herramienta usaron y hasta qué hora podían actuar?','Mensaje anonimizado, orden y hora límite real.'],
+ ['Capataz y proveedor','pyme','¿Qué cantidad permitía partir y quién podía comprometerla?','¿Qué hicieron con el saldo? ¿Qué cambió si fue la obra la que no pudo recibir?','Dos versiones de la misma entrega, cantidad utilizable, hora y aceptación.'],
+ ['Gerencia de la pyme','pyme','¿Cuánto costó la última espera y qué justificaría pagar por evitarla?','¿Cuántas entregas se resolvieron con una llamada? ¿Qué cubre el software actual?','Costos verificables y últimos tres pedidos, incluido uno sin problemas.'],
  ['Proveedor y transporte','despacho','¿Hasta qué hora podían cambiar una pieza sin perder el turno?','¿Quién confirmó la carga corregida y el saldo? ¿Qué habría pasado si planta rechazaba el cambio?','Lista de carga inicial y corregida, hora límite y mensajes de aceptación.'],
  ['Jefe de bodega y compras','despacho','La orden dice 20 y llegan 10. ¿Cómo verificas cuántas se acordaron para hoy?','¿Dónde quedó la última aceptación? ¿Quién puede autorizar un parcial nuevo?','Orden anonimizada, correo o mensaje aceptado, guía y saldo pendiente.'],
  ['Jefatura de obra','cuadrilla','¿Recordás la última vez que una cuadrilla llegó y no pudo empezar?','¿Qué cambió después de programar? ¿Había otro frente disponible? ¿Quién tomó la decisión y cuándo?','Último plan del día y primera evidencia de que el frente estaba bloqueado.'],
@@ -1411,7 +1596,7 @@ function validationView(){
  return `<div class="between solTop"><div><h2>Validación en terreno</h2><p class="desc">${'Pide un parcial pactado y otro imprevisto. Reconstruye lo que cada parte sabía antes de la salida.'}</p></div><div class="rail">${action('notes','Registrar una entrevista','button accent')}${action('view:mentors','Ver mentores')}</div></div>
  ${'<div class="guideSteps">'+[['01','Reconstruye el incidente','¿Qué pasó, quién lo supo primero y a qué hora?'],['02','Busca la otra versión','Contrasta la misma orden con quien recibió el aviso.'],['03','Intenta refutar la idea','¿En qué caso el proceso actual ya lo resuelve mejor?']].map(x=>'<div><span class="stageNo">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>').join('')+'</div>'}
  <div class="segments">${Object.entries(topics).map(([k,t])=>'<button data-go="group:'+k+'" aria-pressed="'+(segment===k)+'">'+t+'</button>').join('')}</div>
- <div class="mentorsGrid">${subset.map(r=>`<article class="panel mentorCard"><div class="between"><span class="eyebrow green">${topics[r.tag]}</span></div><h3>${r.name}</h3><p>${r.q}</p><details><summary>Qué preguntar después</summary><p>${r.follow}</p>${box('Evidencia para pedir',r.item)}</details><div class="between">${action('note:'+r.i,'Tomar nota')}${action('solution:'+(r.tag==='cuadrilla'?'crew':'sync'),'Mostrar caso')}</div></article>`).join('')}</div>
+ <div class="mentorsGrid">${subset.map(r=>`<article class="panel mentorCard"><div class="between"><span class="eyebrow green">${topics[r.tag]}</span></div><h3>${r.name}</h3><p>${r.q}</p><details><summary>Qué preguntar después</summary><p>${r.follow}</p>${box('Evidencia para pedir',r.item)}</details><div class="between">${action('note:'+r.i,'Tomar nota')}${action(r.tag==='pyme'?'proc:demo':'solution:'+(r.tag==='cuadrilla'?'crew':'sync'),'Mostrar caso')}</div></article>`).join('')}</div>
  <div class="briefBox"><h3>Qué cambiaría la propuesta</h3><p>Si ambas partes ya conocen y resuelven el bloqueo antes de viajar, busca otra excepción. Si el dato aparece recién al llegar, descarta prometer prevención. Si solo falta una regla de horario, automatiza esa regla y reserva el agente para contradicciones y coordinación entre empresas.</p><p>Antes de cerrar, pide hablar con alguien que reciba materiales o coordine una cuadrilla. Una opinión experta orienta la prueba. Para medir el problema hacen falta registros de una operación real.</p></div>`
 }
 const mentorPhotos={
@@ -1646,7 +1831,7 @@ function mentorResults(){
  $('#peopleCards').innerHTML=list.map(mentorTile).join('')||'<div class="briefBox"><h3>Sin coincidencias</h3><p>Prueba con otro nombre o quita los filtros.</p>'+action('clearPeople','Ver los 14 mentores')+'</div>';
 }
 function mentorView(){
- return `<div class="between solTop"><div><h2>Guía de mentores</h2><p class="desc">Pregunta quién fija el mínimo para montar, quién puede cambiar la carga y qué resuelve el sistema actual.</p></div>
+ return `<div class="between solTop"><div><h2>Guía de mentores</h2><p class="desc">Pregunta por la última entrega que cambió el turno en una pyme. ¿Quién decidió y cuándo? <a href="#validacion/pyme">Ver preguntas por rol ↗</a></p></div>
  <div class="rail">${action('view:validate','Preguntas por rol')}<a class="button" href="https://hack2026.communityos.io/participantes/mentorias" target="_blank" rel="noopener noreferrer">Zona Hacker ↗</a></div></div>
  ${mentorFocus?'<a class="linkBtn returnPeople" href="#mentores">← Ver los 14 mentores</a>':`
  <div class="peopleTools"><div class="between">
@@ -1671,11 +1856,12 @@ function noteFile(){
 }
 
 const rivals=[
- ['Brody · Buildalytic','Directa','Consulta al proveedor cuando cambian fecha o cantidad. Verifica restricciones y comunica cambios aprobados.','¿Puede conseguir que planta cambie B1 por A10 y confirmar el saldo antes de la salida?',['brodyBuy','brodyPlan']],
+ ['Su-Pply','Compras','Recibe solicitudes y gestiona cotizaciones y aprobaciones hasta emitir una orden.','¿Puede acordar un parcial útil después de la compra?',['supplyCL']],
+ ['Brody · Buildalytic','Directa','Consulta al proveedor cuando cambian fecha o cantidad. Verifica restricciones y comunica cambios aprobados.','¿Negocia el mínimo útil y deja fecha para el saldo antes de comprometer el turno?',['brodyBuy','brodyPlan']],
  ['Dario · BAU AI','Directa','Reserva turnos, concilia la guía con la orden y relaciona un faltante con la actividad afectada.','¿Puede revisar la lista de carga contra la secuencia del frente A antes de recibir la guía?',['bau']],
  ['ICONSTRUYE','Directa','Sigue el despacho, registra recepciones parciales y gestiona existencias y traspasos.','¿Distingue un parcial pactado de un nuevo incumplimiento cuando el acuerdo está en un correo?',['ic','ds','icStore']],
  ['Bot el Constructor · CFO Austral','Directa','Convierte audios y mensajes de WhatsApp en restricciones con fecha y responsable.','¿Contrasta el aviso con el pedido y gestiona con planta la corrección de la carga?',['botCl']],
- ['BorK','Directa','Pide confirmaciones a proveedores y escala desvíos al equipo.','¿Cómo interviene terreno si el proveedor confirma el número correcto de piezas equivocadas?',['bor']],
+ ['BorK','Directa','Pide confirmaciones a proveedores y escala desvíos al equipo.','¿Pregunta al capataz cuántas unidades bastan para iniciar y hasta cuándo puede decidir?',['bor']],
  ['Veyor','Logística','Reprograma entregas cuando cambia la disponibilidad de la obra.','¿Cuándo vale la pena conservar la cita y cambiar solo una pieza?',['veyor']],
  ['Beam AI · beam.ai','Logística','Gestiona compras, cotizaciones y seguimiento hasta entregar.','¿Cómo incorpora la secuencia de una partida? Esta referencia corresponde al agente de compras.',['beamBuy']],
  ['PlanOK','Logística','Controla versiones y aprobaciones. Su agenda de posventa coordina inspecciones y reparaciones en viviendas.','¿Qué paso de un despacho de materiales puede ejecutar una obra con estos módulos?',['planDocs','planPost']],
@@ -1683,20 +1869,63 @@ const rivals=[
  ['Tenna','Multiobra','Localiza activos alternativos y gestiona reasignaciones entre obras.','¿Cómo protege las reservas de las otras obras?',['tenna']],
  ['Procore Dispatch','Multiobra','Asigna cuadrillas y equipos entre proyectos y comunica cambios de programación.','¿Quién verifica la disponibilidad de piezas antes de movilizar?',['proDispatch']]
 ];
-const marketGroups={all:'Todos',directa:'Directa',logistica:'Logística',multiobra:'Multiobra'};
+const marketGroups={all:'Todos',compras:'Compras',directa:'Directa',logistica:'Logística',multiobra:'Multiobra'};
 let marketGroup='all';
 function competitorView(){
  const list=rivals.filter(r=>marketGroup==='all'||r[1]===marketGroups[marketGroup]);
- return `<div class="between solTop"><div><h2>Competencia</h2><p class="desc">Funciones que los fabricantes describen públicamente. Esta selección corresponde al análisis anterior. <a href="#comparador/carga">Abrir las matrices por problema</a>.</p></div>${action('solution:sync','Probar el caso','button accent')}</div>
- <div class="panel compareTest"><div><span class="eyebrow green">Prueba de diferenciación</span><h3>Los dos camiones llevan diez paneles. Solo uno permite montar el frente A.</h3>
- <p>Dar a cada sistema la misma orden, el último acuerdo y la lista de terreno. Cambiar A10 por B1. ¿Detecta la diferencia, pide autorización y obtiene una carga corregida antes de las 15:00?</p></div>
- <div><span class="eyebrow amber">Hipótesis abierta</span><p>Si el sistema actual ya lo hace, descartamos esa ventaja. Si la lista de piezas llega tarde, tampoco podemos anticiparnos. Mediremos tiempo, errores y confirmaciones frente al proceso actual.</p><a href="#historial/v6">Por qué bajamos de 93 a 85 puntos ↗</a></div></div>
+ return `<div class="between solTop"><div><h2>Competencia</h2><p class="desc">Funciones anunciadas por los proveedores. Disponibilidad y adopción en pymes chilenas por verificar.</p></div><a href="#comparador/procurement" class="button accent">Comparar por función</a></div>
+ <div class="panel compareTest"><div><span class="eyebrow green">La prueba de las 120 planchas</span><h3>¿Quién logra acordar 60 para el jueves antes de las 16:00?</h3>
+ <p>BorK ya pide confirmaciones. Brody conecta entregas y programación. Su-Pply cubre la solicitud y la compra. Hay que probar la gestión del parcial y el saldo con el mismo mensaje.</p></div>
+ <div><span class="eyebrow amber">Ventaja por demostrar</span><p>Comparar tiempo, falsas confirmaciones y acuerdos útiles frente a una llamada y el ERP actual. Si la obra no puede recibir, comprobar que se avise también al proveedor.</p><a href="#propuesta/procurement/demo">Probar la excepción ↗</a></div></div>
  <div class="segments">${Object.entries(marketGroups).map(([k,n])=>`<button data-go="competitor:${k}" aria-pressed="${marketGroup===k}">${n} · ${k==='all'?rivals.length:rivals.filter(r=>r[1]===n).length}</button>`).join('')}</div>
  <div class="rivals">${list.map(([name,group,coverage,test,refs])=>`<article class="panel"><div><small class="eyebrow green">${group}</small><h3>${name}</h3></div><div><small>Oferta publicada</small><p>${coverage}</p></div><div><small class="amber">Pregunta pendiente</small><p>${test}</p></div><div class="rail">${refs.map(id=>`<button class="sourceTag" data-go="ref:${id}">${links[id][0].split(' · ').slice(1).join(' · ')||'Fuente'} ${icon('right')}</button>`).join('')}</div></article>`).join('')}</div>
  <div class="briefBox"><h3>¿Qué podría ser difícil de copiar?</h3><p>Con permiso de cada obra, contrastar requisitos por material, cambios aceptados y resultados de montaje. Solo habría una ventaja si ese historial permite resolver más casos a tiempo con menos falsas alarmas. WhatsApp, el seguimiento y los recordatorios ya tienen oferta.</p>${action('validate:tech','Preguntas para el piloto')}</div>`;
 }
 
 const problems=[
+{
+ "id": "procurement",
+ "issue": "sync",
+ "title": "¿Alcanza el material para mañana?",
+ "who": "Administrador de obra pyme",
+ "coverage": "Agente",
+ "signal": "Indirecta",
+ "input": "Mínimo útil y hora límite",
+ "pain": "La pyme compromete una cuadrilla con una fecha que cambió por mensaje. Si nadie aclara el nuevo acuerdo, puede perder un turno o pagar otro flete.",
+ "flow": [
+  "El administrador comparte la compra de 120 planchas para el jueves y el contacto del proveedor.",
+  "El proveedor ofrece 60 para el viernes. Bodega revisa existencias y el capataz fija el mínimo para trabajar.",
+  "El agente solicita 60 el jueves y fecha para el saldo. Si la obra no puede recibir, solicita otra ventana.",
+  "El administrador acepta o escala antes de las 16:00. Bodega verifica después la recepción."
+ ],
+ "breakpoint": "Una oferta del proveedor, una decisión de obra y una recepción son eventos distintos. El silencio deja la entrega sin confirmar.",
+ "evidence": "Gemines 2026, pp. 11–12 y 23. El 67% menciona sincronización con el avance. El 95% factura más de 90.000 UF. CDT y UBB registran esperas. Falta comprobar la incidencia en pymes.",
+ "sources": [
+  "g",
+  "i21",
+  "u25",
+  "b18",
+  "c13",
+  "partialField",
+  "fieldFollow",
+  "teamBrief",
+  "secondReview"
+ ],
+ "market": "Su-Pply cubre solicitudes y cotizaciones. BorK obtiene confirmaciones. Brody gestiona cambios de entrega y planificación. ICONSTRUYE registra parciales.",
+ "tools": [
+  "supplyCL",
+  "bor",
+  "brodyBuy",
+  "brodyPlan",
+  "ic",
+  "beamBuy"
+ ],
+ "gap": "Conseguir un nuevo acuerdo que cubra la cantidad mínima útil antes de comprometer la cuadrilla, sin que la pyme tenga que mantener otro sistema.",
+ "ask": "¿Me muestras el último mensaje que cambió una entrega y hasta qué hora podías reasignar a la cuadrilla?",
+ "test": "Repetir tres pedidos críticos con mensajes anonimizados. Comparar con una llamada, el software actual y el agente usando los mismos plazos.",
+ "metric": "Acuerdos útiles logrados antes del corte, minutos de gestión y falsas confirmaciones. Verificar qué se recibió y si se pudo iniciar.",
+ "kill": "El proceso actual lo resuelve a tiempo con igual esfuerzo, o al enterarse del cambio ya no queda una alternativa viable."
+},
  {
  "id": "acuerdo",
  "issue": "time",
@@ -2105,11 +2334,11 @@ function fieldFile(){
  })];
  downloadTable(rows,'validacion-problemas.csv');
 }
-let problemKey='carga',problemMode='flujo',against='';
+let problemKey='procurement',problemMode='flujo',against='';
 const problemByKey=k=>problems.find(x=>x.id===k);
 const problemModes={flujo:'Flujo',mercado:'Mercado y brecha',prueba:'Cómo probarlo'};
 function problemRoute(id,scope,other){
- problemKey=problemByKey(id)?.id||'carga';
+ problemKey=problemByKey(id)?.id||'procurement';
  problemMode=Object.hasOwn(problemModes,scope)?scope:'flujo';
  against=other!==problemKey&&problemByKey(other)?other:'';
 }
@@ -2151,17 +2380,17 @@ function problemDetail(p){
  block('Qué podría aportar un agente',p.gap,'pFocus')+block('Cuándo dejarlo pasar',p.kill,'pRisk'),
  prueba:()=>block('Preguntar a '+p.who.toLowerCase(),p.ask,'pFocus')+block('Reconstruir con evidencia',p.test)+block('Qué medir',p.metric)+block('Descartar si ocurre esto',p.kill,'pRisk')+assessment(p)
  };
- return `<section class="pCase"><div class="eyebrow">${flowData[p.id].group}</div><h3>${p.title}</h3><a class="linkBtn" href="#top-3/${p.id}">Ver prioridad y responsable ↗</a><p class="caption">Dato decisivo · ${p.input}</p>${modes[problemMode]()}
+ return `<section class="pCase"><div class="eyebrow">${flowData[p.id].group}</div><h3>${p.title}</h3><a class="linkBtn" href="#top-4/${p.id}">Ver prioridad y responsable ↗</a><p class="caption">Dato decisivo · ${p.input}</p>${modes[problemMode]()}
  ${benchLink(p.id,"Matriz de competencia")}<div class="between rule">${action('locate:'+p.issue,'Ubicar en la cadena')}${['carga','turno'].includes(p.id)?action('solution:'+(p.id==='turno'?'crew':'sync'),'Simular caso'):''}</div></section>`;
 }
 function problemsView(){
  const p=problemByKey(problemKey);
  return `<section class="discovery">
- <div class="pIntro"><div><div class="eyebrow">Decisión abierta · 11 problemas</div><h2>¿Qué podemos cambiar a tiempo?</h2>
- <p>Una pieza falta al montar. ¿Nunca salió, se perdió en obra o llegó dañada? Cada causa exige una acción distinta.</p></div>
- <div class="pInsight"><b>84%</b><div>de los 43 mandantes reportó problemas por desconocer el estado de un envío en tránsito. Un 14% los tuvo con frecuencia. ${action('problem:transito','Ver el caso · Gemines p. 24')}</div></div></div>
+ <div class="pIntro"><div><div class="eyebrow">Decisión abierta · 12 problemas</div><h2>¿Qué podemos cambiar a tiempo?</h2>
+ <p>¿Cambió la promesa, falta una pieza o la obra aún no puede recibir? Identifica quién puede intervenir y hasta cuándo.</p></div>
+ <div class="pInsight"><b>67%</b><div>de 43 mandantes menciona sincronizar entregas con el avance. La incidencia en pymes sigue abierta. <a href="#propuesta/procurement/evidencia">Ver evidencia</a></div></div></div>
  <div class="pGrid">
- <section class="panel" id="matrix"><div class="pHead"><h3>Matriz de problemas</h3><p>Selecciona un caso y compáralo con otro. Agrupamos los casos según la decisión que debe tomar el usuario. <a href="#top-3">Ver el top 3</a>.</p></div>
+ <section class="panel" id="matrix"><div class="pHead"><h3>Matriz de problemas</h3><p>Selecciona un caso y compáralo con otro. Agrupamos los casos según la decisión que debe tomar el usuario. <a href="#top-4">Ver el top 4</a>.</p></div>
  <div class="pLine pLabels" aria-hidden="true"><span>Problema y actor</span><span>Señal local</span><span>Oferta actual</span></div>
  ${groupCases(id=>{const x=problemByKey(id),i=Object.keys(flowData).indexOf(id);return `<button class="pLine" data-go="problem:${x.id}" aria-pressed="${p===x}"><span><b>${String(i+1).padStart(2,'0')}</b><strong>${x.title}</strong><small>${x.who}</small></span><span class="pSignal" data-signal="${x.signal}">${x.signal}</span><span>${x.coverage}</span></button>`})}
  <div class="pFoot"><b>Señal local</b> · Encuesta directa del problema, caso documentado o relatado, señal indirecta sobre un tema más amplio, o hipótesis del equipo. Ninguna estima la tasa del incidente.</div></section>
@@ -2172,7 +2401,7 @@ function problemsView(){
  ${problemMode==='prueba'?'<div class="pPicker">'+action('fieldFile','Descargar guía y respuestas · CSV','button')+'</div>':''}
  <div class="pCases${against?' pDual':''}">${problemDetail(p)}${against?problemDetail(problemByKey(against)):''}</div></article></div>
  <section class="pMethod"><h3>Cómo decidir en las próximas entrevistas</h3>
- <p>Empezaría con la misma entrega vista por planta, bodega y terreno. El primer filtro es cuándo se pudo actuar. Los 85 y 75 puntos anteriores priorizaban demos y siguen como referencia histórica.</p>
+ <p>Pide la última reprogramación a administración, proveedor y terreno. El primer filtro es cuándo se pudo actuar. Los 85 y 75 puntos anteriores priorizaban demos y siguen como referencia histórica.</p>
  <div class="pPaths">
  ${[['carga','01 · Antes de salir','¿Existía una lista corregible?','Pedir la versión y la hora. Si planta podía corregir, probar una discrepancia contra el software de carga.'],
  ['piso','02 · Al recibir','¿La pieza entró completa?','Si hay guía firmada, rastrear el último traspaso. Si nunca se registró, probar primero una etiqueta.'],
@@ -2188,6 +2417,7 @@ function problemsView(){
 }
 
 const flowGroups={
+"Abastecimiento pyme": "¿Qué puede comprometer la obra?",
  "Promesa y carga": "¿Qué debe salir de planta?",
  "Transporte y recepción": "¿Podemos recibir a tiempo?",
  "Preparación del frente": "¿Puede empezar la cuadrilla?",
@@ -2195,6 +2425,44 @@ const flowGroups={
  "Crédito y cobro": "¿Qué impide liberar la operación?"
 };
 const flowData={
+"procurement": {
+ "name": "Procurement para pymes",
+ "owner": "Administrador de obra pyme",
+ "group": "Abastecimiento pyme",
+ "path": [
+  "prov",
+  "buy",
+  "store",
+  "co",
+  "crew"
+ ],
+ "statement": "Una pyme compra 120 planchas para el jueves. El proveedor ofrece la mitad el viernes. ¿Hay margen para salvar el turno?",
+ "inputs": [
+  "Administrador · mensaje, orden y contacto",
+  "Capataz y bodega · mínimo útil, stock y hora límite",
+  "Proveedor · cantidad y nueva fecha"
+ ],
+ "when": "Al cambiar el compromiso o faltar respuesta",
+ "task": "Pedir el mínimo a tiempo, aclarar el saldo y escalar si falta acuerdo.",
+ "output": "El administrador recibe una alternativa para aprobar o una alerta antes de las 16:00. Bodega verifica después lo recibido.",
+ "seleccion": [
+  7,
+  5,
+  5,
+  6
+ ],
+ "final": [
+  7,
+  6,
+  5,
+  6
+ ],
+ "pain": 5,
+ "gap": 3,
+ "reason": "Conecta proveedor y terreno con una decisión verificable. Se simulan tres respuestas y la aprobación. Falta interpretar mensajes libres y ejecutar el seguimiento real.",
+ "signal": "La coordinación y las esperas están documentadas. El costo de este evento en pymes sigue abierto.",
+ "delta": "BorK y Brody ya confirman entregas. Falta probar el valor de negociar el mínimo útil por tarea antes del corte."
+},
  "acuerdo": {
   "name": "Parcial mal interpretado",
   "owner": "Encargado de compras",
@@ -2233,43 +2501,43 @@ const flowData={
   "delta": "SourceDay gestiona cambios y divisiones. Queda aclarar compromisos fuera del portal."
  },
  "carga": {
-  "name": "Carga que impide montar",
-  "owner": "Jefe de bodega",
-  "group": "Promesa y carga",
-  "path": [
-   "prov",
-   "buy",
-   "store",
-   "co",
-   "crew"
-  ],
-  "statement": "Llegan diez piezas, pero una corresponde a otro frente. La cuadrilla necesita A1 a A10 y la planta preparó B1 en lugar de A10.",
-  "inputs": [
-   "Compras · orden y último acuerdo por correo",
-   "Jefe de terreno · lista mínima por frente",
-   "Despachador de planta · carga preliminar en Excel"
-  ],
-  "when": "Al recibir la lista, antes de sellar el camión",
-  "task": "Cruzar códigos y revisiones. Pedir el cambio B1 por A10, registrar la respuesta y escalar el silencio.",
-  "output": "Bodega recibe la carga corregida o una excepción con saldo y plazo. Planta confirma la maniobra y terreno decide si monta.",
-  "seleccion": [
-   7,
-   5,
-   6,
-   6
-  ],
-  "final": [
-   7,
-   6,
-   6,
-   6
-  ],
-  "pain": 6,
-  "gap": 4,
-  "reason": "La demo distingue diez correctas, una equivocada y un parcial pactado. Permite verificar el cambio o el rechazo. Falta conectarla a una planta real.",
-  "signal": "Una sola pieza puede frenar toda la partida. CChC describe juegos incompletos. El 67% de Gemines mide coordinación general.",
-  "delta": "StruSoft ya secuencia cargas. Hay que probar si alguien consigue que planta corrija un cambio pedido desde terreno antes de salir."
- },
+ "name": "Carga que impide montar",
+ "owner": "Jefe de bodega",
+ "group": "Promesa y carga",
+ "path": [
+  "prov",
+  "buy",
+  "store",
+  "co",
+  "crew"
+ ],
+ "statement": "Llegan diez piezas, pero una corresponde a otro frente. La cuadrilla necesita A1 a A10 y la planta preparó B1 en lugar de A10.",
+ "inputs": [
+  "Compras · orden y último acuerdo por correo",
+  "Jefe de terreno · lista mínima por frente",
+  "Despachador de planta · carga preliminar en Excel"
+ ],
+ "when": "Al recibir la lista, antes de sellar el camión",
+ "task": "Cruzar códigos y revisiones. Pedir el cambio B1 por A10, registrar la respuesta y escalar el silencio.",
+ "output": "Bodega recibe la carga corregida o una excepción con saldo y plazo. Planta confirma la maniobra y terreno decide si monta.",
+ "seleccion": [
+  6,
+  5,
+  5,
+  6
+ ],
+ "final": [
+  6,
+  6,
+  5,
+  6
+ ],
+ "pain": 5,
+ "gap": 3,
+ "reason": "La simulación cruza listas fijas. Falta verificar que planta comparta la carga a tiempo y acepte corregirla. Por eso revisamos la nota anterior de 80/100.",
+ "signal": "Una sola pieza puede frenar toda la partida. CChC describe juegos incompletos. El 67% de Gemines mide coordinación general.",
+ "delta": "StruSoft ya secuencia cargas. Hay que probar si alguien consigue que planta corrija un cambio pedido desde terreno antes de salir."
+},
  "transito": {
   "name": "Llegada incierta",
   "owner": "Coordinador de recepción",
@@ -2614,6 +2882,7 @@ const juryNames={
  seleccion:['Pertinencia','Avance construido','Decisiones técnicas','Valor de uso'],
  final:['Pertinencia e impacto','Demo funcional','Decisiones técnicas','Claridad y uso previsto']
 };
+let showingMoat=false;
 let juryStage='seleccion',juryOnly=false,topPick='carga';
 const gradeLabel=n=>n.toFixed(Number.isInteger(n)?1:2).replace('.',',');
 function rankedFlows(stage=juryStage,only=juryOnly){
@@ -2638,6 +2907,7 @@ function topAction(a,k){
    ...rankedFlows().map(x=>[x.group,x.name,x.owner,problemByKey(x.id).signal,juryStage,...x.ratings,x.jury.toFixed(2),x.pain,x.gap,x.points,x.inputs.join(' / '),x.output,problemByKey(x.id).kill])],'prioridad-'+juryStage+'.csv');
   return true;
  }
+ showingMoat=false;
  if(a==='juryStage')juryStage=k;
  if(a==='juryMode')juryOnly=k==='pauta';
  topPick=a==='rankCase'?k:rankedFlows()[0].id;
@@ -2677,10 +2947,80 @@ function flowBrief(f){
 function scaleBar(label,value,c){
  return `<div class="rBar" style="--tone:var(--${c})"><span>${label}</span><i><i style="width:${value*100/7}%"></i></i><b>${gradeLabel(value)}</b></div>`;
 }
+// Extra checks complement the three common steps from the full comparison.
+const moatDetails={
+ procurement:{
+  peers:['bor','brodyPlan','ic'],
+  checks:[
+   ['Registrar una recepción parcial','??D','P'],
+   ['Pedir una nueva fecha ante un cambio','~D?','S'],
+   ['Consultar al capataz cuánto necesita para partir','?~?','S']
+  ],
+  learning:'Aprender qué mínimos, saldos y horarios aceptó cada obra y comprobar después si el equipo pudo partir.',
+  trial:'Dar a todos el mismo pedido. Si bastan 60 y el viernes es tarde, ¿quién consigue 60 para el jueves antes de las 16:00?'
+ },
+ carga:{
+  peers:['betsy','wollopit','brodyBuy'],
+  checks:[
+   ['Relacionar piezas con el equipo de montaje','D~?','S'],
+   ['Advertir que un cambio compromete el montaje','DD~','S'],
+   ['Pedir a planta que sustituya una pieza específica','~~?','S']
+  ],
+  learning:'Relacionar los códigos de cada planta con los frentes de montaje y registrar qué sustituciones fueron aceptadas y llegaron a tiempo.',
+  trial:'Presentar diez piezas con B1 en lugar de A10. ¿Quién obtiene la lista corregida antes de sellar el camión?'
+ },
+ descarga:{
+  peers:['unicon','cdirect','veyor'],
+  checks:[
+   ['Seguir el viaje de entrega','DD?','P'],
+   ['Programar una bomba de hormigón','D??','P'],
+   ['Obtener otra hora aceptada por obra y proveedor','~~~','S']
+  ],
+  learning:'Registrar límites de cambio por planta y restricciones físicas por acceso. Contrastar la ventana acordada con la descarga efectiva.',
+  trial:'Una reserva sigue vigente pero el acceso quedó ocupado. ¿Quién evita la salida y obtiene otra ventana antes de que haya un costo?'
+ },
+ turno:{
+  peers:['brodyPlan','impera','proDispatch'],
+  checks:[
+   ['Registrar restricciones de terreno','DD?','S'],
+   ['Confirmar disponibilidad con el subcontratista','D?~','S'],
+   ['Contrastar liberación de terreno y estado del material','~~?','S']
+  ],
+  learning:'Vincular la evidencia de liberación del frente con la hora real de inicio para identificar qué señales anticipan una movilización fallida.',
+  trial:'El material llegó pero el frente sigue ocupado. ¿Quién detecta la contradicción y obtiene la aprobación para cambiar de frente?'
+ }
+};
+const moatRoute=id=>'#top-4/'+id+'/'+juryStage+(juryOnly?'/pauta':'')+'/moat';
+function positionPage(){
+ if(view==='top'&&location.hash.endsWith('/moat')){
+  const panel=$('#moat');panel.focus({preventScroll:true});panel.scrollIntoView({behavior:'instant'});
+ }else window.scrollTo({top:0,behavior:'instant'});
+}
+const moatSigns={D:'✓','~':'≈','?':'—',S:'Demo',P:'Plan'};
+function moatView(id){
+ const model=matrix10[id],extra=moatDetails[id];
+ const peers=extra?extra.peers.map(key=>model.rows.find(r=>r.refs.includes(key))):model.rows.slice(0,3);
+ const rows=model.steps.map((step,i)=>[step,peers.map(r=>r.codes[i]).join(''),demo10[id][i]]);
+ if(extra)rows.splice(2,0,...extra.checks);
+ const labels=[...peers.map(r=>r.name.split(' · ')[0].replace('ConcreteDirect','Concrete\u200bDirect')),'Dinamita'];
+ const mark=(code,i)=>`<td data-col="${labels[i]}"><span class="m11mark" data-mark="${code}" title="${coverage10[code]}" aria-label="${coverage10[code]}">${moatSigns[code]}</span></td>`;
+ return `<section id="moat" class="panel m11" tabindex="-1">
+ <nav class="m11nav" aria-label="Comparar ventajas del Top 4">${rankedFlows().slice(0,4).map(v=>`<a href="${moatRoute(v.id)}" ${id===v.id?'aria-current="page"':''}>${({procurement:'Procurement pyme',descarga:'Descarga',carga:'Carga',turno:'Cuadrilla'})[v.id]||v.name}</a>`).join('')}</nav>
+ <div class="between"><div><span class="eyebrow">Moat · Ventaja por validar</span><h3>${model.name}</h3></div>${benchLink(id,'Comparar las '+model.rows.length+' alternativas')}</div>
+ <p>${wedge10[id]}</p>
+ <div class="m11keys">${Object.keys(moatSigns).map(key=>`<span><b data-mark="${key}">${moatSigns[key]}</b> ${coverage10[key]}</span>`).join('')}</div>
+ <table><caption class="sr10">Capacidades publicadas y alcance de Dinamita · ${model.name}</caption><thead><tr><th scope="col">Capacidad</th>${labels.map((l,i)=>`<th scope="col">${i<3?l:'Dinamita<br><small>Nuestra propuesta</small>'}</th>`).join('')}</tr></thead>
+ <tbody>${rows.map(([t,codes,ours])=>`<tr><th scope="row">${t}</th>${[...codes,ours].map(mark).join('')}</tr>`).join('')}</tbody></table>
+ <p class="m11note">≈ señala una función similar con otro alcance. Una raya indica que no pudimos verificarla. La demo es una simulación local. El plan indica trabajo futuro.</p>
+ <div class="rail"><b>Fuentes</b>${peers.map(r=>r.refs.map((key,i)=>action('ref:'+key,r.name+(r.refs.length>1?' · '+(i+1):''),'sourceTag')).join('')).join('')}</div>
+ ${extra?`<div class="p11cols"><div><h4>¿Qué podría ser difícil de copiar?</h4><p>${extra.learning}</p></div><div><h4>Prueba contra el proceso actual</h4><p>${extra.trial}</p></div></div>`:''}
+ </section>`
+}
+
 function rankSection(v,pos){
- const p=problemByKey(v.id),demo={carga:'despacho',turno:'cuadrilla',descarga:'despacho/4'}[v.id];
+ const p=problemByKey(v.id),demo={procurement:'procurement/demo',carga:'despacho',turno:'cuadrilla',descarga:'despacho/4'}[v.id];
  return `<article id="decisionCase" tabindex="-1" class="panel">
- <div class="between rTitle"><div><div class="eyebrow">#${pos} de 11 · ${v.group}</div><h2>${v.name}</h2></div><button class="linkBtn" data-go="rankList">Ver los 11 ↓</button></div>
+ <div class="between rTitle"><div><div class="eyebrow">#${pos} de 12 · ${v.group}</div><h2>${v.name}</h2></div><button class="linkBtn" data-go="moat">Ver matriz de ventaja competitiva ↓</button></div>
  <div class="rBody"><div><p class="rProblem">${v.statement}</p>${flowBrief(v)}
  <details class="rankGuard"><summary>Control humano, integración y métrica</summary>
  <p>Para el piloto, cargar los antecedentes indicados con fecha, versión e identificador de obra. El usuario responsable debe poder corregir la fuente, detener la solicitud y reabrirla. Registrar motivo, hora y autorización. Sin respuesta, mantener pendiente y escalar.</p>
@@ -2702,19 +3042,27 @@ function groupCases(draw){
   return `<div class="flowGroup"><strong>${name}</strong><span>${question}</span></div>`+keys.map(draw).join('');
  }).join('');
 }
+const briefCases={
+ procurement:'Cambia la entrega. El agente busca un parcial útil antes de fijar el turno.',
+ carga:'Las piezas no sirven para montar. El agente pide a planta una corrección.',
+ turno:'La cuadrilla podría viajar en vano. Verificar material y acceso antes de salir.',
+ descarga:'La obra no puede recibir. El agente pide otra hora antes de despachar.'
+};
 function topView(){
  const list=rankedFlows(),index=list.findIndex(x=>x.id===topPick);
  const toggle=(event,k,label,active)=>`<button data-go="${event}:${k}" aria-pressed="${active}">${label}</button>`;
- return `<section class="rankView"><div class="between rankHead"><div><div class="eyebrow">Track 3 · Agentes para la cadena de valor</div><h2>¿Qué vale la pena demostrar?</h2></div>
+ return `<section class="rankView"><div class="between rankHead"><div><div class="eyebrow">Track 3 · Agentes para la cadena de valor</div><h2>Top 4 · ¿Qué vale la pena demostrar?</h2></div>
  <div class="rail"><div class="switch">${toggle('juryStage','seleccion','Preselección',juryStage==='seleccion')}${toggle('juryStage','final','Final',juryStage==='final')}</div>
  <div class="switch">${toggle('juryMode','equipo','Combinado',!juryOnly)}${toggle('juryMode','pauta','Solo pauta',juryOnly)}</div></div></div>
- <div class="between rLegend"><p>Estimación del equipo sobre 100 · ${juryOnly?'100% pauta estimada. Dolor y brecha se muestran como contexto.':'60% pauta estimada + 20% dolor + 20% brecha agéntica.'} Cada dimensión va de 1 a 7.</p><button data-go="rankMethod" class="linkBtn">Ver criterios y cálculo ↗</button></div>
- <div class="topCards">${list.slice(0,3).map((v,i)=>`<button aria-pressed="${v.id===topPick}" class="panel rankCard" data-go="rankCase:${v.id}">
+ <div class="between rLegend"><p>Estimación del equipo sobre 100 · ${juryOnly?'100% pauta estimada. Dolor y brecha se muestran como contexto.':'60% pauta estimada + 20% dolor + 20% brecha agéntica.'} Cada dimensión va de 1 a 7.</p><button data-go="rankList" class="linkBtn">Ver los 12 ↓</button><button data-go="rankMethod" class="linkBtn">Ver criterios y cálculo ↗</button></div>
+ <div class="topCards">${list.slice(0,4).map((v,i)=>`<button aria-pressed="${v.id===topPick}" class="panel rankCard" data-go="rankCase:${v.id}">
  <span class="rNum">0${i+1}</span><strong>${v.name}</strong><small>${v.owner}</small><span class="rPoints">${v.points}<small>/100</small></span>
+ <span class="rankOne">${briefCases[v.id]||v.statement}</span>
  <div class="rBars">${scaleBar('Pauta',v.jury,'mint')}${scaleBar('Dolor',v.pain,'hot')}${scaleBar('Brecha',v.gap,'vio')}</div></button>`).join('')}</div>
  ${rankSection(list[index],index+1)}
- <div class="rankInsight"><strong>¿Por qué cambian el segundo y el tercer lugar?</strong> La simulación de cuadrillas cubre más decisiones que la de descarga. Al sumar dolor y brecha, la descarga sube por la espera documentada y la posibilidad de verificar la recepción física antes del viaje. En cuadrillas, Brody ya consulta restricciones. La carga sigue primera en las dos etapas. <a href="#comparador/carga">Revisar el contraste de V10 antes de elegir</a>.</div>
- <section id="allRanks"><div class="between"><h2>5 decisiones · 11 problemas</h2>${action('rankFile','Descargar evaluación','button')}</div>
+ ${moatView(topPick)}
+ <div class="rankInsight"><strong>Cómo leer el Top 4.</strong> Procurement reúne la decisión de abastecimiento de una pyme. Carga, descarga y cuadrilla permiten probar etapas concretas. Pueden compartir un incidente. Sus puntajes no se suman. En empates exactos se conserva el orden de la matriz. <a href="#historial/v11">Por qué revisamos el 80 de carga</a>.</div>
+ <section id="allRanks"><div class="between"><h2>6 decisiones · 12 problemas</h2>${action('rankFile','Descargar evaluación','button')}</div>
  <p class="desc">Selecciona una fila para ver el recorrido, la decisión humana y la evidencia. El número indica el lugar en el ranking general.</p>
  <div class="panel"><div class="rankRow rLabels"><span>Problema y responsable</span><span>Pauta</span><span>Dolor</span><span>Brecha</span><span>Total</span></div>
  ${groupCases(id=>{
@@ -2725,6 +3073,57 @@ function topView(){
 }
 
 const matrix10={
+procurement:{
+ "name": "Procurement para pymes",
+ "steps": [
+  "Pedir confirmación de entrega",
+  "Cruzar entrega con la tarea",
+  "Acordar mínimo útil y saldo antes del corte"
+ ],
+ "rows": [
+  {
+   "name": "Su-Pply",
+   "codes": "~??",
+   "note": "Solicita cotizaciones y aclaraciones hasta la orden. Verificar el seguimiento posterior.",
+   "refs": [
+    "supplyCL"
+   ]
+  },
+  {
+   "name": "ICONSTRUYE",
+   "codes": "~??",
+   "note": "Seguimiento de compras y recepción parcial. Probar un cambio acordado por mensaje antes del viaje.",
+   "refs": [
+    "ic"
+   ]
+  },
+  {
+   "name": "BorK",
+   "codes": "D?~",
+   "note": "Consulta fecha y cantidad por correo, WhatsApp y voz. Escala desvíos. Verificar cómo incorpora el mínimo de terreno.",
+   "refs": [
+    "bor"
+   ]
+  },
+  {
+   "name": "Brody · Buildalytic",
+   "codes": "DD~",
+   "note": "Confirma entregas, obtiene nuevos compromisos y revisa su impacto en el programa. Probar si resuelve el parcial por partida.",
+   "refs": [
+    "brodyPlan",
+    "brodyBuy"
+   ]
+  },
+  {
+   "name": "Beam AI",
+   "codes": "~??",
+   "note": "Seguimiento de compras. Verificar si negocia por cantidad útil y plazo de decisión de obra.",
+   "refs": [
+    "beamBuy"
+   ]
+  }
+ ]
+},
  acuerdo:{"name": "Promesa de hoy", "steps": ["Registrar parciales", "Seguir fecha y cantidad", "Probar acuerdo bilateral fuera del ERP"], "rows": [{"name": "ICONSTRUYE", "codes": "D??", "note": "Registra entregas parciales y rechazos al recibir.", "refs": ["ic"]}, {"name": "SourceDay", "codes": "DD~", "note": "División de líneas y revisión por comprador dentro del portal. El acuerdo por correo externo queda por verificar.", "refs": ["sourceSplit", "sourceAgent"]}, {"name": "BorK", "codes": "~D~", "note": "Pide confirmaciones por correo y mensajería y escala desvíos. Falta comprobar la autoridad de cada remitente.", "refs": ["bor"]}, {"name": "Brody", "codes": "~D~", "note": "Sigue cambios del pedido con el proveedor. Verificar si distingue entre una propuesta y una aceptación.", "refs": ["brodyBuy"]}]},
  carga:{"name": "Piezas para montar", "steps": ["Preparar carga por pieza", "Cruzar con montaje", "Conseguir corrección entre empresas antes del corte"], "rows": [{"name": "Dynamics 365", "codes": "~??", "note": "Construye cargas desde líneas de venta y transferencia. Una línea podría representar varias piezas.", "refs": ["msLoads"]}, {"name": "StruSoft IMPACT", "codes": "DD?", "note": "Planifica transporte desde la secuencia de montaje y las pilas de elementos.", "refs": ["stru"]}, {"name": "BETSY", "codes": "~D~", "note": "Vincula elementos, transporte y equipos. Advierte si un cambio pone en riesgo el montaje.", "refs": ["betsy"]}, {"name": "Wollopit", "codes": "DD~", "note": "Ofrece hojas de carga por secuencia, actualización de despacho y alertas ante cambios de fecha.", "refs": ["wollopit"]}, {"name": "Brody", "codes": "?~~", "note": "Gestiona compromisos de entrega y confirmaciones entre empresas. Falta probar el cambio B1 por A10 antes de sellar.", "refs": ["brodyBuy", "brodyPlan"]}, {"name": "BAU AI · Dario", "codes": "~~?", "note": "Compara líneas al recibir y pide el saldo mediante un borrador. Esa evidencia llega después del viaje.", "refs": ["bau"]}, {"name": "ICONSTRUYE", "codes": "~??", "note": "Gestiona compras y recepción parcial. Probar con la lista preliminar del fabricante.", "refs": ["ic"]}, {"name": "BorK", "codes": "??~", "note": "Persigue confirmaciones por correo, WhatsApp y voz. Verificar si obtiene una nueva lista aceptada por planta para ese frente.", "refs": ["bor"]}, {"name": "Beam AI", "codes": "~?~", "note": "Sigue compras hasta la entrega. Falta demostrar validación por código de montaje y respuesta de planta.", "refs": ["beamBuy"]}]},
  descarga:{"name": "Capacidad de descarga", "steps": ["Reservar ventana", "Reprogramar viaje", "Verificar acceso y bomba con obra antes de salir"], "rows": [{"name": "UNICON Chile", "codes": "D~~", "note": "Programa hormigón y bomba y permite seguir el viaje. Reservar la bomba no acredita que pueda operar.", "refs": ["unicon"]}, {"name": "ConcreteDirect", "codes": "DD?", "note": "Modifica y confirma pedidos con seguimiento de entregas.", "refs": ["cdirect"]}, {"name": "Veyor", "codes": "DD~", "note": "Reprograma entregas. Probar una restricción física aparecida después de reservar.", "refs": ["veyor"]}, {"name": "project44", "codes": "DD?", "note": "Ajusta citas en patios ante retrasos. Falta probar el acceso a obra.", "refs": ["proj44"]}, {"name": "Brody", "codes": "D~~", "note": "Coordina entregas y pide confirmaciones de equipos. Falta probar acceso, bomba y corte del proveedor juntos.", "refs": ["brodyBuy"]}]},
@@ -2748,7 +3147,7 @@ const routes10=[
  ['error','Pieza equivocada'],['parcial','Parcial pactado'],['espacio','Sin espacio'],['tarde','Lista tardía']
 ];
 const answers10={pendiente:'Pendiente',acepta:'Planta acepta',rechaza:'Rechaza',silencio:'Sin respuesta'};
-let lane=0,case10='error',reply10='pendiente',benchmark='carga',channel10='correo';
+let lane=0,case10='error',reply10='pendiente',benchmark='carga',channel10='pyme';
 function fromDispatch(id,scope,reply){
  lane=Math.max(0,handoffs.findIndex(h=>String(h.number)===id));
  case10=routes10.some(([k])=>k===scope)?scope:'error';
@@ -2805,7 +3204,7 @@ function dispatchView(){
  </section>
  ${trial10()}
  <section class="dcBoundary"><h3>Qué demostraríamos en el hackathon</h3><p>Una orden, un frente y una decisión reversible. Probar si el jefe de bodega consigue que el proveedor corrija la lista antes del cierre y que el capataz se entere. El plan semanal y el ERP aportan datos. La planificación de cuadrillas sigue en manos de obra.</p>
- <div class="rail"><a href="#comparador/carga">Intentar refutar la ventaja</a><a href="#canales">Probar correo, WhatsApp y voz</a><a href="#propuesta/despacho">Demo paso a paso</a><a href="#top-3">Ver prioridad anterior</a></div></section></section>`
+ <div class="rail"><a href="#comparador/carga">Intentar refutar la ventaja</a><a href="#canales">Probar correo, WhatsApp y voz</a><a href="#propuesta/despacho">Demo paso a paso</a><a href="#top-4">Ver Top 4</a></div></section></section>`
 }
 function trial10(){
  const wrong=case10==='error',fixed=wrong&&reply10==='acepta',late=case10==='tarde',blocked=case10==='espacio';
@@ -2835,6 +3234,7 @@ function trial10(){
  <small>Datos ficticios · Ningún envío real. Aquí el parcial ya se acordó. La demo anterior también prueba el caso de 20 exigibles hoy.</small></article>`
 }
 const wedge10={
+procurement:'Acordar un parcial que permita trabajar y fijar fecha para el saldo antes de perder el turno. Comparar con el ERP y una llamada.',
  acuerdo:'SourceDay ya permite acordar parciales. Solo avanzar si los pactos fuera del ERP generan falsas alarmas que el equipo aún debe conciliar.',
  carga:'BETSY y Wollopit conectan montaje y logística. La prueba pendiente es conseguir que una planta externa corrija la lista a tiempo, con evidencia que bodega y capataz puedan verificar.',
  descarga:'Ya existen agendas y cambios de cita. La posible diferencia es comprobar acceso, receptor y bomba antes del límite y recuperar una ventana viable confirmada por ambas partes.',
@@ -2848,7 +3248,7 @@ const wedge10={
  cobro:'Ya existen estados de pago digitales. Evaluar si es posible separar una objeción con respaldo suficiente y tramitar lo aceptado bajo ese contrato.'
 };
 const coverage10={D:'Documentado','~':'Relacionado','?':'Sin verificar',S:'Simulado',P:'Propuesto'};
-const demo10={acuerdo:'SPP',carga:'SSS',descarga:'PSP',transito:'PPP',piso:'PPP',turno:'SSP',traspaso:'PPP',reposicion:'PPP',cambio:'PPP',credito:'PPP',cobro:'PPP'};
+const demo10={procurement:'SSS',acuerdo:'SPP',carga:'SSS',descarga:'PSP',transito:'PPP',piso:'PPP',turno:'SSP',traspaso:'PPP',reposicion:'PPP',cambio:'PPP',credito:'PPP',cobro:'PPP'};
 function cell10(key,t){
  return `<td data-label="${t}"><span data-cover="${key}">${coverage10[key]}</span></td>`
 }
@@ -2861,8 +3261,8 @@ function comparison10(id){
 }
 function benchView(){
  const id=benchmark, m=matrix10[id],p=problemByKey(id),f=flowData[id],h=handoffs.find(x=>x.ids.includes(id));
- const groups=[...handoffs,{title:'Fuera del piloto',ids:alternatives}];
- return `<section class="dcView"><div class="between dcTitle"><div><div class="eyebrow">Diferenciación · 11 casos</div><h2>¿Qué resuelve ya el mercado?</h2></div>${canvasTabs()}</div>
+ const groups=[{title:'Abastecimiento',ids:['procurement']},...handoffs,{title:'Fuera del piloto',ids:alternatives}];
+ return `<section class="dcView"><div class="between dcTitle"><div><div class="eyebrow">Diferenciación · 12 casos</div><h2>¿Qué resuelve ya el mercado?</h2></div>${canvasTabs()}</div>
  <div class="dcCompare">
  <nav class="panel dcPick" aria-label="Matrices por problema">${groups.map(x=>`<div><h4>${x.number?'Tramo '+x.number+' · ':''}${x.title}</h4>${x.ids.map(k=>pill10('matrix10',k,matrix10[k].name,k===id)).join('')}</div>`).join('')}</nav>
  <div class="dcMatrix"><label class="dcMobilePick">Comparar por problema<select id="select10">${groups.map(x=>`<optgroup label="${x.title}">${x.ids.map(k=>`<option value="${k}" ${id===k?'selected':''}>${matrix10[k].name}</option>`).join('')}</optgroup>`).join('')}</select></label>
@@ -2875,7 +3275,7 @@ function benchView(){
  <section class="panel dcProof"><div class="eyebrow">Hipótesis de ventaja · Sin validar</div><h3>${id==='carga'?'La comparación de códigos se resuelve con una regla. ¿Quién consigue el cambio?':m.steps[2]}</h3>
  <p>${p.gap}</p>
  <div class="dcProofGrid"><div><b>Prueba frente al software actual</b><p>${p.test}</p></div><div><b>Medir</b><p>${p.metric}</p></div><div><b>Descartar si…</b><p>${p.kill}</p></div></div>
- <div class="rail"><a href="#problemas/${id}/prueba">Guía de validación</a><a href="#top-3/${id}">Prioridad V9</a>${h?'<a href="#despacho/'+h.number+'">Ver tramo del flujo</a>':''}${action('export10','Descargar 11 matrices','button')}</div></section>
+ <div class="rail"><a href="#problemas/${id}/prueba">Guía de validación</a><a href="#top-4/${id}">Prioridad actual</a>${h?'<a href="#despacho/'+h.number+'">Ver tramo del flujo</a>':''}${action('export10','Descargar 12 matrices','button')}</div></section>
  ${id==='carga'?'<div class="dcBoundary"><h3>Prueba decisiva para el piloto</h3><p>Dar a planta, al ERP configurado, a Brody o BorK y a Dinamita la misma orden, el mismo correo y el mismo plazo. Comparar también con una planilla y una llamada. Contar solo cambios confirmados en la lista antes del corte y verificados al recibir. Descontar falsos avisos y minutos de coordinación.</p><p>Una defensa futura podría venir de vincular códigos de distintos proveedores, revisiones, límites de cada planta y resultados verificados en obra con permiso de uso. Si el sistema existente ya lo resuelve, conviene integrarlo o abandonar ese alcance. Llamar o leer mensajes ya se ofrece.</p>'+sourceRow(['betsy','wollopit','bor','brodyPlan'])+'</div>':''}
  </div></div></section>`
 }
@@ -2890,6 +3290,7 @@ function matrixCsv(){
  downloadTable(rows,'despacho-comparacion.csv');
 }
 const channelsData={
+ pyme:['Pyme','Pedir una contrapropuesta','Agente → Proveedor','La obra necesita 60 planchas el jueves de 8 a 10. ¿Pueden dejar esas 60 el jueves y completar las 60 restantes el viernes en la misma ventana?','Vincular el pedido al mensaje o correo autorizado y confirmar con bodega el stock disponible. Pedir al capataz el mínimo útil y la hora límite.','Sin respuesta a las 15:30, escalar. Solo el administrador acepta un cambio. Verificar la recepción después.',['teamBrief','gmailApi','eleWA']],
  correo:['Gmail','Encontrar la promesa vigente','Compras → Bodega','OC-1847 · Rev. C. Confirmamos diez paneles hoy y los diez restantes el viernes.','Buscar solo el hilo autorizado de la orden, con remitente y fecha. Guardar el enlace a la aceptación y separar una propuesta posterior.','Con dos versiones contradictorias, pedir confirmación. El ERP conserva la orden.',['gmailApi','sourceAgent']],
  chat:['WhatsApp','Resolver la diferencia por escrito','Bodega → Despachador','Hola, soy el asistente de bodega de Torre B. En la lista aparece B1. ¿Pueden cambiarla por A10 antes de las 15:00 y responder con la lista actualizada?','Canal empresarial individual habilitado. Aceptar texto o audio y mostrar la transcripción para corregir códigos. Pedir una lista con versión y hora.','Un “sí” sin referencia deja la corrección pendiente. Si el mensaje inicia la conversación, usar la plantilla aprobada que corresponda.',['eleWA','eleOut','bor']],
  voz:['Llamada','Escalar una duda urgente','Agente de voz → Planta','Hola, soy el asistente de IA de la obra Torre B. ¿Tienes un minuto para revisar el despacho? Necesitamos el panel A diez en lugar del B uno. ¿Alcanzan a hacer el cambio antes de las tres?','Opción con ElevenLabs. Solo si hay tiempo de actuar, contacto autorizado y permiso para llamar por WhatsApp. Repetir los códigos y solicitar confirmación escrita.','Si rechazan el permiso, hay ruido o no se identifica al responsable, pasar a bodega. Medir si la llamada mejora el cierre frente al mensaje.',['eleWA','eleOut','brodyBuy']],
@@ -2898,44 +3299,54 @@ const channelsData={
 function channelView(){
  const [label,title,route,message,operation,limit,keys]=channelsData[channel10];
  return `<section class="dcView"><div class="between dcTitle"><div><div class="eyebrow">Diseño de interacción · Caso ficticio</div><h2>Un compromiso, varios canales</h2></div>${canvasTabs()}</div>
- <div class="panel dcTrial"><div class="between"><h3>OC-1847 · Frente A</h3><small>Simulación local · Sin conexiones, llamadas ni envíos</small></div>
+ <div class="panel dcTrial"><div class="between"><h3>${channel10==='pyme'?'120 planchas · Piso 4':'OC-1847 · Frente A'}</h3><small>Simulación local · Sin conexiones, llamadas ni envíos</small></div>
  <div class="dcChoices">${Object.entries(channelsData).map(([k,v])=>pill10('channel10',k,v[0],channel10===k)).join('')}</div>
  <div class="dcPanels"><aside aria-live="polite"><div class="eyebrow">${route}</div><h3>${title}</h3><blockquote>${message}</blockquote><small>Ejemplo · ${label}</small></aside>
  <div><h4>Qué haría el agente</h4><p>${operation}</p><h4>Dónde se detiene</h4><p>${limit}</p>${sourceRow(keys)}</div></div></div>
- <section class="dcBoundary"><h3>Qué vale la pena construir primero</h3><p>Probar con una orden exportada, una lista de piezas y una conversación simulada. Una regla compara cantidades y códigos. El modelo interpreta mensajes, detecta ambigüedad y prepara la solicitud. Bodega revisa las acciones externas. Registrar evidencia y respuesta antes de actualizar el estado.</p><p>Agregar voz natural solo si reduce el tiempo hasta una respuesta válida. Comparar texto, audio y llamada con los mismos códigos difíciles, una negativa y un contacto sin permiso.</p><div class="rail"><a href="#despacho">Probar el flujo</a>${benchLink('carga')}</div></section></section>`
+ <section class="dcBoundary"><h3>Qué vale la pena construir primero</h3><p>Probar con un pedido, un mínimo confirmado por terreno y una conversación autorizada. Una regla compara cantidades y códigos. El modelo interpreta mensajes, detecta ambigüedad y prepara la solicitud. El responsable de la compra revisa los cambios. Registrar evidencia y respuesta antes de actualizar el estado.</p><p>Agregar voz natural solo si reduce el tiempo hasta una respuesta válida. Comparar texto, audio y llamada con los mismos códigos difíciles, una negativa y un contacto sin permiso.</p><div class="rail"><a href="#despacho">Probar el flujo</a>${benchLink('carga')}</div></section></section>`
 }
 document.addEventListener('change',e=>{if(e.target.id==='select10')canvasAction('matrix10',e.target.value)});
 
-const routeNames={dispatch:'despacho',bench:'comparador',channels:'canales',top:'top-3',problems:'problemas',competition:'competencia',history:'historial',mentors:"mentores",solve:"propuesta",validate:"validacion",map:'mapa',compare:'intensidad',tech:'brechas',opp:'oportunidades',data:'data-sources'};
+const routeNames={dispatch:'despacho',bench:'comparador',channels:'canales',top:'top-4',problems:'problemas',competition:'competencia',history:'historial',mentors:"mentores",solve:"propuesta",validate:"validacion",map:'mapa',compare:'intensidad',tech:'brechas',opp:'oportunidades',data:'data-sources'};
 function readHash(){
  const [path,id,scope]=location.hash.slice(1).split('/');
- view=Object.keys(routeNames).find(k=>routeNames[k]===path)||'map';
+ view=path==='top-3'?'top':Object.keys(routeNames).find(k=>routeNames[k]===path)||(path?'map':'solve');
  if(view==='dispatch')fromDispatch(id,scope,location.hash.split('/')[3]);
  if(view==='bench')benchmark=Object.hasOwn(matrix10,id)?id:'carga';
- if(view==='channels')channel10=Object.hasOwn(channelsData,id)?id:'correo';
- if(view==='top')topRoute(id,scope,location.hash.split('/')[3]);
+ if(view==='channels')channel10=Object.hasOwn(channelsData,id)?id:'pyme';
+ if(view==='top'){topRoute(id,scope,location.hash.split('/')[3]);showingMoat=location.hash.endsWith('/moat')}
  if(view==='problems')problemRoute(id,scope,location.hash.split('/')[3]);
  if(view==='competition')marketGroup=Object.hasOwn(marketGroups,id)?id:'all';
  if(view==='history')selectedRelease=releaseById(id)||latestRelease;
  if(view==='data'){sourceVersion=releaseById(id)?.id||'';searchText='';sourceFilter='';sortYear=0}
  if(ids.includes(id))chosen=id;
- if(view==='solve'){solution=id==='cuadrilla'?'crew':'sync';resetDemo(/^[0-9]$/.test(scope)&&Number(scope)<demos[solution].variants.length?Number(scope):0)}
+ if(view==='solve'&&(!id||id==='procurement'))startProc(scope);else if(view==='solve'){solution=id==='cuadrilla'?'crew':'sync';resetDemo(/^[0-9]$/.test(scope)&&Number(scope)<demos[solution].variants.length?Number(scope):0)}
  if(view==='mentors')mentorRoute(id);
  if(view==='validate')segment=Object.hasOwn(topics,id)?id:'all';
  if(view==='opp'){strict=scope==='frecuencia';pick=Object.hasOwn(candidates,id)?id:strict?'after':'sync'}
  byScore=view==='map'&&scope==='prioridad';if(view==='map'&&!id)chosen='sync';
 }
-window.addEventListener('hashchange',()=>{close();readHash();render();window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{close();readHash();render();positionPage()});
 
 function render(){
- const hash='#'+routeNames[view]+(view==='dispatch'?'/'+handoffs[lane].number+'/'+case10+'/'+reply10:view==='bench'?'/'+benchmark:view==='channels'?'/'+channel10:view==='top'?'/'+topPick+'/'+juryStage+(juryOnly?'/pauta':''):view==='problems'?'/'+problemKey+'/'+problemMode+(against?'/'+against:''):view==='competition'&&marketGroup!=='all'?'/'+marketGroup:view==='history'?'/'+selectedRelease.id:view==='data'&&sourceVersion?'/'+sourceVersion:view==='mentors'?(mentorFocus?'/'+mentorFocus.key:mentorArea==='all'?'':'/'+mentorArea):view==='solve'?'/'+demoKey(solution)+(scenario?'/'+scenario:''):view==='validate'?(segment==='all'?'':'/'+segment):view==='opp'&&(pick!=='sync'||strict)?'/'+pick+(strict?'/frecuencia':''):view==='map'&&byScore?'/'+chosen+'/prioridad':view==='tech'||(view==='map'&&chosen!=='sync')?'/'+chosen:'');
+ const hash='#'+routeNames[view]+(view==='dispatch'?'/'+handoffs[lane].number+'/'+case10+'/'+reply10:view==='bench'?'/'+benchmark:view==='channels'?'/'+channel10:view==='top'?'/'+topPick+'/'+juryStage+(juryOnly?'/pauta':'')+(showingMoat?'/moat':''):view==='problems'?'/'+problemKey+'/'+problemMode+(against?'/'+against:''):view==='competition'&&marketGroup!=='all'?'/'+marketGroup:view==='history'?'/'+selectedRelease.id:view==='data'&&sourceVersion?'/'+sourceVersion:view==='mentors'?(mentorFocus?'/'+mentorFocus.key:mentorArea==='all'?'':'/'+mentorArea):view==='solve'&&solution==='procurement'?'/procurement'+(procTab==='resumen'?'':'/'+procTab):view==='solve'?'/'+demoKey(solution)+(scenario?'/'+scenario:''):view==='validate'?(segment==='all'?'':'/'+segment):view==='opp'&&(pick!=='sync'||strict)?'/'+pick+(strict?'/frecuencia':''):view==='map'&&byScore?'/'+chosen+'/prioridad':view==='tech'||(view==='map'&&chosen!=='sync')?'/'+chosen:'');
  if(location.hash!==hash){if(location.hash&&location.hash.split('/')[0]!==hash.split('/')[0])history.pushState(null,'',hash);else history.replaceState(null,'',hash)}
  $('#bets').parentElement.hidden=['data','opp','solve','validate','mentors','history','competition','problems','top','dispatch','bench','channels'].includes(view);
 
  document.querySelectorAll('.tabs button,#historyLink,#problemsLink,#topLink,#dispatchLink').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go==='view:'+view)));
  if(view==='bench'||view==='channels')$('#dispatchLink').setAttribute('aria-pressed','true');
- document.title=({dispatch:'Despacho y montaje',bench:'Comparador de software',channels:'Canales del agente',top:'Top 3 del Track 3',problems:'Matriz de problemas','competition':'Competencia','history':'Historial de la base de conocimiento','mentors':mentorFocus?.name||'Guía de mentores','solve':'Propuesta de solución','validate':'Validación','opp':'Oportunidades','data':'Data sources','map':'Mapa de dolores','tech':'Brechas de IA','compare':'Intensidad'})[view]+' · Equipo Dinamita';
+ document.title=({dispatch:'Despacho y montaje',bench:'Comparador de software',channels:'Canales del agente',top:showingMoat?'Ventaja competitiva · '+matrix10[topPick].name:'Top 4 del Track 3',problems:'Matriz de problemas','competition':'Competencia','history':'Historial de la base de conocimiento','mentors':mentorFocus?.name||'Guía de mentores','solve':'Propuesta de solución','validate':'Validación','opp':'Oportunidades','data':'Data sources','map':'Mapa de dolores','tech':'Brechas de IA','compare':'Intensidad'})[view]+' · Equipo Dinamita';
  $('#content').innerHTML=view==='dispatch'?dispatchView():view==='bench'?benchView():view==='channels'?channelView():view==='top'?topView():view==='problems'?problemsView():view==='competition'?competitorView():view==='history'?historyView():view==='mentors'?mentorView():view==='solve'?solutionView():view==='validate'?validationView():view==='data'?dataView():view==='opp'?opportunities():view==='compare'?compareView()+contrast(false):mapView(view==='tech')+(view==='tech'?contrast(true)+techTable():'');
+ const context={
+ map:['Abastecimiento pyme','El proveedor cambia la entrega. ¿Qué necesita terreno para mantener el turno?','propuesta/procurement','Ver propuesta'],
+ tech:['Brecha por verificar','BorK y Brody ya piden confirmaciones. ¿Consiguen el mínimo útil a tiempo?','comparador/procurement','Comparar funciones'],
+ compare:['¿Qué mide el 67%?','Sincronizar entrega y avance es un desafío para el 67% de 43 mandantes. La frecuencia en pymes sigue abierta.','propuesta/procurement/evidencia','Cruzar informes'],
+ opp:['Modelo histórico','Consulta la evaluación vigente para procurement, carga, descarga y cuadrilla.','top-4/procurement','Abrir Top 4'],
+ dispatch:['Caso de paneles','Este flujo detalla qué pasa al preparar la carga. La propuesta pyme comienza antes, al cambiar la promesa.','propuesta/procurement/demo','Simular las 120 planchas'],
+ channels:['Canales del agente','En la pyme se puede iniciar con un mensaje y pedir solo los datos faltantes.','propuesta/procurement/demo','Probar el caso'],
+ solve:solution==='procurement'?null:['Simulación anterior','Los puntajes de estas demos corresponden al modelo histórico V7.','propuesta/procurement','Ver nueva propuesta']
+ }[view];
+ if(context)$('#content').insertAdjacentHTML('afterbegin',`<div class="ctx11"><span><b>${context[0]}</b> · ${context[1]}</span><a href="#${context[2]}">${context[3]} ↗</a></div>`);
  if(view==='mentors')mentorResults();
  if(view==='data')dataRows();
  const g=$('#network');if(g&&g.clientWidth<680){const k=chosen==='permit'?204:chosen==='ownercare'?805:chosen==='job'?617:chosen==='design'?335:chosen==='crew'?452:chosen==='inside'?380:255;g.scrollLeft=k*g.scrollWidth/1004-g.clientWidth/2}
@@ -2947,7 +3358,8 @@ function select(k,mode){
 }
 function go(code){
  const [a,k]=code.split(':');
- if(canvasAction(a,k)||topAction(a,k)||problemAction(code)||demoAction(code))return;
+ if(procurementAction(a,k)||canvasAction(a,k)||topAction(a,k)||problemAction(code)||demoAction(code))return;
+ if(a==='moat'){const target=moatRoute(topPick);if(target===location.hash)positionPage();else location.hash=target;return}
  if(a==='competitor'){marketGroup=k;render();$('.segments [aria-pressed=true]').focus({preventScroll:true});return}
  if(a==='scenario'){close();view='solve';solution='sync';resetDemo(Number(k));render();window.scrollTo(0,0);return}
  if(a==='portrait'){
@@ -2990,7 +3402,7 @@ function go(code){
  if(a==='case')return example(Number(k)||0);
  if(a==='zoom')return openBox('Mapa ampliado',issues[chosen].name,'<div class="graph">'+scene(view==='tech')+'</div>',true);
  close();
- if(a==='view'){if(k==='bench'&&view==='dispatch')benchmark=handoffs[lane].ids[0];if(k==='top')topRoute();if(k==='competition')marketGroup='all';if(k==='history')selectedRelease=latestRelease;if(k==='data'){sourceVersion='';searchText='';sourceFilter='';sortYear=0}if(k==='mentors')mentorRoute();if(k==='solve'&&view!=='solve'){solution=(((view==='opp'?pick:chosen)==='crew')?'crew':'sync');resetDemo()} if(k==='validate')segment='all';if(view==='map'&&byScore&&k==='opp'){strict=false;pick=review[chosen]?chosen:'sync'}view=k;render();window.scrollTo(0,0);return}
+ if(a==='view'){if(k==='bench'&&view==='dispatch')benchmark=handoffs[lane].ids[0];if(k==='top'){showingMoat=false;topRoute()}if(k==='competition')marketGroup='all';if(k==='history')selectedRelease=latestRelease;if(k==='data'){sourceVersion='';searchText='';sourceFilter='';sortYear=0}if(k==='mentors')mentorRoute();if(k==='solve')startProc();if(k==='validate')segment='all';if(view==='map'&&byScore&&k==='opp'){strict=false;pick=review[chosen]?chosen:'sync'}view=k;render();window.scrollTo(0,0);return}
  if(a==='severity'){severity=Number(k);render();$('#content [data-go="severity:'+k+'"]').focus({preventScroll:true});return}
  if(a==='prev'||a==='next'){select(ids[(ids.indexOf(chosen)+(a==='next'?1:-1)+ids.length)%ids.length]);$('#detail [data-go="'+a+'"]').focus({preventScroll:true});return}
  if(a==='market')return select(k,'tech');if(a==='locate'){byScore=false;return select(k,'map')}
@@ -2999,9 +3411,9 @@ function go(code){
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)go(a.dataset.go)});
 document.addEventListener('keydown',e=>{if(e.target.matches('g[data-go]')&&['Enter',' '].includes(e.key)){e.preventDefault();go(e.target.dataset.go)}});
 document.addEventListener('change',e=>{if(e.target.id==='against')problemAction('pCompare:'+e.target.value);if(e.target.id==='sel'){select(e.target.value);$('#sel').focus({preventScroll:true})}});
-$('#bets').innerHTML=[['01 · Primera prueba','Corregir 10 de 20','Compara el último acuerdo y la carga. Pide a planta A10 en lugar de B1 antes de las 15:00.','solution:sync','Simular el despacho'],['02 · Cuadrilla','Confirmar antes de movilizar','Al recibir el conjunto A1 a A10, comprobar si la cuadrilla puede instalar o necesita un frente alternativo.','solution:crew','Simular la movilización'],['03 · Validación','Preguntar por el último incidente','Contrastar la misma operación con el proveedor, la constructora y el instalador. Buscar evidencia que pueda cambiar la decisión.','view:validate','Preparar una entrevista']].map(([n,t,d,a,l])=>'<article class="panel tile"><span class="eyebrow">'+n+'</span><h3>'+t+'</h3><p class="desc">'+d+'</p>'+action(a,l)+'</article>').join('');
+$('#bets').innerHTML=[['01 · Pyme','Recuperar el turno','El proveedor ofrece 60 el viernes. Averigua qué cantidad necesita la cuadrilla el jueves.','proc:demo','Simular el cambio'],['02 · Cuadrilla','Confirmar antes de movilizar','Al recibir el conjunto A1 a A10, comprobar si la cuadrilla puede instalar o necesita un frente alternativo.','solution:crew','Simular la movilización'],['03 · Validación','Preguntar por el último incidente','Contrastar la misma operación con el proveedor, la constructora y el instalador. Buscar evidencia que pueda cambiar la decisión.','view:validate','Preparar una entrevista']].map(([n,t,d,a,l])=>'<article class="panel tile"><span class="eyebrow">'+n+'</span><h3>'+t+'</h3><p class="desc">'+d+'</p>'+action(a,l)+'</article>').join('');
 $('#totals').textContent=catalog.length+' fuentes';
-readHash();render()
+readHash();render();if(showingMoat)positionPage();
 </script>
 </body>
 </html>

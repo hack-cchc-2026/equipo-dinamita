@@ -40,7 +40,7 @@ test('Cada referencia tiene una versión, metadatos y enlaces válidos a la matr
   assert.deepEqual(result.ids,result.meta);
   assert.deepEqual(result.invalid,[]);
   assert.deepEqual(result.scores,[85,75]);
-  assert.equal(result.sources,79);
+  assert.equal(result.sources,82);
 });
 
 test('Navegación sin desborde, fichas, comparación e historial',async()=>{
@@ -54,10 +54,10 @@ test('Navegación sin desborde, fichas, comparación e historial',async()=>{
       assert.ok(body.length>200,tab);
       assert.doesNotMatch(body,/undefined|NaN/);
       if(tab==='mentors') assert.equal(await page.locator('.person').count(),14);
-      if(tab==='competition') assert.equal(await page.locator('.rivals article').count(),11);
+      if(tab==='competition') assert.equal(await page.locator('.rivals article').count(),12);
     }
   }
-  for (const [idx,n] of [22,10,6,2,2,9,1,17,2,8].entries()){
+  for (const [idx,n] of [22,10,6,2,2,9,1,17,2,8,3].entries()){
     const hash='v'+(idx+1);
     await page.locator('.kbEntry[href="#historial/'+hash+'"]').click();
     await page.waitForSelector('.kbEntry[href="#historial/'+hash+'"][aria-current]');
@@ -107,7 +107,7 @@ test('Despacho compara compromisos y piezas, registra aceptación, rechazo y sil
   assert.match(await content('.outcome'),/Mantener el turno/);
 });
 
-test('Once problemas, trazabilidad y comparación por enlace en celular y escritorio',async()=>{
+test('Doce problemas, trazabilidad y comparación por enlace en celular y escritorio',async()=>{
   await page.goto(base+'#problemas/carga/mercado/piso');
   await page.waitForSelector('.pDual');
   assert.match(await content('.pDual'),/StruSoft/);
@@ -117,7 +117,7 @@ test('Once problemas, trazabilidad y comparación por enlace en celular y escrit
     invalid:problems.filter(p=>!issues[p.issue]||p.flow.length!==4||!p.kill||!p.metric||[...p.sources,...p.tools].some(k=>!sourceOrigin.has(k))),
     unused:Object.keys(problemSources).filter(k=>!problems.some(p=>[...p.sources,...p.tools].includes(k)))
   }));
-  assert.deepEqual(audit,{count:11,invalid:[],unused:[]});
+  assert.deepEqual(audit,{count:12,invalid:[],unused:[]});
   await page.selectOption('#against','reposicion');
   await click('pMode:prueba');
   await page.reload();
@@ -151,7 +151,7 @@ test('La guía distingue datos desconocidos, descarte y prueba, y exporta respue
   assert.match(await page.locator('.pCheck [aria-live]').first().innerText(),/Probar en paralelo/);
   const sheet=await download('fieldFile');
   assert.match(sheet,/Probar en paralelo/);
-  assert.equal(sheet.split('\r\n').length,12);
+  assert.equal(sheet.split('\r\n').length,13);
   await page.reload();
   assert.equal(await page.locator('[data-observe="piso"]').first().inputValue(),'');
 });
@@ -168,7 +168,7 @@ test('Las fichas de fuentes permiten volver al flujo o al contraste comercial',a
   assert.match(await content('.pCase'),/70%/);
 });
 
-test('Top 3 del Track 3, pesos, cobertura y cambio de orden por etapa y lectura',async()=>{
+test('Top 4 del Track 3, pesos, cobertura y cambio de orden por etapa y lectura',async()=>{
   await page.goto(base+'#top-3');
   const result=await page.evaluate(()=>({
     groups:Object.keys(flowGroups).length,
@@ -179,19 +179,19 @@ test('Top 3 del Track 3, pesos, cobertura y cambio de orden por etapa y lectura'
         [v.gap,v.pain,...v.seleccion,...v.final].some(n=>n<1||n>7);
     }),
     weights:juryWeights,
-    totals:rankedFlows().slice(0,3).map(x=>[x.id,x.points])
+    totals:rankedFlows().slice(0,4).map(x=>[x.id,x.points])
   }));
-  assert.deepEqual(result,{groups:5,invalid:[],weights:[25,30,25,20],totals:[['carga',80],['descarga',73],['turno',70]]});
-  assert.equal(await page.locator('.flowGroup').count(),5);
-  assert.equal(await page.locator('#allRanks button.rankRow').count(),11);
+  assert.deepEqual(result,{groups:6,invalid:[],weights:[25,30,25,20],totals:[['descarga',73],['procurement',72],['carga',70],['turno',70]]});
+  assert.equal(await page.locator('.flowGroup').count(),6);
+  assert.equal(await page.locator('#allRanks button.rankRow').count(),12);
   await click('juryMode:pauta');
   await click('juryStage:final');
-  assert.match(await content('.topCards .rankCard:nth-child(2)'),/Cuadrilla/);
+  assert.match(await content('.topCards .rankCard:nth-child(3)'),/Cuadrilla/);
   await page.locator('#allRanks [data-go="rankCase:reposicion"]').click();
   await page.reload();
   assert.match(await content('#decisionCase'),/Demo funcional/);
   assert.match(await content('#decisionCase'),/repuesto/);
-  assert.equal((await download('rankFile')).split('\r\n').length,12);
+  assert.equal((await download('rankFile')).split('\r\n').length,13);
   await click('rankMethod');
   assert.match(await content('dialog'),/Preselección/);
   await click('close');
@@ -250,7 +250,7 @@ test('Cada matriz enlaza sus fuentes y separa funciones publicadas de la propues
     invalid:Object.values(matrix10).filter(m=>m.steps.length!==3||m.rows.length<3||m.rows.some(r=>!r.refs.length||!r.refs.every(k=>links[k]?.[1].startsWith('https://')&&sourceOrigin.has(k))||!/^[D?~]{3}$/.test(r.codes))),
     n:Object.values(matrix10).flatMap(m=>m.rows).length
   }));
-  assert.deepEqual(result,{cases:11,missing:[],invalid:[],n:49});
+  assert.deepEqual(result,{cases:12,missing:[],invalid:[],n:54});
   for(const width of [320,390,1440]){
     await page.setViewportSize({width,height:880});
     for(const key of await page.evaluate(()=>Object.keys(matrix10))){
@@ -264,9 +264,68 @@ test('Cada matriz enlaza sus fuentes y separa funciones publicadas de la propues
   await click('matrix10:carga');await click('ref:betsy');
   assert.match(await content('dialog'),/BETSY/);await click('close');
   const csv=await download('export10');
-  assert.equal(csv.split('\r\n').length,result.n+12);
+  assert.equal(csv.split('\r\n').length,result.n+13);
   assert.match(csv,/Wollopit/);
   await page.goto(base+'#comparador/constructor');
   await page.waitForSelector('.dcSummary');
   assert.match(await content('.dcSummary'),/Piezas para montar/);
+});
+
+test('Pyme · la oferta cubre el mínimo solo si llega a tiempo y el administrador acepta',async()=>{
+  await page.goto(base+'#propuesta/procurement/demo');
+  await page.waitForSelector('.p11sim');
+  for(const [key,expected] of [['rechaza','Jueves sin cobertura'],['silencio','Sin confirmación']]){
+    await click('reply:'+key);
+    assert.match(await content('.p11result aside'),new RegExp(expected));
+    assert.equal(await button('resolve:aprobar').count(),0);
+    await click('resolve:escalar');
+    assert.match(await content('.p11result aside'),/Escalado/);
+  }
+  await click('minimum:120');await click('reply:acepta');
+  assert.match(await content('.p11result aside'),/Faltan 60/);
+  assert.equal(await button('resolve:aprobar').count(),0);
+  await click('minimum:60');await click('reply:acepta');
+  await click('resolve:rechazar');
+  assert.match(await content('.p11result aside'),/descartado/);
+  await click('resolve:reset');await click('reply:acepta');await click('resolve:aprobar');
+  assert.match(await content('.p11result aside'),/Parcial aprobado.*|Bodega aún debe verificar/);
+  await click('pitch');await click('proc:demo');
+  assert.match(await content('.p11result aside'),/Turno en riesgo/);
+  await page.goto(base+'#data-sources');
+  await page.fill('#query','procurement');
+  assert.ok(await page.locator('#records tr').count()>=10);
+});
+test('Las cuatro fichas comparan seis capacidades y muestran la prueba de diferenciación',async()=>{
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:850});
+    for (const path of ['','/demo','/mercado','/evidencia']){
+      await page.goto(base+'#propuesta/procurement'+path);
+      await page.waitForSelector('.p11nav [aria-current][href="#propuesta/procurement'+path+'"]');
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+    }
+    await page.goto(base+'#top-4');
+    await page.waitForSelector('#moat');
+    for (const key of ['descarga','procurement','carga','turno']){
+      await click('rankCase:'+key);
+      await click('moat');
+      assert.equal(await page.locator('#moat tbody tr').count(),6);
+      assert.equal(await page.locator('#moat [data-mark]').count(),29);
+      assert.equal(await page.locator('#moat tbody td:last-child [data-mark=D]').count(),0);
+      assert.match(await content('#moat'),/Prueba contra el proceso actual/);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+    }
+  }
+});
+
+test('Los enlaces de ventaja abren la matriz correcta y conservan la pauta',async()=>{
+  await page.goto(base+'#top-4/procurement/seleccion/moat');
+  await page.reload();
+  await page.waitForSelector('#moat .m11nav [aria-current]');
+  assert.ok(await page.locator('#moat').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<35));
+  assert.match(await content('#moat h3'),/Procurement/);
+  await page.locator('.m11nav a[href*="/turno/"]').click();
+  await page.waitForSelector('.m11nav [aria-current][href*="/turno/"]');
+  assert.match(await content('#moat h3'),/cuadrilla/);
+  await click('view:top');
+  assert.doesNotMatch(page.url(),/moat/);
 });

@@ -2,6 +2,12 @@
 
 Track 3 · Agentes para la cadena de valor · Chile
 
+**V11 · [Procurement para pymes](https://mapa-dinamita-cchc.vercel.app/#propuesta/procurement)** El administrador necesita saber si tendrá el mínimo para empezar antes de comprometer la cuadrilla. [Simular las 120 planchas](https://mapa-dinamita-cchc.vercel.app/#propuesta/procurement/demo) · [Cruce de informes](https://mapa-dinamita-cchc.vercel.app/#propuesta/procurement/evidencia) · [Top 4 de doce casos](https://mapa-dinamita-cchc.vercel.app/#top-4) · [Comparar ventajas](https://mapa-dinamita-cchc.vercel.app/#top-4/procurement/seleccion/moat).
+
+El puntaje combinado de preselección estima el potencial de demo con la pauta del evento, dolor y brecha. Descarga obtiene 73, procurement 72, carga y cuadrilla 70. La nota de carga se revisó por la dependencia de una lista oportuna y una corrección todavía sin comprobar. El segmento pyme y el retorno son hipótesis. Las referencias internas reutilizan evidencia anterior.
+
+Las matrices de ventaja toman tres pasos de `matrix10` y tres comprobaciones específicas de `moatDetails`. Cada ficha distingue cobertura publicada, relacionada, sin verificar, simulada y propuesta. Los enlaces anteriores de Top 3 siguen disponibles como alias.
+
 **V10 · [¿Podemos montar mañana?](https://mapa-dinamita-cchc.vercel.app/#despacho)** La pizarra reúne entrega, disponibilidad y movilización en un solo flujo. El [comparador](https://mapa-dinamita-cchc.vercel.app/#comparador/carga) contiene 11 matrices y permite exportar la cobertura y sus fuentes. La vista [Canales y voz](https://mapa-dinamita-cchc.vercel.app/#canales) usa mensajes ficticios. [Encargo de segunda revisión](docs/evidencia/revision-fable.md).
 
 **V9 · [Top 3 del Track 3](https://mapa-dinamita-cchc.vercel.app/#top-3).** Once casos en cinco grupos. La vista separa preselección y final según las bases v4 del 17 de diciembre, págs. 9–10 y 16. El modo combinado usa 60% pauta estimada, 20% dolor y 20% brecha. Las notas son estimaciones internas. El análisis y los datos de entrada por responsable se encuentran en `flowData`.

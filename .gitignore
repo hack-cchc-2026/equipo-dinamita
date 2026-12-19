@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.vercel/
+node_modules/
+tmp/
+output/
+# Grabaciones, transcripciones y herramientas de uso local
+mentoria-*/
+*.wav
+*.m4a
+*.mp3
+*.mp4
+scripts/transcribir_mentoria.py
+scripts/voz_local.swift

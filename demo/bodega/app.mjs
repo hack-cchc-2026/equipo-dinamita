@@ -1,6 +1,6 @@
 import { evento, local, servidor } from './adaptador.mjs'
 import { disponible } from './modelo.mjs'
-import { crearGuion, pintarActividad, pintarComparacion, pintarDani, referencia } from './presentacion.mjs'
+import { crearGuion, pintarActividad, pintarComparacion, referencia } from './presentacion.mjs'
 
 const $ = id => document.getElementById(id)
 const texto = (id, valor) => { $(id).textContent = valor }
@@ -308,9 +308,7 @@ function pintar() {
   texto('origen-actividad', (pasos ? 'Guion simulado' : !remoto ? 'Simulación local' :
     c.ensayo_equipo ? 'Simulación en equipo' : 'Estado del servidor') + ' · Rev. ' + c.revision)
   pintarComparacion(c, pasos ? c.antes : antes, hora)
-  ver('cliente', presentando)
   ver('terminar', !!pasos)
-  if (presentando) pintarDani(c, hora, dia, remoto && !c.ensayo_equipo)
   texto('nota-presentacion', [oc, c.material, fecha, ctx.minutos_hasta_uso + ' min hasta el uso (estimado)'].join(' · '))
   ver('guion', !!pasos)
   ver('iniciar-guion', !remoto && !pasos)
@@ -343,7 +341,7 @@ function presentar(activo) {
   presentando = activo
   document.body.classList.toggle('proyector', activo)
   $('presentar').setAttribute('aria-pressed', activo)
-  texto('presentar', activo ? 'Salir' : 'Presentar')
+  texto('presentar', activo ? 'Salir' : 'Comparar')
   ver('pantalla', activo && document.fullscreenEnabled)
   ver('comparativa', activo)
   ver('pie-presentacion', activo)
@@ -385,10 +383,6 @@ $('auto').onclick = () => {
   }, 10000)
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pausar() })
-$('ver-datos').onclick = () => {
-  pausar()
-  $('datos').showModal()
-}
 $('ensayar').onclick = $('iniciar-guion').onclick = iniciarGuion
 $('anterior').onclick = () => avanzar(-1)
 $('siguiente').onclick = () => avanzar(1)
@@ -403,7 +397,7 @@ $('pantalla').onclick = async () => {
   }
 }
 document.addEventListener('keydown', e => {
-  if (!presentando || $('datos').open || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('select,input,textarea')) return
+  if (!presentando || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('select,input,textarea')) return
   if (e.key === 'Escape' && !document.fullscreenElement) presentar(false)
   if (pasos && ['ArrowRight', 'ArrowLeft'].includes(e.key)) {
     e.preventDefault()

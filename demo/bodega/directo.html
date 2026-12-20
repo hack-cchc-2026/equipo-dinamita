@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Despacho · Panel en vivo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./directo.css">
+</head>
+<body>
+  <svg class="simbolos" aria-hidden="true">
+    <symbol id="datos" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3.5"/><path d="M3 5v14c0 5 18 5 18 0V5M3 12c0 5 18 5 18 0"/></symbol>
+    <symbol id="dani" viewBox="0 0 24 24"><path d="M10 3C9 10 8 11 2 13c6 1 7 3 8 9 2-6 3-8 9-9-6-2-7-3-9-10ZM19 1v7m-3.5-3.5h7"/></symbol>
+    <symbol id="aviso" viewBox="0 0 24 24"><path d="M3 18c4-4 0-14 9-14s5 10 9 14zM10 21q2 2 4 0M12 2v2"/></symbol>
+    <symbol id="flecha" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+  </svg>
+  <header><nav>
+    <div class="marca"><svg width="31" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#54dbac" d="m0 9 16-8 16 8-16 8z"/><path fill="#19a88b" d="m0 16 5-2.5L16 19l11-5.5 5 2.5-16 8z"/><path fill="#067063" d="m0 23 5-2.5L16 26l11-5.5 5 2.5-16 8z"/></svg>Despacho</div>
+    <div id="estado" role="status">Conectando…</div>
+    <time id="lectura"></time>
+    <button id="actualizar" title="Actualizar" aria-label="Actualizar"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
+    <button id="pantalla" title="Pantalla completa" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+  </nav></header>
+  <main>
+    <p id="error" role="alert" hidden></p>
+    <section id="panel" hidden>
+      <div class="cabecera">
+        <div><p id="obra"></p><h1 id="actividad"></h1></div>
+        <div class="reloj"><span>Reloj de obra</span><strong id="reloj"></strong></div>
+      </div>
+      <div class="columnas">
+        <section id="base">
+          <div class="entre">
+            <h2><svg><use href="#datos"/></svg>Base de datos</h2>
+            <button id="detalle" aria-haspopup="dialog">Ver cifras</button>
+          </div>
+          <div class="fuentes">
+          <div><svg class="escena" viewBox="0 0 180 122" aria-hidden="true">
+                <defs>
+                  <g id="nivel">
+                    <path fill="#94b8bb" d="M36 46l54 21v11L36 57z"/>
+                    <path fill="#477681" d="M90 67l40-17v11L90 78z"/>
+                    <path fill="#123f48" d="M40 49l12 4v7l-12-4zm17 6 12 5v7l-12-5zm17 7 12 5v7l-12-5zm20 6 13-6v7l-13 6zm17-7 14-6v7l-14 6z"/>
+                    <path fill="#e4f0e9" d="M33 42l57 22 43-18v4L90 68 33 46z"/>
+                  </g>
+                </defs>
+                <path fill="#082b31" d="M9 87l82 34 81-33-81-33z"/>
+                <g stroke="#ffd079" stroke-linejoin="round" stroke-width="2" fill="none">
+                  <path d="M128 94V21h10v69m-10-6 10-12-10-12 10-12-10-12 10-12M66 21h96v-6H66zM78 15l55-12 21 12m-26 0 5-12 5 12m-56 6v9"/>
+                  <path fill="#ffb558" d="M148 22h14v9h-14zm-22 0h13v9h-13z"/>
+                </g>
+                <g transform="translate(-10 -4) scale(1 .83)">
+                  <use href="#nivel" y="65"/><use href="#nivel" y="52"/>
+                  <use href="#nivel" y="39"/><use href="#nivel" y="26"/><use href="#nivel" y="13"/>
+                  <use href="#nivel"/>
+                  <path fill="#a4ffd0" d="M33 42l44-18 56 22-43 18z"/>
+                  <path fill="#32d8a1" d="M33 42l57 22v14L33 56z"/>
+                  <path fill="#159978" d="M90 64l43-18v14L90 78z"/>
+                  <path fill="none" stroke="#ccffe6" stroke-width="2" d="M33 42l57 22 43-18M42 43V33m15 4V27m19 3V20m-15 30V40m23 19V49m30-4V35"/>
+                </g>
+              </svg>
+            <small>Programa</small>
+            <b id="dato0"></b><span id="nota0"></span>
+          </div>
+          <div><svg class="escena" viewBox="0 0 180 122" aria-hidden="true">
+                <defs>
+                  <g id="pila">
+                    <path fill="#0b6463" d="M0 0l28 11v10L0 10z"/>
+                    <path fill="#139575" d="M28 11l22-9v10L28 21z"/>
+                    <path fill="#80f7be" d="M0 0l22-9 28 11-22 9z"/>
+                    <path fill="none" stroke="#a7fad9" d="M0 3l28 11 22-9M0 7l28 11 22-9"/>
+                    <path fill="none" stroke="#116864" stroke-width="2" d="M8 13V3l21-9M21 18V8l21-9"/>
+                  </g>
+                </defs>
+                <path fill="#082b31" d="M3 83l80 38 91-37-75-33z"/>
+                <path fill="#759da3" d="M19 45l68 28v33L19 79z"/>
+                <path fill="#315e68" d="M87 73l65-27v34l-65 26z"/>
+                <path fill="#0b313b" d="M93 77l52-22v26l-52 22zM23 54l59 24v5L23 59z"/>
+                <path fill="#d1e5e5" d="M14 42l37-8 38 32v8L14 44z"/>
+                <path fill="#589499" d="M51 34l69-28 38 32-69 28z"/>
+                <path fill="#b9d7d9" d="M14 42l69-28 37-8-69 28z"/>
+                <path fill="none" stroke="#92c3c2" stroke-width="2" d="M59 31l38 32M69 27l38 32M79 23l38 32M89 19l38 32M99 15l38 32M109 11l38 32"/>
+                <path fill="#edf8ed" d="M89 66l69-28v6L89 72z"/>
+                <path fill="#ffbf6e" d="M24 66l49 20v6L24 72z"/>
+                <use href="#pila" x="80" y="91"/><use href="#pila" x="80" y="80"/>
+
+                <use href="#pila" x="117" y="93"/>
+              </svg>
+            <small>Bodega</small>
+            <b id="dato1"></b><span id="nota1"></span>
+          </div>
+          <div><svg class="escena" viewBox="0 0 180 122" aria-hidden="true">
+                <defs>
+                  <g id="rueda">
+                    <ellipse fill="#091f2b" rx="8" ry="11"/>
+                    <ellipse fill="#cce2dd" rx="4.5" ry="6.5"/>
+                    <ellipse fill="#395761" rx="2" ry="3"/>
+                  </g>
+                </defs>
+                <path fill="#082b31" d="M11 74l101 44 65-26-98-41z"/>
+                <path fill="#0d2330" d="M15 65l94 39 51-23-90-35z"/>
+                <use href="#rueda" x="34" y="74"/><use href="#rueda" x="53" y="82"/>
+                <use href="#rueda" x="107" y="101"/><use href="#rueda" x="148" y="89"/>
+                <path fill="#bdd9de" d="M15 28l72 29v33L15 61z"/>
+                <path fill="#f3faf2" d="M15 28l47-19 72 29-47 19z"/>
+                <path fill="#608d9a" d="M87 57l47-19v33L87 90z"/>
+                <path stroke="#789da9" stroke-width="1.6" d="M25 34v27m9-23v27m9-23v27m9-24v27m9-24v27m9-23v27m9-23v27"/>
+                <path fill="#cf692b" d="M91 60l16 7 13 19v18l-29-12z"/>
+                <path fill="#ffe3a5" d="M91 60l43-18 16 7-43 18z"/>
+                <path fill="#ffad51" d="M107 67l43-18 13 19v18l-43 18V86z"/>
+                <path fill="#103344" d="M110 69l39-16 10 14-39 16zM95 66l9 4 10 14-19-8z"/>
+                <path fill="#43616b" d="M118 70l10-4 9 9-11 5z"/>
+                <path fill="#fffbcb" d="M122 90l8-3v5l-8 3zm32-13 7-3v5l-7 3z"/>
+                <path fill="#35515c" d="M133 87l18-8v6l-18 8zM119 100l45-19v6l-45 19z"/>
+                <use href="#rueda" x="101" y="97"/>
+              </svg>
+            <small>Entrega</small>
+            <b id="dato2"></b><span id="nota2"></span>
+          </div>
+          </div>
+          <svg class="rutas" viewBox="0 0 600 42" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M100 3v8q0 11 12 11h128q13 0 13 16v4M300 3v39M500 3v8q0 11-12 11H360q-13 0-13 16v4"/>
+            <circle cx="100" cy="4" r="3"/><circle cx="300" cy="4" r="3"/><circle cx="500" cy="4" r="3"/>
+          </svg>
+          <div class="faltante">Planchas faltantes al inicio</div>
+          <div class="comparar">
+            <div id="antes"><span></span><strong></strong></div>
+            <svg id="cambio"><use href="#flecha"/></svg>
+            <div id="ahora"><span></span><strong></strong></div>
+          </div>
+        </section>
+        <section id="agente">
+          <div class="entre">
+            <h2><svg><use href="#dani"/></svg>Dani <span>· Agente</span></h2>
+            <span id="version"></span>
+          </div>
+          <div id="decision">
+            <div id="autor"></div>
+            <h3 id="propuesta"></h3>
+            <p id="llegada"></p>
+            <div id="lineas"></div>
+          </div>
+          <div class="accion">
+            <svg><use href="#aviso"/></svg>
+            <div><strong id="accion"></strong><p id="vence"></p></div>
+          </div>
+        </section>
+      </div>
+      <section id="vigilancia">
+        <div class="entre"><h2>Bandeja proactiva</h2><span id="cantidad"></span></div>
+        <ul id="pendientes"></ul>
+      </section>
+      <footer><span id="caso"></span><span>Solo lectura · WhatsApp en otra ventana</span></footer>
+    </section>
+    <div id="notificacion" role="status" hidden></div>
+    <dialog id="dialogo" aria-labelledby="titulo">
+      <form method="dialog" class="entre"><h2 id="titulo">Detalle de la base</h2><button>Cerrar</button></form>
+      <p id="origen"></p>
+      <table><thead><tr><th>Material</th><th>Físico</th><th>Útil</th><th>A tiempo</th><th>Faltan</th></tr></thead><tbody id="materiales"></tbody></table>
+      <h3>Entregas vigentes</h3>
+      <ul id="entregas"></ul>
+      <h3>Fuentes de Supabase</h3>
+      <p>Programa y cobertura · <code>cad_faltante</code></p>
+      <p>Inventario y entregas · <code>cad_stock_estado</code>, <code>cad_entrega_vigente</code></p>
+      <p>Propuesta y responsables · <code>cad_caso_motor</code>, <code>cad_evento</code>, <code>cad_evento_linea</code>, <code>cad_bandeja</code></p>
+      <p id="evidencia"></p>
+    </dialog>
+  </main>
+  <script type="module" src="./panel.mjs"></script>
+</body>
+</html>

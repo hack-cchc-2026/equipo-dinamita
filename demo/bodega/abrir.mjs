@@ -27,7 +27,7 @@ export function crearServidor(ensayoEquipo) {
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const s = crearServidor()
-  s.listen(Number(process.argv[2] || 4173), '127.0.0.1', () => {
+  s.listen(Number(process.argv[2] || 4175), '127.0.0.1', () => {
     console.log('Despacho · http://127.0.0.1:' + s.address().port + '/ensayo.html')
   })
 }

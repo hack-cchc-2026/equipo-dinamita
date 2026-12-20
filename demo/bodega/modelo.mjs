@@ -87,15 +87,6 @@ function proyectar(c) {
   return { ...c, cobertura, acciones, siguiente }
 }
 
-// Escenarios locales excluyentes. Cada horario sustituye al compromiso previo.
-export function compararTurnos(c) {
-  if (c.recepcion || c.fase === 'escalada') return []
-  return c.contexto.ofertas.map(oferta => {
-    const { cobertura } = proyectar({ ...c, oferta, compromiso: oferta, fase: 'confirmada' })
-    return { oferta, faltan: cobertura.faltan, aTiempo: cobertura.a_tiempo > 0 }
-  })
-}
-
 export function iniciar(caso, config) {
   validarCaso(caso)
   exigir(caso.simulado === true, 'El ensayo solo admite datos ficticios')

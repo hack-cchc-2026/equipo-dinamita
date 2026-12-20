@@ -16,8 +16,12 @@ const html = plantilla
   .replace(/<script type="module">[\s\S]*?<\/script>/, () => '<script>' +
     portatil.replaceAll('</script', '<\\/script') + '</script>')
 await mkdir(new URL('output/', dir), { recursive: true })
-await writeFile(new URL('output/Despacho.html', dir), html)
-console.log('Copia autónoma en demo/bodega/output/Despacho.html')
+await writeFile(new URL('output/Ensayo.html', dir), html)
+// El acceso anterior a la presentación exige siempre el servidor conectado.
+await writeFile(new URL('output/Despacho.html', dir),
+  '<!doctype html><html lang="es"><meta charset="utf-8"><title>Despacho en vivo</title>' +
+  '<p><a href="http://127.0.0.1:4173/">Abrir Despacho en vivo</a> en el equipo conectado a Supabase.</p></html>')
+console.log('Simulación autónoma en demo/bodega/output/Ensayo.html')
 
 // El puente de Carlos solo sirve un conjunto fijo de nombres. Unir los módulos de
 // la interfaz sin incluir los JSON locales. El puente proporciona su propio caso.

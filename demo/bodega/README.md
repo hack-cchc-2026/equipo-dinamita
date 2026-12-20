@@ -1,29 +1,29 @@
-# Decisión de bodega · Despacho
+# Despacho · Panel conectado de Clau
 
-Entrega de Clau para el [issue 1](https://github.com/hack-cchc-2026/equipo-dinamita/issues/1). La obra ficticia es Edificio Horizonte, Torre A, piso 6. La única orden mostrada es `OC-4812`, partida `IWP-062`. [Recorrido de 80 segundos para Alberto](RECORRIDO.md) · [Contrato propuesto para Carlos](INTEGRACION.md).
+[Issue 1](https://github.com/hack-cchc-2026/equipo-dinamita/issues/1) · [Guion para Alberto](RECORRIDO.md) · [Integración con Carlos](INTEGRACION.md)
 
-## Abrir y reiniciar
+## Proyectar en vivo
 
-Desde la raíz del repositorio con Node.js 20 o posterior, sin instalar paquetes ni configurar credenciales, ejecuta
+Usar Node.js 20.10 o posterior en el equipo autorizado. Desde la raíz del repositorio, instalar las dependencias una vez y arrancar el panel.
 
 ```sh
-node demo/bodega/abrir.mjs
+npm ci --prefix demo/bodega --ignore-scripts --no-audit --no-fund
+npm --prefix demo/bodega start
 ```
 
-Abre [ensayo.html en el servidor local](http://127.0.0.1:4173/ensayo.html) y pulsa **Usar obra de ejemplo**. Para cambiar el puerto, agrega un número al comando. Presiona Ctrl+C para detenerlo. El servidor solo expone los archivos públicos de la pantalla en la interfaz local.
+Abrir [el panel conectado](http://127.0.0.1:4173/) y WhatsApp en otra ventana. En el puerto 4173 los enlaces anteriores a `ensayo.html` también abren el panel en vivo. La hora de la barra es la de lectura. El reloj de obra pertenece a la simulación de logística que corre en la base compartida. La marca **Escenario** proviene de la capa del evento guardado en Supabase.
 
-**Reiniciar** vuelve a leer los dos JSON y limpia el historial. Recargar vuelve al ingreso. Cada pestaña conserva los cambios en memoria. No hay acceso a Supabase, a los agentes de voz ni a canales de mensajería.
+El comando equivale a `node --env-file=.env demo/bodega/directo.mjs`. El archivo privado en la raíz debe definir `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE`, `PGSSLMODE=verify-full` y `PGSSLROOTCERT` con la ruta del certificado desde esa carpeta. Mantener estos archivos fuera de Git y del navegador. El caso de cantidad por defecto es `CANT-P4`. Se puede seleccionar otro caso de cantidad mediante `DESPACHO_CASO` al iniciar el proceso.
 
-El archivo [caso.json](caso.json) conserva el ejemplo del reparto. [simulacion.json](simulacion.json) separa los datos adicionales del prototipo, los turnos ficticios y los 60 minutos supuestos para recepción y traslado. Se usa la hora de Santiago. No se estima una hora límite con `plazo_aviso_horas: null`.
+- **Base de datos** muestra el programa vigente y el anterior, las existencias, el siguiente tramo pendiente y los faltantes. **Ver cifras** desglosa los materiales y las entregas vigentes.
+- **Dani** muestra la propuesta registrada, el siguiente responsable y el vencimiento. Una contraoferta queda identificada como tal. La pantalla solo atribuye una solicitud a Dani cuando coinciden el actor y el rol del evento.
+- **Bandeja proactiva** lee las acciones abiertas de la obra, ordenadas por vencimiento. El caso principal se destaca en verde. La bandeja no certifica envíos. La conversación ocurre en WhatsApp.
 
-## Presentar ante el jurado
+Se consulta Supabase al abrir, cada tres segundos después de cada lectura visible y al regresar a la pestaña. Un fallo oculta los datos y activa reintentos. Para recuperar la vista, usar **Actualizar** o recargar. Ctrl+C detiene el proceso. Reiniciarlo vuelve a consultar la base sin modificar su reloj ni sus casos.
 
-- Abre el [guion de ocho pasos](http://127.0.0.1:4173/ensayo.html?guion=1) o pulsa **Ver a Dani en acción** en la copia autónoma. **▶ Auto** avanza cada diez segundos y se detiene al final. Usa ← y → para controlar el ritmo. **Salir del guion** conserva el caso manual previo.
-- La ilustración reúne programa, bodega y camión. El chat de WhatsApp recrea una respuesta breve para bodega. Tras aprobar en pantalla aparece un borrador para envío manual. **Ver datos** pausa el guion y muestra las fuentes equivalentes de Nexo, el último cambio y el resultado de cada turno hipotético. Estas alternativas se calculan solo en la simulación.
-- [Presentación interactiva](http://127.0.0.1:4173/ensayo.html?presentar=1). El botón **Presentar** conserva los controles y muestra la comparación. Puedes ampliar a pantalla completa y usar **Salir** para volver a bodega. Al cambiar el inicio o confirmar un acuerdo se conserva la lectura anterior. Antes del primer cambio se muestra un solo valor.
-- En la vista de bodega se pueden desplegar **Actividad de Dani** e **Historial de la decisión**. Se distinguen oferta, OK, confirmación y recepción. Las frases del chat se generan a partir del estado, sin llamar al agente ni a WhatsApp.
+## Ensayo aislado del issue 1
 
-![El mismo camión deja 10 o 25 placas faltantes según la hora de uso](02-inicio-08.png)
+En el puerto 4175 se conserva el caso ficticio `OC-4812/IWP-062` del piso 6 para probar decisiones manuales. Este ensayo está separado del panel en vivo. Ejecutar `node demo/bodega/abrir.mjs` y abrir [la simulación](http://127.0.0.1:4175/ensayo.html). **Reiniciar** restaura los dos archivos JSON locales. **Comparar** permite revisar el antes y después. El guion de ocho pasos solo se ofrece en la simulación.
 
 ## Ensayar en dos ventanas
 
@@ -33,14 +33,14 @@ Para demostrar la actualización automática con un servidor de prueba local, ej
 node demo/bodega/equipo.mjs
 ```
 
-1. Abre [bodega en el proyector](http://127.0.0.1:4174/ensayo.html?modo=servidor&presentar=1) y [el control de ensayo](http://127.0.0.1:4174/ensayo.html?modo=control) en dos ventanas visibles del mismo equipo. En la segunda, pulsa **Simular terreno y proveedor**.
+1. Abre [bodega de prueba](http://127.0.0.1:4174/ensayo.html?modo=servidor&presentar=1) y [el control de ensayo](http://127.0.0.1:4174/ensayo.html?modo=control) en dos ventanas visibles del mismo equipo. En la segunda, pulsa **Simular terreno y proveedor**.
 2. En control, selecciona las 12:00. En bodega, aprueba. Confirma en control y adelanta el inicio a las 08:00. La pantalla compara 10 y 25 sin recargar.
 3. Ofrece 25 a las 07:00, aprueba en bodega y reduce la oferta a 15 en control. Verifica que caduca el OK. Aprueba otra vez, confirma en control y simula la recepción. **Reiniciar** en control limpia las dos ventanas.
 4. **Actualizar** fuerza una lectura en bodega. La pantalla consulta el caso cada dos segundos mientras está visible y vuelve a consultarlo al regresar. Si se pierde la conexión, conserva la última lectura y suspende las decisiones hasta recuperarla.
 
 La API de ensayo solo escucha en 127.0.0.1. Su estado vive en memoria hasta detener el proceso con Ctrl+C. Si reinicias el proceso, recarga ambas ventanas para comenzar una sesión nueva. Para conectar un servicio de Carlos, consulta [INTEGRACION.md](INTEGRACION.md).
 
-## Qué comprobar
+## Qué comprobar en el ensayo
 
 | Paso | Útiles del frente | Confirmadas a tiempo | Faltan | Aceptadas de la OC |
 | --- | ---: | ---: | ---: | ---: |
@@ -54,23 +54,17 @@ La API de ensayo solo escucha en 127.0.0.1. Su estado vive en memoria hasta dete
 
 En otra corrida, confirma las 25 a las 07:00 para cubrir las 40. Las reservas del piso 5 se mantienen. **Corregir** permite pedir una cantidad u hora distinta. Un pedido de corrección requiere una oferta posterior. **Más escenarios** prueba silencio y respuestas de revisiones vencidas. Compras recibe la responsabilidad de resolver el saldo en la simulación.
 
-## Pruebas y copia autónoma
+## Pruebas
 
-Los dos primeros comandos funcionan sin dependencias de desarrollo. El primero mantiene el escenario de Parque Alerce separado, con sus siete resultados originales. El segundo comprueba el modelo, el reinicio y el adaptador mediante servidores locales efímeros.
+Después de instalar las dependencias, ejecutar desde la raíz.
 
 ```sh
 node demo/ensayo.mjs
-node --test demo/bodega/bodega.test.mjs
-```
-
-Para generar la copia autónoma y probar el navegador, instala solo las dependencias de esta carpeta. Playwright utiliza Chrome instalado en el equipo. Para Edge, usa `NAVEGADOR=msedge` en el entorno.
-
-```sh
-npm ci --prefix demo/bodega --ignore-scripts --no-audit --no-fund
-npm --prefix demo/bodega run portatil
+npm --prefix demo/bodega test
 npm --prefix demo/bodega run test:ui
+npm --prefix demo/bodega run test:directo
 ```
 
-Abre `demo/bodega/output/Despacho.html` con doble clic, incluso sin internet. Integra una instantánea de ambos JSON. Vuelve a generarla si cambian los datos. La prueba de navegador también la regenera, recorre escritorio de 1440 × 900, móvil de 390 × 844 y copia autónoma de 360 × 800. Verifica los ocho pasos a 1440 × 810, 1280 × 720 y 1024 × 768 sin desplazamiento vertical, la pantalla completa, la versión móvil, la recuperación HTTP y las dos ventanas. Guarda las capturas en `output/`.
+Las dos últimas pruebas usan Chrome. Para Edge, definir `NAVEGADOR=msedge`. Solo `test:directo` requiere el panel conectado en 4173. Comprueba la lectura, siete tamaños de pantalla y la recuperación al interrumpir la red solo en la pestaña de prueba. Guarda capturas locales en `output/`. Ninguna prueba escribe en Supabase ni envía mensajes.
 
-El comando también genera `output/puente/` para Carlos. La [guía de integración](INTEGRACION.md) explica las diferencias entre la obra local y el caso del puente. Las pruebas del servidor usan respuestas simuladas y no acceden a canales externos.
+El comando `npm --prefix demo/bodega run portatil` genera el acceso local `output/Despacho.html`, el ensayo aislado `output/Ensayo.html` y los archivos del adaptador de bodega en `output/puente/`. El acceso a la presentación requiere el servidor conectado.

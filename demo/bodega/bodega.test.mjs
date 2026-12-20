@@ -7,7 +7,7 @@ import { aplicar, iniciar, validarCaso } from './modelo.mjs'
 import { evento, local, servidor } from './adaptador.mjs'
 import { crearServidor } from './abrir.mjs'
 import { crearEquipo } from './equipo.mjs'
-import { actividad, crearGuion, referencia, vistaDani } from './presentacion.mjs'
+import { actividad, crearGuion, referencia } from './presentacion.mjs'
 
 const leer = async f => JSON.parse(await readFile(new URL(f, import.meta.url), 'utf8'))
 const caso = await leer('caso.json')
@@ -19,47 +19,6 @@ const cambiar = (c, inicio) => actuar(c, 'programa', { inicio })
 const mediodia = () => cambiar(base(), config.inicio_alternativo)
 const confirmar = c => actuar(actuar(c, 'aprobacion'), 'confirmacion')
 const recibir = c => evento(c, 'recepcion', { ...c.compromiso, guia: 'SIM-GD-1' })
-
-const horaLocal = fecha => new Date(fecha).toLocaleTimeString('es-CL', {
-  timeZone: config.zona, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-})
-
-test('La propuesta y el borrador reflejan la autorización vigente. Solo bodega cambia el stock', () => {
-  const guion = crearGuion(base(), horaLocal)
-  const copia = structuredClone(guion)
-  const vistas = guion.map(({ caso }) => vistaDani(caso, horaLocal))
-  assert.deepEqual(vistas[1].opciones.map(o => o.faltan), [25, 0, 10])
-  assert.match(vistas[1].mensaje, /25 placas a las 07:00/)
-  assert.equal(vistas[1].transporte, 'Llega tarde')
-  assert.deepEqual(vistas.map(v => Boolean(v.borrador)), [false, false, false, true, false, true, false, false])
-  assert.match(vistas[3].borrador, /25 placas/)
-  assert.match(vistas[4].mensaje, /Caducó.*15 placas/)
-  assert.match(vistas[5].borrador, /15 placas/)
-  assert.equal(vistas[6].stock, '15 de 75 útiles')
-  assert.equal(vistas[7].stock, '30 de 90 útiles')
-  assert.equal(vistas[7].opciones.length, 0)
-  assert.deepEqual(guion, copia)
-})
-
-test('La vista del servidor muestra sus datos sin inventar opciones ni escrituras', () => {
-  const c = mediodia()
-  c.historial.at(-1).detalle = 'Cambio de programa en la obra'
-  const v = vistaDani(c, horaLocal, () => '15 dic', true)
-  assert.equal(v.cambio, 'Cambio de programa en la obra')
-  assert.equal(v.opciones.length, 0)
-  assert.match(v.mensaje, /15 placas a las 10:00 del 15 dic/)
-  assert.equal(v.borrador, undefined)
-})
-
-test('El chat distingue una corrección, el silencio y una respuesta de otra revisión', () => {
-  const correccion = actuar(base(), 'correccion', total)
-  const silencio = actuar(correccion, 'silencio', {})
-  const tardia = aplicar(silencio, evento(silencio, 'confirmacion', total, 1))
-  assert.match(vistaDani(correccion, horaLocal).mensaje, /corregir/)
-  assert.match(vistaDani(silencio, horaLocal).mensaje, /Compras/)
-  assert.match(vistaDani(tardia, horaLocal).mensaje, /tarde/)
-  assert.equal(vistaDani(tardia, horaLocal).borrador, undefined)
-})
 
 test('Ejemplo del issue 1. La oferta o el OK solos no cubren material', () => {
   const c = base()

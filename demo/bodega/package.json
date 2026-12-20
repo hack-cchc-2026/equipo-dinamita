@@ -2,14 +2,19 @@
   "name": "bodega",
   "private": true,
   "scripts": {
-    "start": "node abrir.mjs",
+    "start": "cd ../.. && node --env-file=.env demo/bodega/directo.mjs",
+    "ensayo": "node abrir.mjs",
     "equipo": "node equipo.mjs",
-    "test": "node --test bodega.test.mjs",
+    "test": "node --test bodega.test.mjs panel.test.mjs",
+    "test:directo": "node probar-directo.mjs",
     "portatil": "node empaquetar.mjs",
     "test:ui": "node empaquetar.mjs && node navegador.mjs"
   },
   "devDependencies": {
     "esbuild": "0.27.3",
     "playwright-core": "1.58.2"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
   }
 }

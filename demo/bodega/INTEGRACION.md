@@ -1,15 +1,30 @@
 # Integración de Clau y Carlos
 
-El escenario local funciona en `codex/cadena-ficticia`, con base en `origin/dev` a partir de `343996e`. El adaptador se probó con respuestas simuladas en Chrome y con dos ventanas conectadas a [un servidor local de ensayo](README.md#ensayar-en-dos-ventanas). Falta probarlo con el servicio de Carlos. Esta carpeta no modifica el servidor de Carlos, los agentes, el esquema ni las migraciones.
+## Panel conectado
 
-## Puente de Carlos y alcance del chat
+La presentación consulta directamente las vistas de Nexo en Supabase. [lectura.mjs](lectura.mjs) usa una conexión con TLS verificado y una consulta parametrizada en una transacción de solo lectura. [panel.sql](panel.sql) obtiene una instantánea por petición. [directo.mjs](directo.mjs) solo acepta GET en la interfaz local. El navegador consume `/api/panel`, sin contactos ni texto de mensajes.
 
-Referencia revisada en [despacho-mcp, 7e388b3](https://github.com/hack-cchc-2026/equipo-dinamita/blob/7e388b3/ops/despacho-mcp/README.md) y [guion de Dani v003](https://github.com/hack-cchc-2026/equipo-dinamita/blob/7e388b3/agents/dani/whatsapp/v003/system-prompt.txt). El chat es ilustrativo. En esa versión Dani consulta datos y deja el texto al operador. Escribir OK en WhatsApp no registra una aprobación. El operador envía el borrador al proveedor por separado.
+| Resultado | Fuente |
+| --- | --- |
+| Obra, zona y hora | `cad_obra`, `cad_reloj` |
+| Actividad, inicio y faltante de las dos últimas revisiones | `cad_faltante` por actividad y revisión |
+| Existencias y útiles | `cad_stock_estado`, reserva propia y asignación de `cad_faltante` con la regla del puente |
+| Tramos pendientes | `cad_entrega_vigente` por OC, actividad y material |
+| Fase y propuesta vigente | `cad_caso_motor.propuesta_evento`, `cad_evento` y `cad_evento_linea` |
+| Acciones, roles y plazos de la obra | `cad_bandeja` |
+
+Para el caso de cantidad se usa por defecto el identificador del [puente de Carlos](https://github.com/hack-cchc-2026/equipo-dinamita/blob/fe8fbe1/ops/despacho-mcp/src/bodega.js). La propuesta pertenece a Dani si la solicitud tiene persona `DES-01` y rol `agente`. El rótulo de escenario respeta `cad_evento.capa`. Una tarea pendiente y una propuesta son registros distintos. El [despachador proactivo](https://github.com/hack-cchc-2026/equipo-dinamita/blob/fe8fbe1/ops/despacho-mcp/src/despachador.js) controla por separado si ya avisó a la persona. El panel no consulta ese archivo privado ni ejecuta el despachador.
+
+La primera lectura establece una referencia. Las siguientes notifican una solicitud nueva de Dani o una acción nueva en bandeja, una sola vez mientras se mantenga. Si varios cambios suceden entre dos lecturas se muestra el estado vigente y se prioriza el aviso de la propuesta. El panel no acredita el envío ni la recepción de un mensaje. Las acciones de WhatsApp que no cambien las vistas de la base no se reflejarán aquí.
+
+## Adaptador de bodega y simulación separados
+
+El código de operación del issue 1 sigue disponible para la integración con el servicio HTTP de Carlos. Su prueba usa respuestas simuladas. Las rutas de ese servicio son independientes del panel de presentación.
 
 - La obra local sigue en `OC-4812/IWP-062`. El puente entrega su propio `caso.json` con `OC-1795/CANT-P4` por defecto. Se deben usar el mismo origen y el identificador que entregue el puente. No mezclar los dos recorridos.
 - Ejecuta `node demo/bodega/empaquetar.mjs` con las dependencias de desarrollo instaladas. Para probar la interfaz en el puente, Carlos puede indicar la ruta absoluta de `demo/bodega/output/puente/` con separador final como opción `raiz` de `crearPuente`. Esta carpeta contiene HTML, CSS y un único `app.mjs` con los módulos unidos, sin los JSON locales. La lista de archivos de la versión revisada omite `presentacion.mjs`, por lo que servir el código fuente directamente requiere que Carlos habilite ese archivo.
-- El adaptador conserva el reparto de `contexto.materiales`, las fechas y los campos `titulo` y `detalle` del historial. La vista de datos muestra las fuentes de referencia y el último evento disponible. No representa un registro de consultas SQL. Los tres turnos hipotéticos y la recepción manual del guion solo pertenecen al ensayo.
-- En el puente revisado, `aprobacion` registra el OK de bodega y `correccion` equivale a rechazar la propuesta y derivarla a Compras. Con `contexto.motor.aplicado` activo, la pantalla indica esa consecuencia antes de decidir. El chat no hace POST.
+- El adaptador conserva el reparto de `contexto.materiales`, las fechas y los campos `titulo` y `detalle` del historial. Los tres turnos hipotéticos y la recepción manual del guion solo pertenecen al ensayo.
+- En el puente revisado, `aprobacion` registra el OK de bodega y `correccion` equivale a rechazar la propuesta y derivarla a Compras. Con `contexto.motor.aplicado` activo, la pantalla indica esa consecuencia antes de decidir.
 
 ## Cómo reproducir el intercambio
 

@@ -758,7 +758,7 @@ insert into nexo.cad_persona (id, nombre, cargo, rol, empresa_rut, telefono, tel
     ('COM-01', 'Felipe Ríos', 'Encargado de adquisiciones', 'compras', '77.341.065-8', '+56 9 0000 0103', true, 'Decide recargos, compras nuevas y faltantes escalados', 1500000),
     ('OTE-01', 'Paula Méndez', 'Ingeniera de oficina técnica', 'oficina_tecnica', '77.341.065-8', '+56 9 0000 0104', true, 'Emite las revisiones del programa y los planos de despiece', 0),
     ('ADM-01', 'Rodrigo Fuentes', 'Administrador de obra', 'administracion', '77.341.065-8', '+56 9 0000 0105', true, 'Aprueba cambios al programa de obra', 0),
-    ('PRV-01', 'Andrea Rojas', 'Ejecutiva comercial', 'proveedor', '76.552.871-2', '+56 9 0000 0201', true, 'Ofrece y confirma cambios de despacho de la OC-1795', null),
+    ('PRV-01', 'Alonso Rojas', 'Ejecutivo comercial', 'proveedor', '76.552.871-2', '+56 9 0000 0201', true, 'Ofrece y confirma cambios de despacho de la OC-1795', null),
     ('PLA-01', 'Jorge Contreras', 'Jefe de despacho de planta', 'planta', '77.068.334-3', '+56 9 0000 0301', true, 'Arma la carga y confirma cambios hasta la hora de corte', null),
     ('SUB-01', 'Héctor Muñoz', 'Capataz de tabiquería', 'subcontrato', '76.834.217-2', '+56 9 0000 0401', true, 'Coordina las cuadrillas de tabiques', null),
     ('DES-01', 'Dani', 'Asistente de IA de Despacho', 'agente', null, null, false, 'Calcula, propone y redacta. No aprueba ni confirma', null);

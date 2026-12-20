@@ -36,7 +36,7 @@ Además pidió que el panel admin reaccione siempre a lo que pasa a través del 
 ### Base compartida (Supabase, esquema `nexo`)
 
 - Obra ficticia Edificio Mirador Los Aromos. Reloj de simulación: 15 de diciembre de 2027, 09:00, America/Santiago.
-- Casos de Dani: `CANT-P4` (planchas, OC-1795), `IDEN-1847` (paneles, cambiar B1 Rev. B por A10 Rev. B), `IDEN-1852` (C6 Rev. A contra Rev. B). Personas: BOD-01 Luis Vera, PRV-01 Andrea Rojas, COM-01, PLA-01, TER-01, DES-01 Dani.
+- Casos de Dani: `CANT-P4` (planchas, OC-1795), `IDEN-1847` (paneles, cambiar B1 Rev. B por A10 Rev. B), `IDEN-1852` (C6 Rev. A contra Rev. B). Personas: BOD-01 Luis Vera, PRV-01 Alonso Rojas, COM-01, PLA-01, TER-01, DES-01 Dani.
 - Casos de Clau: `ART-SEM-9701` a `9710` (seguimiento semanal), con 26 eventos y 10 propuestas.
 - Motor: vistas `cad_bandeja` y `cad_caso_motor`; funciones `cad_registrar_*`; **`cad_registro` guarda cada acción del agente**, aceptada o rechazada, con resumen y hora real.
 - Acceso: `~/.config/nexo-handoff/nexo.py` (`consultar` solo lectura, `ensayar` hace rollback, `aplicar` confirma). Único rol con login: `nexo_fable`, **con escritura** y **límite de 5 conexiones** que comparten el panel, Dani en la VM y el equipo.

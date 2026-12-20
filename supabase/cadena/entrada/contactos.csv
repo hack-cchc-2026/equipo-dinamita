@@ -4,7 +4,7 @@ TER-01;Camila Soto;Jefa de terreno;terreno;77.341.065-8;+56 9 0000 0102;sí;Deci
 COM-01;Felipe Ríos;Encargado de adquisiciones;compras;77.341.065-8;+56 9 0000 0103;sí;Decide recargos, compras nuevas y faltantes escalados;1500000
 OTE-01;Paula Méndez;Ingeniera de oficina técnica;oficina_tecnica;77.341.065-8;+56 9 0000 0104;sí;Emite las revisiones del programa y los planos de despiece;0
 ADM-01;Rodrigo Fuentes;Administrador de obra;administracion;77.341.065-8;+56 9 0000 0105;sí;Aprueba cambios al programa de obra;0
-PRV-01;Andrea Rojas;Ejecutiva comercial;proveedor;76.552.871-2;+56 9 0000 0201;sí;Ofrece y confirma cambios de despacho de la OC-1795;
+PRV-01;Alonso Rojas;Ejecutivo comercial;proveedor;76.552.871-2;+56 9 0000 0201;sí;Ofrece y confirma cambios de despacho de la OC-1795;
 PLA-01;Jorge Contreras;Jefe de despacho de planta;planta;77.068.334-3;+56 9 0000 0301;sí;Arma la carga y confirma cambios hasta la hora de corte;
 SUB-01;Héctor Muñoz;Capataz de tabiquería;subcontrato;76.834.217-2;+56 9 0000 0401;sí;Coordina las cuadrillas de tabiques;
 DES-01;Dani;Asistente de IA de Despacho;agente;;;no;Calcula, propone y redacta. No aprueba ni confirma;

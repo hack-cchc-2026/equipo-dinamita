@@ -147,6 +147,7 @@ Los archivos de `demo/` mueven el caso `CANT-P4` con las funciones del motor. Se
 | `02_contraoferta.sql` | La distribuidora ofrece 130 ST y 48 RH. El OK anterior de bodega caduca |
 | `03_confirmacion.sql` | La distribuidora confirma la v2. Se rechaza si bodega no la aprobó |
 | `reiniciar.sql` | Vuelve la base al estado inicial. Borra los eventos, las propuestas y el registro de **todos** los casos, también los de seguimiento semanal (`ART-SEM-…`) que cargó el panel de Arteria. No usarlo en la base compartida sin avisar a quien los cargó |
+| `volver_al_paso1.sql` | Devuelve solo CANT-P4, IDEN-1847 e IDEN-1852 al estado que deja el paso 1, sin tocar otros casos ni el programa. Es el que se usa en la base compartida |
 
 Las aprobaciones de bodega se dan en la pantalla (`npm run pantalla`).
 

@@ -13,6 +13,7 @@ import {
   leerClave,
   normalizar,
   rama,
+  ramaContexto,
 } from "./llamar.mjs";
 
 export const CABECERA = "[Despacho · aviso interno]";
@@ -115,8 +116,8 @@ export function comprobar(conv, { caso, persona, lista }) {
         conv.status +
         ". Esperar a que termine (done) antes de cerrarla.",
     );
-  if (conv.branch_id && conv.branch_id !== rama)
-    throw new Error("La conversación no es de la rama salientes. No se cierra.");
+  if (conv.branch_id && ![rama, ramaContexto].includes(conv.branch_id))
+    throw new Error("La conversación no es de una rama saliente de Dani. No se cierra.");
   const tel = conv.metadata?.phone_call;
   if (!tel || tel.direction !== "outbound")
     throw new Error("La conversación no es una llamada saliente. No se cierra.");

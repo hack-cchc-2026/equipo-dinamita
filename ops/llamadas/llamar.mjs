@@ -5,6 +5,8 @@ import { pathToFileURL } from "node:url";
 
 export const agente = "agent_9001ma8ggv75f0jryeybm32ypszw"; // Dani · Despacho
 export const rama = "agtbrch_6001ma8y52nnejesb7t2xv9df6kx"; // salientes
+// Llamadas con el caso leído de la base (guion v008, que usa las variables).
+export const ramaContexto = "agtbrch_5901ma9dzf6ge6baprg328j7wh72"; // salientes-contexto
 const linea = "phnum_0401ma8r5r85ek2s6arhsec183qb"; // Dani · Despacho US · Entrantes
 const archivoLista = new URL("lista.txt", import.meta.url);
 export const archivoClave = join(
@@ -34,9 +36,10 @@ export function leerLista(texto) {
   return lista;
 }
 
-// Cuerpo del POST. Sin variables es el mismo de siempre: solo la rama.
+// Cuerpo del POST. Sin variables es el mismo de siempre: solo la rama salientes.
+// Con variables va a la rama salientes-contexto, cuyo guion las usa.
 export function cuerpo(numero, variables) {
-  const datos = { branch_id: rama };
+  const datos = { branch_id: variables ? ramaContexto : rama };
   if (variables) datos.dynamic_variables = variables;
   return {
     agent_id: agente,

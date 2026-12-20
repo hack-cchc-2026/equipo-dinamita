@@ -26,7 +26,7 @@ El script hace una llamada por ejecución y muestra los identificadores de Eleve
 
 ## Llamar con el contexto de la base y cerrar la llamada
 
-Con `--caso` y `--persona`, `llamar.mjs` lee en la base, en solo lectura, la acción pendiente de esa persona en la bandeja, quién es y lo último registrado en el caso por cualquier canal. Lo envía como `dynamic_variables` junto a la rama salientes. Si la bandeja no tiene una acción para esa persona en ese caso, no llama y dice a quién le toca. Requiere `npm ci` en `ops/despacho-mcp` y la conexión de `DESPACHO_DB_ENV`. Las variables solo sirven con un guion que las use, como el [borrador v008](../../agents/dani/v008/system-prompt.txt), que todavía no está publicado.
+Con `--caso` y `--persona`, `llamar.mjs` lee en la base, en solo lectura, la acción pendiente de esa persona en la bandeja, quién es y lo último registrado en el caso por cualquier canal. Lo envía como `dynamic_variables` a la rama **salientes-contexto**, que tiene el guion v008. Sin `--caso`, la llamada va a la rama salientes con el guion fijo de siempre. Si la bandeja no tiene una acción para esa persona en ese caso, no llama y dice a quién le toca. Requiere `npm ci` en `ops/despacho-mcp` y la conexión de `DESPACHO_DB_ENV`. El [guion v008](../../agents/dani/v008/system-prompt.txt) usa las 22 variables y todavía no se ha probado por teléfono.
 
 ```sh
 node llamar.mjs --ensayo --caso CANT-P4 --persona BOD-01 +569XXXXXXXX   # muestra el cuerpo, con el número enmascarado
@@ -35,7 +35,7 @@ node cerrar.mjs <conversation_id> --caso CANT-P4 --persona BOD-01 --ensayo  # mu
 node cerrar.mjs <conversation_id> --caso CANT-P4 --persona BOD-01           # se lo pasa a la Dani de WhatsApp
 ```
 
-`cerrar.mjs` lee la conversación en ElevenLabs con la misma clave, que necesita permiso de lectura de ElevenAgents. Solo cierra una llamada saliente de Dani en la rama salientes, en estado `done`, a un número de `lista.txt` y lanzada con el mismo caso y la misma persona. Arma una transcripción de 6.000 caracteres como máximo, una línea por turno y 500 caracteres por turno, y omite los turnos más antiguos si no cabe. Se la pasa a la Dani de WhatsApp como aviso interno con `turnoDani` de `ops/despacho-mcp/src/turno.js`, sin enviar mensajes. El texto de la llamada va citado y no puede imitar la cabecera del aviso.
+`cerrar.mjs` lee la conversación en ElevenLabs con la misma clave, que necesita permiso de lectura de ElevenAgents. Solo cierra una llamada saliente de Dani en la rama salientes o salientes-contexto, en estado `done`, a un número de `lista.txt` y lanzada con el mismo caso y la misma persona. Arma una transcripción de 6.000 caracteres como máximo, una línea por turno y 500 caracteres por turno, y omite los turnos más antiguos si no cabe. Se la pasa a la Dani de WhatsApp como aviso interno con `turnoDani` de `ops/despacho-mcp/src/turno.js`, en la sesión de WhatsApp de esa persona y sin enviarle mensajes. Así el chat de esa persona queda con lo conversado por teléfono. Su número tiene que estar en el mapeo privado de contactos y en la lista de permitidos de WhatsApp. El texto de la llamada va citado y no puede imitar la cabecera del aviso.
 
 Durante la llamada no se registra nada en la base. Lo que la persona decide por teléfono queda registrado después, cuando la Dani de WhatsApp lee el aviso y llama a las herramientas `registrar_*` con canal `telefono` y claves `llamada-<id>`. Hasta entonces, la pantalla de bodega y el chat no ven la llamada. Dani lo dice al cerrar la llamada.
 

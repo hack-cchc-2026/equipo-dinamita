@@ -89,12 +89,12 @@ const sinRed = async () => {
   throw new Error("no debía llamar a la red");
 };
 
-test("sin --caso el cuerpo es el de siempre; con --caso agrega dynamic_variables junto a la rama", () => {
+test("sin --caso el cuerpo es el de siempre; con --caso va a la rama salientes-contexto con dynamic_variables", () => {
   assert.deepEqual(cuerpo("+56911112222").conversation_initiation_client_data, {
     branch_id: "agtbrch_6001ma8y52nnejesb7t2xv9df6kx",
   });
   assert.deepEqual(cuerpo("+56911112222", VARIABLES).conversation_initiation_client_data, {
-    branch_id: "agtbrch_6001ma8y52nnejesb7t2xv9df6kx",
+    branch_id: "agtbrch_5901ma9dzf6ge6baprg328j7wh72",
     dynamic_variables: VARIABLES,
   });
 });
@@ -219,7 +219,7 @@ test("cerrar se niega con conversaciones sin terminar, ajenas o de otro número,
   await assert.rejects(intentar(conversacion({ status: "in-progress" })), /estado in-progress/);
   await assert.rejects(intentar(conversacion({ status: "processing" })), /estado processing/);
   await assert.rejects(intentar(conversacion({ agent_id: "agent_otro" })), /no es de Dani/);
-  await assert.rejects(intentar(conversacion({ branch_id: "agtbrch_main" })), /rama salientes/);
+  await assert.rejects(intentar(conversacion({ branch_id: "agtbrch_main" })), /rama saliente de Dani/);
   const otroNumero = conversacion();
   otroNumero.metadata.phone_call.external_number = "+56933334444";
   await assert.rejects(intentar(otroNumero), (e) => /no figura en lista\.txt/.test(e.message) && !/933334444/.test(e.message));

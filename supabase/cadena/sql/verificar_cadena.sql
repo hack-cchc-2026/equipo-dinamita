@@ -19,11 +19,14 @@ begin
     where s.nspname = 'nexo' and c.relname like 'cad\_%' and c.relkind in ('r', 'v')
       and pg_get_userbyid(c.relowner) <> 'nexo_owner';
     if t is not null then raise exception 'Objetos cad_ con otro dueño: %', t; end if;
+    -- Con el motor de desfases instalado (cad_desfase) hay 3 tablas y 2 vistas más.
     if (select count(*) from pg_class c join pg_namespace s on s.oid = c.relnamespace
-        where s.nspname = 'nexo' and c.relname like 'cad\_%' and c.relkind = 'r') <> 19
+        where s.nspname = 'nexo' and c.relname like 'cad\_%' and c.relkind = 'r')
+           <> (case when to_regclass('nexo.cad_desfase') is not null then 22 else 19 end)
        or (select count(*) from pg_class c join pg_namespace s on s.oid = c.relnamespace
-           where s.nspname = 'nexo' and c.relname like 'cad\_%' and c.relkind = 'v') <> 7 then
-        raise exception 'Se esperaban 19 tablas y 7 vistas cad_';
+           where s.nspname = 'nexo' and c.relname like 'cad\_%' and c.relkind = 'v')
+           <> (case when to_regclass('nexo.cad_desfase') is not null then 9 else 7 end) then
+        raise exception 'Se esperaban 19 tablas y 7 vistas cad_ (22 y 9 con el motor de desfases)';
     end if;
 
     -- Reloj único, con año y zona horaria.
@@ -99,8 +102,9 @@ begin
     if exists (select 1 from nexo.cad_evento a join nexo.cad_persona pe on pe.id = a.persona_id
                join nexo.cad_caso c on c.id = a.caso join nexo.cad_oc o on o.codigo = c.oc
                where (a.tipo in ('confirmacion', 'rechazo', 'contraoferta', 'aviso_transporte'))
-                 and (pe.empresa_rut is distinct from o.proveedor_rut)) then
-        raise exception 'Solo el proveedor de la OC puede confirmar, rechazar u ofrecer';
+                 and (pe.empresa_rut is distinct from o.proveedor_rut)
+                 and not (a.tipo = 'rechazo' and pe.rol in ('bodega', 'compras'))) then
+        raise exception 'Solo el proveedor de la OC puede confirmar, rechazar u ofrecer (o bodega o compras, rechazar)';
     end if;
 
     -- Una aprobación vale para una versión de la propuesta. La confirmación exige

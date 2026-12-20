@@ -748,6 +748,10 @@ def armar_ensayo():
     partes.append("\n-- Reinicio con la semilla y reversión en la misma transacción\n")
     partes.append((SQL / "semilla.sql").read_text(encoding="utf-8"))
     partes.append((SQL / "verificar_cadena.sql").read_text(encoding="utf-8"))
+    # El motor de desfases depende de las tablas cad_: se revierte antes. Su
+    # reversión no falla si el motor no está instalado.
+    if (SQL / "revertir_motor.sql").exists():
+        partes.append((SQL / "revertir_motor.sql").read_text(encoding="utf-8"))
     partes.append((SQL / "revertir_cadena.sql").read_text(encoding="utf-8"))
     partes.append("select count(*) as objetos_cad_restantes from pg_class c join pg_namespace n "
                   "on n.oid = c.relnamespace where n.nspname = 'nexo' and c.relname like 'cad\\_%';\n")

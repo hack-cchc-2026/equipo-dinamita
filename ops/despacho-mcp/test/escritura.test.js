@@ -101,8 +101,12 @@ test('bandeja: lee cad_bandeja y, si la vista no existe (42P01), responde con ca
     accion: 'aprobar', contacto_id: 'BOD-01', contacto_nombre: 'Luis Vera', contacto_rol: 'bodega', contacto_canal: 'whatsapp',
     aprobador_id: 'BOD-01', aprobador_nombre: 'Luis Vera', aprobador_rol: 'bodega', aprobada: false, propuesta_version: 2,
     recargo_clp: 0, vence: new Date('2027-12-16T15:00:00Z'), vence_texto: 'jueves 16-dic 12:00', vencida: false,
-    cifras: { total_cantidad: 178 }, hechos: 'La propuesta v2 pide 130 planchas ST y 48 RH.' };
+    cifras: { total_cantidad: 178 }, hechos: 'La propuesta v2 pide 130 planchas ST y 48 RH.',
+    ultimo_tipo: 'contraoferta', ultimo_canal: 'whatsapp', ultimo_texto: 'alcanzo con 130 ST y 48 RH no más',
+    ultimo_momento: new Date('2027-12-15T12:10:00Z'), ultimo_persona_id: 'PRV-01', ultimo_nombre: 'Andrea Rojas', ultimo_rol: 'proveedor' };
+  let sql0 = '';
   const r = await ejecutarHerramienta(bandeja, { caso: 'cant-p4' }, async (sql, p) => {
+    sql0 = sql;
     assert.match(sql, /from nexo\.cad_bandeja/);
     assert.deepEqual(p, ['CANT-P4']);
     return [fila];
@@ -110,6 +114,9 @@ test('bandeja: lee cad_bandeja y, si la vista no existe (42P01), responde con ca
   const d = JSON.parse(r.content[0].text);
   assert.equal(d.acciones[0].propuesta_version, 2);
   assert.equal(d.acciones[0].vence.iso, '2027-12-16T12:00:00-03:00');
+  assert.match(sql0, /cad_evento/);
+  assert.deepEqual(d.acciones[0].ultimo_registro, { tipo: 'contraoferta', quien: { id: 'PRV-01', nombre: 'Andrea Rojas', rol: 'proveedor' },
+    canal: 'whatsapp', cuando: '2027-12-15T09:10:00-03:00', texto: 'alcanzo con 130 ST y 48 RH no más' });
   assert.match(d.resumen, /CANT-P4: aprobar con Luis Vera \(bodega\), vence jueves 16-dic 12:00/);
   const sqls = [];
   const s = await ejecutarHerramienta(bandeja, {}, async (sql) => {

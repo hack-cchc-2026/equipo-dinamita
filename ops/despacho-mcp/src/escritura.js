@@ -53,7 +53,8 @@ export const ESCRITURAS = [
     nombre: 'registrar_contraoferta',
     titulo: 'Registrar una contraoferta del proveedor',
     descripcion: 'Registra lo que ofrece el proveedor de la OC. Crea la versión siguiente y caduca la aprobación anterior. ' +
-      'En un caso de cantidad las líneas son obligatorias y vienen de lo que dijo el proveedor; en identidad van vacías. ' + AVISO,
+      'En un caso de cantidad las líneas son obligatorias y vienen de lo que dijo el proveedor. En identidad van vacías: la oferta ' +
+      'queda solo en el texto y las cifras de la versión nueva repiten el canje anterior. No la uses para un atraso del camión. ' + AVISO,
     entrada: {
       caso, ...comunes,
       lineas: z.array(z.object({
@@ -103,7 +104,8 @@ export const ESCRITURAS = [
     nombre: 'registrar_aviso_transporte',
     titulo: 'Registrar un aviso de transporte',
     descripcion: 'Registra lo que informa el proveedor o la planta sobre el camión: en_planta, en_ruta o entregado. ' +
-      'Con en_ruta el cambio de carga deja de ser viable. ' + AVISO,
+      'Con en_ruta el cambio de carga deja de ser viable. Un atraso en ruta es en_ruta: la hora queda solo en el texto y no cambia ' +
+      'la llegada comprometida. Repetir el estado vigente devuelve repetido=true y no anota un evento nuevo. ' + AVISO,
     entrada: { caso, transporte: z.enum(['en_planta', 'en_ruta', 'entregado']).describe('Estado del camión'), ...comunes },
     sql: 'select nexo.cad_registrar_aviso_transporte(p_caso => $1, p_transporte => $2, p_persona_id => $3, p_canal => $4, ' +
       'p_texto => $5, p_clave => $6) as r',

@@ -18,9 +18,10 @@ El archivo [caso.json](caso.json) conserva el ejemplo del reparto. [simulacion.j
 
 ## Presentar ante el jurado
 
-- [Guion de ocho pasos](http://127.0.0.1:4173/ensayo.html?guion=1). Usa las flechas ← y → o los botones. La duración sugerida es 80 segundos. Desde el ingreso también puedes pulsar **Presentación guiada**. Funciona en la copia autónoma. Los pasos reproducen eventos de la simulación en memoria, sin enviar solicitudes al proveedor. **Salir del guion** conserva el caso manual previo.
+- Abre el [guion de ocho pasos](http://127.0.0.1:4173/ensayo.html?guion=1) o pulsa **Ver a Dani en acción** en la copia autónoma. **▶ Auto** avanza cada diez segundos y se detiene al final. Usa ← y → para controlar el ritmo. **Salir del guion** conserva el caso manual previo.
+- La ilustración reúne programa, bodega y camión. El chat de WhatsApp recrea una respuesta breve para bodega. Tras aprobar en pantalla aparece un borrador para envío manual. **Ver datos** pausa el guion y muestra las fuentes equivalentes de Nexo, el último cambio y el resultado de cada turno hipotético. Estas alternativas se calculan solo en la simulación.
 - [Presentación interactiva](http://127.0.0.1:4173/ensayo.html?presentar=1). El botón **Presentar** conserva los controles y muestra la comparación. Puedes ampliar a pantalla completa y usar **Salir** para volver a bodega. Al cambiar el inicio o confirmar un acuerdo se conserva la lectura anterior. Antes del primer cambio se muestra un solo valor.
-- **Actividad del agente** resume programa, stock útil, oferta, OK de bodega, confirmación y recepción con los datos del caso. Las etapas muestran el estado registrado. Una oferta visible no acredita un contacto externo. El historial completo está en la vista de bodega.
+- En la vista de bodega se pueden desplegar **Actividad de Dani** e **Historial de la decisión**. Se distinguen oferta, OK, confirmación y recepción. Las frases del chat se generan a partir del estado, sin llamar al agente ni a WhatsApp.
 
 ![El mismo camión deja 10 o 25 placas faltantes según la hora de uso](02-inicio-08.png)
 
@@ -72,4 +73,4 @@ npm --prefix demo/bodega run test:ui
 
 Abre `demo/bodega/output/Despacho.html` con doble clic, incluso sin internet. Integra una instantánea de ambos JSON. Vuelve a generarla si cambian los datos. La prueba de navegador también la regenera, recorre escritorio de 1440 × 900, móvil de 390 × 844 y copia autónoma de 360 × 800. Verifica los ocho pasos a 1440 × 810, 1280 × 720 y 1024 × 768 sin desplazamiento vertical, la pantalla completa, la versión móvil, la recuperación HTTP y las dos ventanas. Guarda las capturas en `output/`.
 
-Para la demostración usa el recorrido local. La conexión al servidor de Carlos todavía requiere acordar su URL y el formato de las respuestas. La prueba HTTP se ejecuta sin acceder a canales externos.
+El comando también genera `output/puente/` para Carlos. La [guía de integración](INTEGRACION.md) explica las diferencias entre la obra local y el caso del puente. Las pruebas del servidor usan respuestas simuladas y no acceden a canales externos.

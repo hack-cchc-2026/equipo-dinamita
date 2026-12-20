@@ -89,6 +89,7 @@ async function recorrido(nombre, viewport, destino) {
   await contiene('#history', 'Recepción conforme')
   await contiene('#missing', '10')
   await click('#reset')
+  await click('.registro summary')
   await page.waitForSelector('#history li:only-child')
   await falta(25)
   await contiene('#hora', '08:00')
@@ -138,6 +139,14 @@ async function probarServidor() {
   c = aplicar(c, { id: 'programa-2', caso: c.caso, revision: 1, rol: 'terreno', tipo: 'programa', datos: { inicio: c.contexto.inicios[0] } })
   const enviados = []
   let fallo = false
+  // Mismos recursos estáticos que admite el puente de Carlos. Los datos son ficticios.
+  await page.route('**/*', ruta => {
+    const nombre = new URL(ruta.request().url()).pathname.slice(1)
+    if (nombre === 'caso.json') return ruta.fulfill({ json: { simulado: true, caso: c.caso } })
+    const tipo = { 'ensayo.html': 'text/html', 'app.mjs': 'text/javascript', 'estilos.css': 'text/css' }[nombre]
+    if (!tipo) return ruta.fulfill({ status: 404 })
+    return ruta.fulfill({ path: fileURLToPath(new URL('puente/' + nombre, salida)), contentType: tipo + '; charset=utf-8' })
+  })
   await page.route('**/api/**', async ruta => {
     if (fallo) return ruta.fulfill({ status: 409 })
     const req = ruta.request()
@@ -145,13 +154,21 @@ async function probarServidor() {
       enviados.push(req.postDataJSON())
       c = aplicar(c, enviados.at(-1))
     }
-    await ruta.fulfill({ json: { ...c, siguiente: 'Validar con el equipo del servidor.' } })
+    await ruta.fulfill({ json: { ...c, contexto: { ...c.contexto, motor: { aplicado: true } },
+      siguiente: 'Validar con el equipo del servidor.' } })
   })
   await page.goto(url + '?modo=servidor')
   await page.click('#abrir')
   assert.match(await page.textContent('#modo'), /Servidor/)
+  await page.click('#presentar')
+  await page.click('#ver-datos')
+  assert.equal(await page.isVisible('#escenarios'), false)
+  await page.click('#datos button')
+  await page.click('#presentar')
+  assert.equal(enviados.length, 0)
   assert.equal(await page.locator('#offers').isVisible(), false)
   await page.click('#correct')
+  assert.match(await page.textContent('#edicion'), /Rechazar y derivar a Compras/)
   await page.waitForResponse(r => r.url().includes('/api/caso?'))
   assert.equal(await page.isVisible('#edicion'), true, 'Una lectura idéntica conserva el borrador')
   await page.click('#cancelar')
@@ -192,6 +209,19 @@ async function probarGuion(destino, width, height) {
   page.on('pageerror', e => errores.push(e.message))
   await page.goto(destino + '?guion=1')
   await page.waitForSelector('#guion')
+  if (width === 1280) {
+    await page.clock.install()
+    await page.click('#auto')
+    await page.clock.fastForward(10001)
+    assert.equal(await page.textContent('#numero-paso'), 'Paso 2 de 8')
+    await page.click('#ver-datos')
+    await page.clock.fastForward(11000)
+    assert.equal(await page.getAttribute('#auto', 'aria-pressed'), 'false')
+    await page.keyboard.press('ArrowRight')
+    assert.equal(await page.textContent('#numero-paso'), 'Paso 2 de 8')
+    await page.keyboard.press('Escape')
+    await page.click('#anterior')
+  }
   if (width === 1440 && await page.isVisible('#pantalla')) {
     await page.click('#pantalla')
     await page.waitForFunction(() => !!document.fullscreenElement)
@@ -204,14 +234,39 @@ async function probarGuion(destino, width, height) {
     assert.equal(await page.textContent('#ahora strong'), paso === 1 || paso >= 7 ? '10' : '25')
     assert.equal(await page.textContent('#antes strong'), paso === 1 || paso >= 7 ? '25' : '10')
     assert.equal(await page.isVisible('#approve'), false)
+    assert.equal(await page.isVisible('#borrador'), [4, 6].includes(paso))
+    assert.equal(await page.isVisible('#descarga'), paso === 8)
+    assert.equal(await page.textContent('#mapa-stock'), paso === 8 ? '30 de 90 útiles' : '15 de 75 útiles')
+    assert.match(await page.textContent('.simulado'), /Sin envíos/)
+    if (paso === 5) assert.match(await page.textContent('#mensaje'), /Caducó/)
+    if (paso === 2) {
+      await page.click('#ver-datos')
+      await page.waitForSelector('#datos[open]')
+      await pantalla(page)
+      assert.match(await page.textContent('#lecturas'), /cad_stock_estado/)
+      assert.match(await page.textContent('#opciones-turno'), /Llega tarde.*Cubre el inicio.*Faltan 10/)
+      if (width === 1440 || width === 390) await tomar(page, 'datos-' + width)
+      await page.click('#datos button')
+    }
     await pantalla(page)
     const alto = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
     if (width >= 1024) assert.ok(alto <= 1, 'Se corta el proyector en ' + width + ', paso ' + paso + ', exceso ' + alto)
     if (width === 1440 && fotos[paso]) await tomar(page, fotos[paso])
+    if (width === 1440 && [4,8].includes(paso)) await tomar(page, 'paso-' + paso)
     if (paso === 2) await tomar(page, 'guion-' + width)
     await page.click('#siguiente')
   }
   assert.equal(await page.textContent('#numero-paso'), 'Paso 1 de 8')
+  if (width === 1280) {
+    await page.click('#auto')
+    for (let paso = 2; paso <= 8; paso++) {
+      await page.clock.fastForward(10000)
+      assert.equal(await page.textContent('#numero-paso'), 'Paso ' + paso + ' de 8')
+    }
+    await page.clock.fastForward(10000)
+    assert.equal(await page.getAttribute('#auto', 'aria-pressed'), 'false')
+    assert.equal(await page.textContent('#numero-paso'), 'Paso 8 de 8')
+  }
   await page.click('#reset')
   await page.waitForSelector('#guion', { state: 'hidden' })
   assert.equal(await page.textContent('#ahora strong'), '25')

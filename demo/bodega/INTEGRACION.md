@@ -2,6 +2,15 @@
 
 El escenario local funciona en `codex/cadena-ficticia`, con base en `origin/dev` a partir de `343996e`. El adaptador se probó con respuestas simuladas en Chrome y con dos ventanas conectadas a [un servidor local de ensayo](README.md#ensayar-en-dos-ventanas). Falta probarlo con el servicio de Carlos. Esta carpeta no modifica el servidor de Carlos, los agentes, el esquema ni las migraciones.
 
+## Puente de Carlos y alcance del chat
+
+Referencia revisada en [despacho-mcp, 7e388b3](https://github.com/hack-cchc-2026/equipo-dinamita/blob/7e388b3/ops/despacho-mcp/README.md) y [guion de Dani v003](https://github.com/hack-cchc-2026/equipo-dinamita/blob/7e388b3/agents/dani/whatsapp/v003/system-prompt.txt). El chat es ilustrativo. En esa versión Dani consulta datos y deja el texto al operador. Escribir OK en WhatsApp no registra una aprobación. El operador envía el borrador al proveedor por separado.
+
+- La obra local sigue en `OC-4812/IWP-062`. El puente entrega su propio `caso.json` con `OC-1795/CANT-P4` por defecto. Se deben usar el mismo origen y el identificador que entregue el puente. No mezclar los dos recorridos.
+- Ejecuta `node demo/bodega/empaquetar.mjs` con las dependencias de desarrollo instaladas. Para probar la interfaz en el puente, Carlos puede indicar la ruta absoluta de `demo/bodega/output/puente/` con separador final como opción `raiz` de `crearPuente`. Esta carpeta contiene HTML, CSS y un único `app.mjs` con los módulos unidos, sin los JSON locales. La lista de archivos de la versión revisada omite `presentacion.mjs`, por lo que servir el código fuente directamente requiere que Carlos habilite ese archivo.
+- El adaptador conserva el reparto de `contexto.materiales`, las fechas y los campos `titulo` y `detalle` del historial. La vista de datos muestra las fuentes de referencia y el último evento disponible. No representa un registro de consultas SQL. Los tres turnos hipotéticos y la recepción manual del guion solo pertenecen al ensayo.
+- En el puente revisado, `aprobacion` registra el OK de bodega y `correccion` equivale a rechazar la propuesta y derivarla a Compras. Con `contexto.motor.aplicado` activo, la pantalla indica esa consecuencia antes de decidir. El chat no hace POST.
+
 ## Cómo reproducir el intercambio
 
 Ejecuta `node demo/bodega/contrato.mjs` desde la raíz. Imprime la lectura del caso a las 12:00, la petición de aprobación y la respuesta esperada. Usa `caso.json` y `simulacion.json` locales, sin solicitudes de red. El comando `node --test demo/bodega/bodega.test.mjs` prueba el intercambio HTTP en memoria.
@@ -9,7 +18,7 @@ Ejecuta `node demo/bodega/contrato.mjs` desde la raíz. Imprime la lectura del c
 La pantalla usa `leer()` y `enviar(evento)` de [adaptador.mjs](adaptador.mjs). Ambas funciones devuelven el estado completo. En el modo de servidor, la vista usa la cobertura, la fase, el siguiente paso, el historial y las acciones de la respuesta. La entrega de la propuesta a un canal y la identidad del actor corresponden al servidor.
 
 1. Arrancar `node demo/bodega/abrir.mjs`. El modo predeterminado funciona localmente. El servidor estático no expone una API de negocio.
-2. Cuando Carlos habilite una API de **pruebas sin envíos**, abrir `http://127.0.0.1:4173/ensayo.html?modo=servidor&api=http://127.0.0.1:3000/api`. El puerto 3000 es un ejemplo. Para otro puerto local ajustar la URL y permitir en el servicio el origen de la pantalla con GET, POST y Content-Type. Si se monta la interfaz en el mismo origen de la API, basta `?modo=servidor` y la base predeterminada es `/api`.
+2. En el ensayo de dos ventanas usar el puerto 4174 y las [instrucciones del equipo](README.md#ensayar-en-dos-ventanas). Con el puente de Carlos, usar su propio origen con `?modo=servidor`. La base predeterminada es `/api`. La opción `api` para otro puerto local solo sirve con una API de pruebas que permita ese origen y comparta el identificador de caso.
 3. Comprobar el distintivo **Servidor de prueba**. La pantalla consulta el caso cada dos segundos tras la última respuesta mientras está visible. **Actualizar** fuerza una lectura. Las lecturas idénticas conservan una corrección en curso. Un cambio de estado obliga a revisar de nuevo la propuesta. El envío de una decisión cancela una lectura en curso.
 4. El cliente omite cookies y no requiere secretos. Rechaza un caso distinto, una revisión anterior o datos sin `simulado: true`. Ante un fallo o un conflicto 409 conserva la última lectura, bloquea las decisiones y vuelve a consultar el caso. Nunca reenvía el POST automáticamente. Para volver a la simulación local, abrir la URL sin parámetros.
 5. El control de terreno y proveedor se limita al servidor de prueba del equipo, en las rutas locales `/simulacion/`. El adaptador de Carlos solo necesita las dos operaciones de la tabla. Los controles para fingir una respuesta o reiniciar quedan fuera del modo servidor de bodega.
@@ -66,6 +75,6 @@ En el cálculo local, las 15 reservadas para el piso 6 ya están incluidas al re
 
 ## Pendiente para integrar en dev
 
-- Carlos y Clau deben confirmar las rutas, el esquema de respuesta, la semántica de revisión y el reinicio del entorno de prueba. Si cambian, adaptar la traducción en `adaptador.mjs`.
+- Carlos y Clau deben verificar juntos el caso de prueba, las revisiones y el reinicio del puente. Si el reinicio hace retroceder la revisión, recargar la pestaña para iniciar otra sesión.
 - Contrastar con datos la única orden y partida, el reloj, los turnos, el plazo de aviso y la hora supuesta de recepción y traslado. Evitar extrapolar estos supuestos a la obra real.
 - Ejecutar juntos el [recorrido](RECORRIDO.md) con el estado devuelto por el servidor y verificar la misma orden en todos los canales autorizados. Registrar qué pasos se hicieron manualmente. Aquí no se enviaron mensajes ni se ejecutaron llamadas.

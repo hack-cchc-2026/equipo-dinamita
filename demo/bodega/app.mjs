@@ -1,6 +1,6 @@
 import { evento, local, servidor } from './adaptador.mjs'
 import { disponible } from './modelo.mjs'
-import { crearGuion, pintarActividad, pintarComparacion, referencia } from './presentacion.mjs'
+import { crearGuion, pintarActividad, pintarComparacion, pintarDani, referencia } from './presentacion.mjs'
 
 const $ = id => document.getElementById(id)
 const texto = (id, valor) => { $(id).textContent = valor }
@@ -14,6 +14,7 @@ const fases = { oferta: 'Oferta', aprobada: 'OK de bodega', confirmada: 'Confirm
 let adaptador, estado, ocupado = false, abierto = false
 let antes = null, baseLocal, pasos, indice = 0, presentando = false
 let temporizador, lectura, bloqueado = false
+let reproduccion
 const formato = (fecha, opciones) => new Intl.DateTimeFormat('es-CL',
   { timeZone: estado.contexto.zona, ...opciones }).format(new Date(fecha))
 const hora = fecha => formato(fecha, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
@@ -181,6 +182,10 @@ function historial(c) {
         default: titulo = 'Actualización'; detalle = e.tipo
       }
     }
+    if (remoto && e.titulo && e.detalle) {
+      titulo = e.titulo
+      detalle = e.detalle
+    }
     if (e.ok_caducado) detalle += ' Caducó el OK anterior.'
     const fila = document.createElement('li')
     const indice = document.createElement('span')
@@ -203,6 +208,7 @@ function historial(c) {
 
 function pintar() {
   const c = pasos ? pasos[indice].caso : estado
+  document.body.classList.toggle('guiada', !!pasos)
   const ctx = c.contexto
   const [oc, partida] = c.caso.split('/')
   const { utiles, a_tiempo, faltan, saldo } = c.cobertura
@@ -231,7 +237,7 @@ function pintar() {
     texto('programa', ctx.partida + ' · ' + fecha + ' ' + anio + ' · ' + inicio)
     texto('existencias', c.aceptadas + ' placas aceptadas · ' + utiles + ' útiles para ' + c.frente)
     texto('contactos', ctx.contratista + ' (terreno) y ' + c.proveedor + ' (proveedor)')
-    texto('validar', plazo + ' ' + supuesto)
+    texto('validar', plazo)
     return
   }
   texto('obra', c.obra)
@@ -260,8 +266,8 @@ function pintar() {
   texto('reserved', utiles)
   texto('confirmed', a_tiempo)
   texto('missing', faltan)
-  texto('balance', c.aceptadas + ' de ' + c.orden + ' aceptadas · ' + saldo + ' pendientes')
-  texto('fact', c.reservadas_otro_frente + ' reservadas para ' + ctx.otro_frente + ' y ' + c.reservadas_este_frente + ' para ' + c.frente + '.')
+  texto('balance', (ctx.materiales ? c.aceptadas + ' en bodega' : c.aceptadas + ' de ' + c.orden + ' aceptadas') + ' · ' + saldo + ' pendientes')
+  texto('fact', c.reservadas_otro_frente + ' reservadas para ' + ctx.otro_frente + ' · ' + utiles + ' útiles para ' + c.frente + '.')
   texto('committed', acuerdo ? dia(acuerdo.llegada) + ' · ' + turno(acuerdo) +
     (c.recepcion ? ' · Recibidas con ' + c.recepcion.guia : ' · Sin recibir') : 'Sin entrega confirmada por el proveedor.')
   texto('state', fases[c.fase])
@@ -284,6 +290,13 @@ function pintar() {
   ver('cambio', !!aviso)
   ver('approve', puede('aprobacion'))
   ver('correct', puede('correccion'))
+  const rechazo = remoto && !c.ensayo_equipo && ctx.motor?.aplicado === true
+  texto('correct', rechazo ? 'Revisar rechazo' : 'Corregir')
+  document.querySelector('label[for="pedido"]').textContent = rechazo
+    ? 'Rechazar la propuesta deriva el caso a Compras. ¿Qué alternativa debe negociar?'
+    : '¿Qué alternativa quieres pedir al proveedor?'
+  document.querySelector('#edicion button[type=submit]').textContent =
+    rechazo ? 'Rechazar y derivar a Compras' : 'Pedir corrección'
   $('correct').classList.toggle('principal', !puede('aprobacion') && c.fase !== 'aprobada')
   ver('confirm', puede('confirmacion'))
   ver('receive', puede('recepcion'))
@@ -295,19 +308,23 @@ function pintar() {
   texto('origen-actividad', (pasos ? 'Guion simulado' : !remoto ? 'Simulación local' :
     c.ensayo_equipo ? 'Simulación en equipo' : 'Estado del servidor') + ' · Rev. ' + c.revision)
   pintarComparacion(c, pasos ? c.antes : antes, hora)
-  texto('acuerdo-actual', acuerdo ? 'Acuerdo · ' + $('committed').textContent : 'Sin entrega confirmada')
-  texto('nota-presentacion', c.necesarias + ' placas necesarias · ' + supuesto)
+  ver('cliente', presentando)
+  ver('terminar', !!pasos)
+  if (presentando) pintarDani(c, hora, dia, remoto && !c.ensayo_equipo)
+  texto('nota-presentacion', [oc, c.material, fecha, ctx.minutos_hasta_uso + ' min hasta el uso (estimado)'].join(' · '))
   ver('guion', !!pasos)
   ver('iniciar-guion', !remoto && !pasos)
   if (pasos) {
     texto('numero-paso', 'Paso ' + (indice + 1) + ' de ' + pasos.length)
     texto('titulo-paso', pasos[indice].titulo)
-    texto('relato', pasos[indice].relato)
+    $('avance').max = pasos.length
+    $('avance').value = indice + 1
     $('anterior').disabled = indice === 0
     texto('siguiente', indice === pasos.length - 1 ? 'Repetir' : 'Siguiente →')
   }
   historial(c)
-  texto('supuestos', ctx.guia + ' · ' + (c.aceptadas - (c.recepcion?.cantidad || 0) + ctx.rechazadas) +
+  texto('supuestos', ctx.materiales ? ctx.guia + ' · ' + supuesto + ' ' + c.siguiente :
+    ctx.guia + ' · ' + (c.aceptadas - (c.recepcion?.cantidad || 0) + ctx.rechazadas) +
     ' placas recibidas inicialmente y ' + ctx.rechazadas + ' rechazadas. ' + supuesto +
     ' ' + plazo + ' Terreno decide si la partida puede empezar.')
 }
@@ -321,6 +338,7 @@ function abrir() {
 }
 $('abrir').onclick = abrir
 function presentar(activo) {
+  pausar()
   if (!activo) pasos = null
   presentando = activo
   document.body.classList.toggle('proyector', activo)
@@ -344,10 +362,32 @@ function iniciarGuion() {
     mostrarError(error)
   }
 }
-function avanzar(direccion) {
+function pausar() {
+  clearInterval(reproduccion)
+  reproduccion = null
+  $('auto').setAttribute('aria-pressed', 'false')
+  texto('auto', '▶ Auto')
+}
+function avanzar(direccion, automatico = false) {
   if (!pasos) return
+  if (!automatico) pausar()
   indice = Math.max(0, indice + direccion) % pasos.length
   pintar()
+}
+$('auto').onclick = () => {
+  if (reproduccion) return pausar()
+  if (indice === pasos.length - 1) avanzar(1)
+  texto('auto', 'Ⅱ Pausa')
+  $('auto').setAttribute('aria-pressed', 'true')
+  reproduccion = setInterval(() => {
+    if (indice === pasos.length - 1) return pausar()
+    avanzar(1, true)
+  }, 10000)
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) pausar() })
+$('ver-datos').onclick = () => {
+  pausar()
+  $('datos').showModal()
 }
 $('ensayar').onclick = $('iniciar-guion').onclick = iniciarGuion
 $('anterior').onclick = () => avanzar(-1)
@@ -363,7 +403,7 @@ $('pantalla').onclick = async () => {
   }
 }
 document.addEventListener('keydown', e => {
-  if (!presentando || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('select,input,textarea')) return
+  if (!presentando || $('datos').open || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('select,input,textarea')) return
   if (e.key === 'Escape' && !document.fullscreenElement) presentar(false)
   if (pasos && ['ArrowRight', 'ArrowLeft'].includes(e.key)) {
     e.preventDefault()
@@ -397,11 +437,14 @@ $('tardia').onclick = () => {
   enviar('confirmacion', anterior?.datos ?? estado.oferta, anterior ? anterior.revision + 1 : estado.revision - 1)
 }
 $('reset').onclick = () => {
+  pausar()
   if (control && estado) return ejecutar(() => adaptador.reiniciar())
   if (!remoto) {
     pasos = null
     baseLocal = null
     $('pruebas').open = false
+    $('actividad').open = false
+    document.querySelector('.registro').open = false
     document.querySelector('.supuestos').open = false
     window.scrollTo(0, 0)
   }

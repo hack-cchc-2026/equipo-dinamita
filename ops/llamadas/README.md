@@ -23,3 +23,22 @@ node llamar.mjs +569XXXXXXXX           # llama
 El script hace una llamada por ejecución y muestra los identificadores de ElevenLabs y Twilio. Si ElevenLabs no responde a tiempo, revisar **Conversations** antes de reintentar, porque la llamada pudo salir. Para comprobar una prueba, buscar la misma hora en **Twilio → Call logs** y **ElevenLabs → Conversations** y confirmar que hubo turnos de ambas partes.
 
 `node --test test.mjs` usa respuestas simuladas, sin llamadas ni consumo.
+
+## Llamar con el contexto de la base y cerrar la llamada
+
+Con `--caso` y `--persona`, `llamar.mjs` lee en la base, en solo lectura, la acción pendiente de esa persona en la bandeja, quién es y lo último registrado en el caso por cualquier canal. Lo envía como `dynamic_variables` junto a la rama salientes. Si la bandeja no tiene una acción para esa persona en ese caso, no llama y dice a quién le toca. Requiere `npm ci` en `ops/despacho-mcp` y la conexión de `DESPACHO_DB_ENV`. Las variables solo sirven con un guion que las use, como el [borrador v008](../../agents/dani/v008/system-prompt.txt), que todavía no está publicado.
+
+```sh
+node llamar.mjs --ensayo --caso CANT-P4 --persona BOD-01 +569XXXXXXXX   # muestra el cuerpo, con el número enmascarado
+node llamar.mjs --caso CANT-P4 --persona BOD-01 +569XXXXXXXX            # llama
+node cerrar.mjs <conversation_id> --caso CANT-P4 --persona BOD-01 --ensayo  # muestra el aviso
+node cerrar.mjs <conversation_id> --caso CANT-P4 --persona BOD-01           # se lo pasa a la Dani de WhatsApp
+```
+
+`cerrar.mjs` lee la conversación en ElevenLabs con la misma clave, que necesita permiso de lectura de ElevenAgents. Solo cierra una llamada saliente de Dani en la rama salientes, en estado `done`, a un número de `lista.txt` y lanzada con el mismo caso y la misma persona. Arma una transcripción de 6.000 caracteres como máximo, una línea por turno y 500 caracteres por turno, y omite los turnos más antiguos si no cabe. Se la pasa a la Dani de WhatsApp como aviso interno con `turnoDani` de `ops/despacho-mcp/src/turno.js`, sin enviar mensajes. El texto de la llamada va citado y no puede imitar la cabecera del aviso.
+
+Durante la llamada no se registra nada en la base. Lo que la persona decide por teléfono queda registrado después, cuando la Dani de WhatsApp lee el aviso y llama a las herramientas `registrar_*` con canal `telefono` y claves `llamada-<id>`. Hasta entonces, la pantalla de bodega y el chat no ven la llamada. Dani lo dice al cerrar la llamada.
+
+Límites: una llamada por ejecución y ningún cierre automático. Las cifras de la voz son las de la base al momento de marcar y no se actualizan durante la llamada.
+
+Pendiente: con `entregar: false`, el `turno.js` actual corre el turno en una sesión de prueba desechable y le pide a Dani que no registre nada. Así el cierre todavía no deja nada en la base. Falta un modo de `turno.js` que use la sesión real de la persona sin entregar la respuesta por WhatsApp.

@@ -1,0 +1,1 @@
+Hola, {{persona_nombre}}. Soy Dani, la IA de Despacho, y la llamada queda grabada. ¿Tienes un minutico para ver un despacho de la obra?

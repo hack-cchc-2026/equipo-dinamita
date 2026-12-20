@@ -3,11 +3,11 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const agente = "agent_9001ma8ggv75f0jryeybm32ypszw"; // Dani · Despacho
-const rama = "agtbrch_6001ma8y52nnejesb7t2xv9df6kx"; // salientes
+export const agente = "agent_9001ma8ggv75f0jryeybm32ypszw"; // Dani · Despacho
+export const rama = "agtbrch_6001ma8y52nnejesb7t2xv9df6kx"; // salientes
 const linea = "phnum_0401ma8r5r85ek2s6arhsec183qb"; // Dani · Despacho US · Entrantes
 const archivoLista = new URL("lista.txt", import.meta.url);
-const archivoClave = join(
+export const archivoClave = join(
   homedir(),
   ".config",
   "dani-llamadas",
@@ -15,6 +15,10 @@ const archivoClave = join(
 );
 
 export const normalizar = (numero) => numero.replace(/[\s().-]/g, "");
+
+// +56911112222 → +56*******22. Para mostrar un número sin revelarlo.
+export const enmascarar = (numero) =>
+  numero.slice(0, 3) + "*".repeat(Math.max(numero.length - 5, 0)) + numero.slice(-2);
 
 export function leerLista(texto) {
   const lista = new Map();
@@ -30,31 +34,39 @@ export function leerLista(texto) {
   return lista;
 }
 
-export async function llamar(numero, clave, pedir = fetch) {
+// Cuerpo del POST. Sin variables es el mismo de siempre: solo la rama.
+export function cuerpo(numero, variables) {
+  const datos = { branch_id: rama };
+  if (variables) datos.dynamic_variables = variables;
+  return {
+    agent_id: agente,
+    agent_phone_number_id: linea,
+    to_number: numero,
+    conversation_initiation_client_data: datos,
+  };
+}
+
+export async function llamar(numero, clave, pedir = fetch, variables) {
   const r = await pedir(
     "https://api.elevenlabs.io/v1/convai/twilio/outbound-call",
     {
       method: "POST",
       headers: { "xi-api-key": clave, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        agent_id: agente,
-        agent_phone_number_id: linea,
-        to_number: numero,
-        conversation_initiation_client_data: { branch_id: rama },
-      }),
+      body: JSON.stringify(cuerpo(numero, variables)),
       redirect: "error",
       signal: AbortSignal.timeout(20000),
     },
   );
-  const cuerpo = await r.json().catch(() => ({}));
-  if (!r.ok || !cuerpo.success) {
-    const detalle = cuerpo.detail?.message ?? cuerpo.message ?? "";
+  const cuerpoRespuesta = await r.json().catch(() => ({}));
+  if (!r.ok || !cuerpoRespuesta.success) {
+    const detalle =
+      cuerpoRespuesta.detail?.message ?? cuerpoRespuesta.message ?? "";
     throw new Error(("ElevenLabs " + r.status + " " + detalle).trim());
   }
-  return cuerpo;
+  return cuerpoRespuesta;
 }
 
-async function clave() {
+export async function leerClave() {
   if (process.env.ELEVENLABS_API_KEY) return process.env.ELEVENLABS_API_KEY;
   try {
     return (await readFile(archivoClave, "utf8")).trim();
@@ -64,37 +76,117 @@ async function clave() {
   }
 }
 
-async function principal(args) {
-  const ensayo = args.includes("--ensayo");
-  const [pedido] = args.filter((a) => a !== "--ensayo");
-  let lista;
+export async function leerArchivoLista() {
   try {
-    lista = leerLista(await readFile(archivoLista, "utf8"));
+    return leerLista(await readFile(archivoLista, "utf8"));
   } catch (e) {
     if (e.code !== "ENOENT") throw e;
     throw new Error("Falta lista.txt. Copiar lista.ejemplo.txt y editarla.");
   }
+}
+
+// Separa --ensayo, --caso <id>, --persona <id> y el resto (posicionales).
+export function leerArgs(args) {
+  const salida = { ensayo: false, resto: [] };
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === "--ensayo") salida.ensayo = true;
+    else if (a === "--caso" || a === "--persona") {
+      const valor = args[++i];
+      if (!valor || valor.startsWith("--"))
+        throw new Error("Falta el valor de " + a + ".");
+      salida[a.slice(2)] = valor.toUpperCase();
+    } else salida.resto.push(a);
+  }
+  if (Boolean(salida.caso) !== Boolean(salida.persona))
+    throw new Error("--caso y --persona van juntos.");
+  return salida;
+}
+
+async function contextoPorDefecto(pedido) {
+  let modulo;
+  try {
+    modulo = await import("../despacho-mcp/src/contexto.js");
+  } catch (e) {
+    throw new Error(
+      "No pude cargar ops/despacho-mcp/src/contexto.js (" +
+        (e.code ?? e.name) +
+        "). Ejecutar npm ci en ops/despacho-mcp.",
+    );
+  }
+  return modulo.contextoLlamada(pedido);
+}
+
+export async function principal(args, dep = {}) {
+  const {
+    lista: cargarLista = leerArchivoLista,
+    contexto = contextoPorDefecto,
+    clave = leerClave,
+    pedir = fetch,
+    log = console.log,
+  } = dep;
+  const opciones = leerArgs(args);
+  const { ensayo } = opciones;
+  const [pedido] = opciones.resto;
+  const lista = await cargarLista();
   if (!pedido) {
-    for (const [numero, nombre] of lista) console.log(numero, nombre);
-    console.log("\nUso: node llamar.mjs [--ensayo] +569XXXXXXXX");
+    for (const [numero, nombre] of lista) log(numero, nombre);
+    log("\nUso: node llamar.mjs [--ensayo] +569XXXXXXXX");
     return;
   }
   const numero = normalizar(pedido);
   if (!lista.has(numero))
     throw new Error("Ese número no figura en lista.txt. No se llama.");
   const quien = lista.get(numero) || numero;
-  if (ensayo) return console.log("Ensayo. Dani llamaría a " + quien + ".");
+  let variables;
+  if (opciones.caso) {
+    variables = await contexto({
+      caso: opciones.caso,
+      persona: opciones.persona,
+    });
+  }
+  if (ensayo) {
+    if (!variables) return log("Ensayo. Dani llamaría a " + quien + ".");
+    log(
+      "Ensayo. Dani llamaría a " +
+        enmascarar(numero) +
+        " por " +
+        opciones.caso +
+        " con " +
+        variables.persona_nombre +
+        " (" +
+        opciones.persona +
+        "). Cuerpo:",
+    );
+    const vista = cuerpo(enmascarar(numero), variables);
+    return log(JSON.stringify(vista, null, 2));
+  }
   const llave = await clave();
   if (!llave)
     throw new Error(
       "Falta la clave. Usar ELEVENLABS_API_KEY o " + archivoClave + ".",
     );
-  const { conversation_id, callSid } = await llamar(numero, llave);
-  console.log("Dani está llamando a " + quien + ".");
-  console.log("Conversación " + conversation_id + " · Twilio " + callSid);
+  const { conversation_id, callSid } = await llamar(
+    numero,
+    llave,
+    pedir,
+    variables,
+  );
+  log("Dani está llamando a " + quien + ".");
+  log("Conversación " + conversation_id + " · Twilio " + callSid);
+  if (variables)
+    log(
+      "Al terminar: node cerrar.mjs " +
+        conversation_id +
+        " --caso " +
+        opciones.caso +
+        " --persona " +
+        opciones.persona +
+        " --ensayo",
+    );
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href)
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   principal(process.argv.slice(2)).catch((e) => {
     console.error(
       e.name === "TimeoutError"

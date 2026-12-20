@@ -16,7 +16,10 @@
     "humo": "node scripts/humo.js",
     "pantalla": "node src/pantalla.js",
     "humo:pantalla": "node scripts/humo_pantalla.js",
-    "e2e": "node --test test/puente.e2e.test.js"
+    "e2e": "node --test test/puente.e2e.test.js",
+    "despachador": "node src/despachador.js",
+    "turno": "node src/turno.js",
+    "contexto": "node src/contexto.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",

@@ -149,3 +149,33 @@ Los archivos de `demo/` mueven el caso `CANT-P4` con las funciones del motor. Se
 | `reiniciar.sql` | Vuelve la base al estado inicial |
 
 Las aprobaciones de bodega se dan en la pantalla (`npm run pantalla`).
+
+## Dani escribe primero por WhatsApp (`npm run despachador`)
+
+[`src/despachador.js`](src/despachador.js) lee `cad_bandeja` en solo lectura y, por cada acción que le toca a una persona por WhatsApp, le pide a Dani que abra la conversación con un aviso interno sin cifras: `[Despacho · aviso interno] Avisa la acción pendiente del caso CANT-P4 a Luis Vera (BOD-01, bodega): …`. Dani redacta el mensaje con las cifras de sus herramientas. El turno lo corre [`src/turno.js`](src/turno.js) (`turnoDani`), el único camino hacia OpenClaw: `ssh` a la VM, `docker compose exec -T gateway openclaw agent … --message-file -`, con el aviso por stdin.
+
+| Fila de la bandeja | Resultado |
+|---|---|
+| `vencida` o `vence` ≤ `ahora` (reloj de la simulación) | Omite: ya venció |
+| `contacto_canal` distinto de `whatsapp` (planta va por `telefono`) | Omite: otro canal |
+| `contacto_id` = `DES-01` (Dani) o sin contacto | Omite |
+| Persona sin número válido en `contactos.json` | Omite |
+| Misma clave ya avisada (o con un envío sin confirmar) | Omite |
+| `proponer`, `aprobar`, `pedir_confirmacion`, `recibir`, `reponer`, `escalar` para una persona por WhatsApp | Aviso al `contacto` (la `copia` no se avisa) |
+
+Clave de un aviso: `accion_id | contacto_id | propuesta_version | vence`. Una versión nueva, otra acción o un plazo nuevo es otro aviso. Máximo 3 avisos por corrida (`--max`).
+
+Archivos privados (fuera de Git, permisos 600):
+
+- `~/.config/dani-despacho/contactos.json`: `{"BOD-01": "+569…"}` con los números reales en E.164 (formato en [`contactos.ejemplo.json`](contactos.ejemplo.json); otra ruta con `DESPACHO_CONTACTOS`).
+- `~/.config/dani-despacho/vm.json`: `{"vm": "usuario@host", "dir": "~/carpeta-del-compose"}`, o las variables `DESPACHO_VM` y `DESPACHO_VM_DIR`.
+- Estado de avisos: `~/.local/state/dani-despacho/avisos.json` (otra carpeta con `DESPACHO_ESTADO_DIR`).
+
+```sh
+npm run despachador                                   # ensayo en seco: imprime el plan, no toca la VM
+npm run despachador -- --ensayar --caso CANT-P4       # Dani redacta en una sesión prueba-despachador-…, sin enviar
+npm run despachador -- --enviar --caso CANT-P4 --max 1   # envía de verdad un aviso
+node src/turno.js --persona BOD-01 --mensaje-archivo aviso.txt [--entregar]
+```
+
+Con `--entregar`/`--enviar` el turno corre en la sesión real de la persona, `agent:main:whatsapp:direct:<E.164>` (la de `session.dmScope: per-channel-peer`), con `--deliver --reply-channel whatsapp --reply-to <E.164>`, así que su respuesta cae en la misma sesión. Reglas de seguridad: sin `--enviar` no se ejecuta nada en la VM; antes de enviar se lee `channels.whatsapp.allowFrom` y se rechaza un número que no esté; el aviso se anota antes de enviarse y un envío ambiguo queda «sin confirmar» y no se repite solo; los números se muestran enmascarados; nunca se escribe en la base.

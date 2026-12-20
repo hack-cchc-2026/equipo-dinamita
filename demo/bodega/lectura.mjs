@@ -16,7 +16,11 @@ export async function conectarBase() {
     max: 1, idleTimeoutMillis: 12000, connectionTimeoutMillis: 5000, query_timeout: 6500
   })
   pool.on('error', () => console.warn('Se perdió la conexión inactiva.'))
-  const caso = env.DESPACHO_CASO || 'CANT-P4'
+  return crearLector(pool, sql, env.DESPACHO_CASO || 'CANT-P4')
+}
+
+// La misma lectura para el servidor local y para la función publicada.
+export function crearLector(pool, sql, caso) {
   async function consultar() {
     const cliente = await pool.connect()
     let descartar = true

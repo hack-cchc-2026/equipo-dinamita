@@ -30,6 +30,12 @@ Se consulta Supabase al abrir, un segundo después de cada lectura visible y al 
 
 Cada acción que el agente deja en el motor se lee de `cad_registro` y se muestra sola, sin recargar: un aviso de siete segundos en cualquier escena, la línea **Último registro** en la bandeja y el historial en **Ver cifras**. Indica la orden, el canal (WhatsApp o teléfono) y el resumen que escribe el motor. Un intento que el motor rechaza aparece como «No registrado», en naranjo. No se muestran las palabras de la conversación.
 
+## Publicar el panel en Vercel
+
+`npm --prefix demo/bodega run publicar` arma `demo/bodega/output/vercel/` con el panel, su hoja de estilos y [una función de solo lectura](vercel/panel.js) que usa la misma consulta que el servidor local. Necesita `PGSSLROOTCERT` con la ruta del certificado raíz, que es público y viaja dentro de la función. No copia el ensayo ni el `.env`.
+
+El proyecto de Vercel debe definir `PGHOST`, `PGPORT=6543`, `PGUSER`, `PGPASSWORD` y `PGDATABASE` con un **rol que solo lee**, nunca con el rol de trabajo. El puerto 6543 es el modo transacción del pooler, que reparte pocas conexiones entre muchas visitas. La respuesta se guarda un segundo en la red de Vercel, así todas las pantallas abiertas comparten una lectura por segundo. La dirección publicada es pública y muestra los datos ficticios de la obra.
+
 ## Ensayo aislado del issue 1
 
 En el puerto 4175 se conserva el caso ficticio `OC-4812/IWP-062` del piso 6 para probar decisiones manuales. Este ensayo está separado del panel en vivo. Ejecutar `node demo/bodega/abrir.mjs` y abrir [la simulación](http://127.0.0.1:4175/ensayo.html). **Reiniciar** restaura los dos archivos JSON locales. **Comparar** permite revisar el antes y después. El guion de ocho pasos solo se ofrece en la simulación.

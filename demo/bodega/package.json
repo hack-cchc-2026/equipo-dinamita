@@ -1,0 +1,14 @@
+{
+  "name": "bodega",
+  "private": true,
+  "scripts": {
+    "start": "node abrir.mjs",
+    "test": "node --test bodega.test.mjs",
+    "portatil": "node empaquetar.mjs",
+    "test:ui": "node empaquetar.mjs && node navegador.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3",
+    "playwright-core": "1.58.2"
+  }
+}

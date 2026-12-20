@@ -1,0 +1,15 @@
+{
+  "partida": "Tabiquería interior",
+  "contratista": "Tabiques Sur",
+  "responsable": "Jefatura de bodega",
+  "otro_frente": "Piso 5",
+  "guia": "GD-2041",
+  "rechazadas": 3,
+  "zona": "America/Santiago",
+  "minutos_hasta_uso": 60,
+  "inicio_alternativo": "2026-12-15T12:00:00-03:00",
+  "alternativas": [
+    { "cantidad": 25, "llegada": "2026-12-15T07:00:00-03:00" },
+    { "cantidad": 15, "llegada": "2026-12-15T07:00:00-03:00" }
+  ]
+}

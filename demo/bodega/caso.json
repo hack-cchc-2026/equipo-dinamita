@@ -1,0 +1,21 @@
+{
+  "simulado": true,
+  "caso": "OC-4812/IWP-062",
+  "revision": 1,
+  "obra": "Edificio Horizonte · Torre A",
+  "frente": "Piso 6",
+  "proveedor": "Placo Sur",
+  "material": "Placas de yeso",
+  "orden": 100,
+  "aceptadas": 75,
+  "reservadas_otro_frente": 60,
+  "reservadas_este_frente": 15,
+  "necesarias": 40,
+  "inicio": "2026-12-15T08:00:00-03:00",
+  "oferta": {
+    "cantidad": 15,
+    "llegada": "2026-12-15T10:00:00-03:00"
+  },
+  "compromiso": null,
+  "plazo_aviso_horas": null
+}

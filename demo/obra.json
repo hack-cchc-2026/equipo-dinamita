@@ -1,0 +1,43 @@
+{
+  "simulacion": true,
+  "empresa": "Constructora Cumbre de Alerces SpA",
+  "obra": {"id": "ALC-01", "nombre": "Edificio Parque Alerce", "comuna": "Macul", "zona_horaria": "America/Santiago"},
+  "ahora": "2027-01-12T09:00:00-03:00",
+  "personas": [
+    {"rol": "terreno", "nombre": "Camila Soto", "funcion": "Actualiza el programa y recibe el resultado"},
+    {"rol": "bodega", "nombre": "Luis Vera", "funcion": "Aprueba cambios sin recargo y verifica la recepción"},
+    {"rol": "proveedor", "nombre": "Andrea Rojas", "empresa": "Paneles Ladera Sur", "funcion": "Ofrece y confirma el despacho de planchas"},
+    {"rol": "compras", "nombre": "Felipe Ríos", "funcion": "Resuelve recargos, compras nuevas y faltantes críticos"}
+  ],
+  "bodega": {
+    "id": "BOD-01",
+    "nombre": "Bodega central de obra, acceso norte",
+    "ventanas_para_oc_421": [
+      {"recepcion": "2027-01-14T15:00:00-03:00", "capacidad_libre_planchas": 60},
+      {"recepcion": "2027-01-18T15:00:00-03:00", "capacidad_libre_planchas": 60}
+    ]
+  },
+  "programa": [
+    {"partida": "TAB-04", "frente": "Piso 4", "actividad": "Montaje de tabiques interiores", "inicio": "2027-01-19T08:00:00-03:00"},
+    {"partida": "TAB-03", "frente": "Piso 3", "actividad": "Cierre de tabiques de pasillo", "inicio": "2027-01-13T08:00:00-03:00"},
+    {"partida": "PAV-02", "frente": "Piso 2", "actividad": "Cerámica de baños", "inicio": "2027-01-15T08:00:00-03:00"}
+  ],
+  "requerimientos": [
+    {"partida": "TAB-04", "sku": "YC-10", "cantidad": 120},
+    {"partida": "TAB-04", "sku": "TOR-25", "cantidad": 4},
+    {"partida": "TAB-03", "sku": "YC-10", "cantidad": 20},
+    {"partida": "PAV-02", "sku": "CER-60", "cantidad": 40}
+  ],
+  "inventario": [
+    {"sku": "YC-10", "material": "Yeso-cartón estándar 10 mm, 1,20 × 2,40 m", "unidad": "plancha", "fisico_util": 80},
+    {"sku": "TOR-25", "material": "Tornillo punta fina 25 mm, 1000 unidades", "unidad": "caja", "fisico_util": 6},
+    {"sku": "CER-60", "material": "Cerámica gris 60 × 60 cm, tono A", "unidad": "caja", "fisico_util": 42}
+  ],
+  "reservas": [{"partida": "TAB-03", "sku": "YC-10", "cantidad": 20}],
+  "ordenes": [
+    {"oc": "OC-421", "sku": "YC-10", "proveedor": "Paneles Ladera Sur", "cantidad": 140, "recibidas": 80, "aviso_horas_corridas": 48}
+  ],
+  "entregas_pendientes": [
+    {"id": "D-421", "oc": "OC-421", "sku": "YC-10", "partida": "TAB-04", "cantidad": 60, "recepcion": "2027-01-18T15:00:00-03:00", "estado": "confirmada"}
+  ]
+}

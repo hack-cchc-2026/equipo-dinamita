@@ -1,5 +1,7 @@
 # Despacho parcial · ¿Con estas diez piezas podemos empezar mañana?
 
+> Antecedente de la decisión. El [alcance vigente](../despacho.md) y el [guion de planchas](../pitch-demo.md) reemplazan esta primera demo.
+
 **19 de diciembre de 2026 · Hipótesis para el hackathon.** Usuario principal propuesto: jefe de bodega. Terreno confirma qué trabajo puede ejecutar. Quien tenga atribuciones de compra decide si acepta un cambio de condiciones.
 
 [Abrir la demo](https://mapa-dinamita-cchc.vercel.app/#propuesta/despacho) · [Comparación de competencia](competencia-despacho.md)

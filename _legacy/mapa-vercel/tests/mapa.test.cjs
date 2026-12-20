@@ -14,6 +14,14 @@ before(async () => {
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => {if (m.type()==='error') errors.push(m.location().url+' '+m.text())});
   await page.goto(base+'#mapa', {timeout:30000});
+  if (process.env.MAPA_URL && process.env.MAPA_ACCESS_PASS) {
+    assert.equal(new URL(page.url()).origin, 'https://mapa-dinamita-cchc.vercel.app');
+    await page.getByLabel('Clave del equipo').fill(process.env.MAPA_ACCESS_PASS);
+    await page.getByRole('button', {name:'Entrar'}).click();
+    await page.waitForSelector('#content');
+    await page.reload();
+    await page.waitForSelector('#content');
+  }
 });
 after(async () => {
   await browser?.close();
@@ -40,7 +48,7 @@ test('Cada referencia tiene una versión, metadatos y enlaces válidos a la matr
   assert.deepEqual(result.ids,result.meta);
   assert.deepEqual(result.invalid,[]);
   assert.deepEqual(result.scores,[85,75]);
-  assert.equal(result.sources,82);
+  assert.equal(result.sources,83);
 });
 
 test('Navegación sin desborde, fichas, comparación e historial',async()=>{
@@ -57,7 +65,7 @@ test('Navegación sin desborde, fichas, comparación e historial',async()=>{
       if(tab==='competition') assert.equal(await page.locator('.rivals article').count(),12);
     }
   }
-  for (const [idx,n] of [22,10,6,2,2,9,1,17,2,8,3].entries()){
+  for (const [idx,n] of [22,10,6,2,2,9,1,17,2,8,3,1].entries()){
     const hash='v'+(idx+1);
     await page.locator('.kbEntry[href="#historial/'+hash+'"]').click();
     await page.waitForSelector('.kbEntry[href="#historial/'+hash+'"][aria-current]');
@@ -336,11 +344,16 @@ test('Los doce problemas tienen un pitch propio, exportable y listo para copiar'
   const pitches=await page.evaluate(()=>Object.fromEntries(problems.map(p=>[p.id,flowData[p.id].pitch])));
   assert.equal(new Set(Object.values(pitches)).size,12);
   const csv=await download('rankFile');
+  const solutions=await page.evaluate(()=>Object.fromEntries(problems.map(p=>[p.id,flowData[p.id].solution])));
+  assert.equal(new Set(Object.values(solutions)).size,12);
+  assert.match(csv,/Solución propuesta/);
   for(const [id,text] of Object.entries(pitches)){
     assert.ok(text.split(' ').length<=55);
     assert.ok(csv.includes(text));
     await page.locator('#allRanks [data-go="rankCase:'+id+'"]').click();
     assert.equal(await content('#decisionCase blockquote'),text);
+    assert.equal(await content('#decisionCase .caseSolution p'),solutions[id]);
+    assert.ok(solutions[id].split(' ').length<=30 && csv.includes(solutions[id]));
   }
   // Avoid changing the system clipboard during testing.
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>window.testPitch=text}}));
@@ -353,4 +366,77 @@ test('Los doce problemas tienen un pitch propio, exportable y listo para copiar'
   await page.goto(base+'#comparador/carga');
   await page.waitForSelector('.dcSummary .casePitch');
   assert.equal(await content('.dcSummary blockquote'),pitches.carga);
+});
+
+test('V12 · los cuatro flujos se evalúan en orden de obra y exportan las respuestas sin alterar el ranking',async()=>{
+  await page.goto(base+'#top-4');
+  await page.locator('.rankHead a[href="#top-4/mentoria"]').click();
+  await page.waitForSelector('#roundVerdict');
+  const flows=['procurement','carga','descarga','turno'];
+  assert.deepEqual(await page.locator('.roundCase').evaluateAll(rows=>rows.map(x=>x.dataset.flow)),flows);
+  assert.equal(await page.locator('.roundCase blockquote').count(),4);
+  assert.match(await content('#roundVerdict'),/falta evidencia/);
+  const solutions=await page.evaluate(()=>Object.keys(pilotCases).map(id=>flowData[id].solution));
+  assert.deepEqual(await page.locator('.roundCase .caseSolution p').allTextContents(),solutions);
+  for(const key of flows){
+    const card=page.locator('.roundCase[data-flow="'+key+'"]');
+    await card.locator('summary').first().click();
+    await card.locator('summary').last().click();
+    assert.equal(await card.locator('select').count(),4);
+    const desc=await card.innerText();
+    assert.doesNotMatch(desc,/undefined|NaN/);
+    assert.ok(desc.includes(await page.evaluate(id=>problemByKey(id).ask,key)));
+  }
+  for(const width of [320,390,768,1024,1366]){
+    await page.setViewportSize({width,height:840});
+    assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('html,.roundCase,.pCheck,.roundClose,.roundCase label')].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.className)),[],String(width));
+  }
+  await page.locator('[data-observe="turno"]').first().selectOption('no');
+  for(const field of await page.locator('[data-observe="procurement"]').all())await field.selectOption('si');
+  assert.match(await content('#roundVerdict'),/Probar en paralelo|Para probar en paralelo/);
+  assert.match(await content('#roundVerdict'),/Compras para pymes/);
+  assert.match(await content('#roundVerdict'),/En pausa · Cuadrillas/);
+  const rows=(await download('roundFile')).split('\r\n');
+  assert.equal(rows.length,5);
+  assert.match(rows[0],/Solución propuesta/);
+  solutions.forEach((value,i)=>assert.ok(rows[i+1].includes(value)));
+  assert.match(rows[1],/Probar en paralelo/);
+  assert.match(rows[4],/Pausar esta hipótesis/);
+  await page.locator('.roundCase[data-flow="carga"] button[data-go="ref:partialField"]').click();
+  assert.match(await content('dialog'),/10:01/);
+  await click('close');
+  await page.locator('.roundCase[data-flow="carga"] a[href="#top-4/carga"]').click();
+  await page.waitForSelector('#decisionCase');
+  assert.match(await content('#decisionCase'),/Coordinación de despachos/);
+  await page.goto(base+'#top-4/mentoria');
+  await page.reload();
+  await page.waitForSelector('#roundVerdict');
+  assert.match(await content('#roundVerdict'),/falta evidencia/);
+});
+
+test('V12 · compras compara solo ofertas viables, exige aprobación y entrega a bodega sin registrar stock',async()=>{
+  await page.goto(base+'#propuesta/procurement');
+  const order=()=>content('.quote12 .p11deadline');
+  for(const width of [320,390,768,1024,1366]){
+    await page.setViewportSize({width,height:840});
+    await click('needDay:4');
+    assert.match(await order(),/Centro · 120/);
+    await click('orderStep:1');
+    assert.match(await order(),/falta confirmar el despacho/);
+    await click('orderStep:2');
+    assert.match(await order(),/recepción pendiente/);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+    await click('needDay:5');
+    assert.match(await order(),/Orden por aprobar/);
+    assert.match(await order(),/Norte · 120/);
+    assert.match(await order(),/36.000/);
+    assert.equal(await content('.quoteTable .viable b'),'Norte');
+    await click('orderStep:3');
+    assert.match(await order(),/Compra detenida/);
+    assert.equal(await button('orderStep:2').count(),0);
+    await click('orderStep:0');
+  }
+  await page.locator('.p11hero a[href="#propuesta/procurement/demo"]').click();
+  await page.waitForSelector('.p11sim');
+  assert.match(await content('.p11result aside'),/Turno en riesgo/);
 });

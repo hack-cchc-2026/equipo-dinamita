@@ -4,6 +4,10 @@
 
 **Alcance.** PDF aportado por el equipo, pp. 8–11 y 53–54. Respondieron 43 mandantes de 130 contactos útiles, con predominio de empresas grandes y vivienda. La encuesta seguía abierta. El comité de proveedores ayudó a diseñarla. Las cifras reflejan lo que informaron los compradores. La perspectiva de obra tampoco se midió por separado. Salvo indicación, la base es 43 y pueden coexistir varias respuestas.
 
+## Qué ocurre antes de la orden
+
+En la muestra de 43 mandantes participan en promedio cuatro personas o áreas por compra. El 72% menciona licitación o cotización comparada al incorporar un proveedor nuevo. Plazo y especificación pesan 4,9 de 5 al elegir proveedor. Las reglas de compra varían según la empresa. La pregunta de autonomía tuvo 25 respuestas (pp. 13, 15 y 19). Para [compras en pymes](../../_legacy/mapa-vercel/docs/evidencia/top-4-mentoria.md), probar si el administrador consigue alternativas comparables a tiempo y si el proveedor cumple la entrega acordada. El 95% de la muestra factura más de 90.000 UF, por lo que la oportunidad específica en pymes sigue abierta.
+
 ## Qué ocurre y qué falta resolver
 
 | Actor | Práctica actual y costo observado | Acción propuesta para el agente |

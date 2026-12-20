@@ -1,0 +1,15 @@
+{
+  "cambio": {"tipo":"programa_actualizado","partida":"TAB-04","inicio":"2027-01-15T08:00:00-03:00","revision":2},
+  "caso": "ALC-01/TAB-04/YC-10/R2",
+  "secuencia": [
+    {"id":"EV-01","rol":"proveedor","tipo":"oferta","texto":"Puedo adelantar las 60 al jueves 14 a las 15:00, sin recargo. Necesito el OK hoy antes de las 15:00.","cantidad":60,"recepcion":"2027-01-14T15:00:00-03:00","recargo_clp":0},
+    {"id":"EV-02","rol":"bodega","tipo":"aprobacion","texto":"Apruebo adelantar las 60 al jueves a las 15:00 sin recargo."},
+    {"id":"EV-03","rol":"proveedor","tipo":"confirmacion","texto":"Confirmado. Las 60 de la OC-421 pasan del lunes al jueves 14 a las 15:00.","cantidad":60,"recepcion":"2027-01-14T15:00:00-03:00"},
+    {"id":"EV-04","rol":"bodega","tipo":"recepcion","texto":"Recibidas las 60 planchas en buen estado.","cantidad":60,"momento":"2027-01-14T15:10:00-03:00"}
+  ],
+  "alternativas": {
+    "parcial": {"id":"EV-03P","rol":"proveedor","tipo":"contraoferta","texto":"Solo puedo adelantar 40 al jueves. Las otras 20 quedan para el lunes.","cantidad":40,"recepcion":"2027-01-14T15:00:00-03:00"},
+    "silencio": {"tipo":"reloj","momento":"2027-01-12T14:30:00-03:00"},
+    "reversion": {"tipo":"programa_actualizado","partida":"TAB-04","inicio":"2027-01-19T08:00:00-03:00","revision":3}
+  }
+}

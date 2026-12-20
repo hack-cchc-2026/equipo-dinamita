@@ -1,6 +1,6 @@
 # Quién paga el costo de un despacho incompleto
 
-> Diagnóstico inicial de nueve informes. Consulta el [caso vigente de 10 sobre 20](evidencia/cristobal-02-despacho.md) y la [actualización de competencia](evidencia/competencia-despacho.md).
+> Diagnóstico inicial de nueve informes. Ver [Despacho, propuesta vigente](despacho.md), el [antecedente de 10 sobre 20](evidencia/cristobal-02-despacho.md) y la [actualización de competencia](evidencia/competencia-despacho.md).
 
 **Equipo Dinamita · Hack 2026 CChC · [Agentes para la cadena de valor](https://innovacion.cchc.cl/hack2026cchc) · 19 de diciembre de 2026**
 

@@ -1,42 +1,43 @@
-# Equipo Dinamita · Hack CChC 2026
+# Despacho · Equipo Dinamita
 
-Track 3 · Agentes para la cadena de valor · Chile
+Hack CChC 2026 · Track 3 · Agentes para la cadena de valor · Rama de trabajo `dev`
 
-**V11 · [Procurement para pymes](https://mapa-dinamita-cchc.vercel.app/#propuesta/procurement)** El administrador necesita saber si tendrá el mínimo para empezar antes de comprometer la cuadrilla. [Simular las 120 planchas](https://mapa-dinamita-cchc.vercel.app/#propuesta/procurement/demo) · [Cruce de informes](https://mapa-dinamita-cchc.vercel.app/#propuesta/procurement/evidencia) · [Top 4 de doce casos](https://mapa-dinamita-cchc.vercel.app/#top-4) · [Comparar ventajas](https://mapa-dinamita-cchc.vercel.app/#top-4/procurement/seleccion/moat).
+**¿Qué partida se va a quedar sin material, cuánto faltará y hasta cuándo podemos actuar?**
 
-El puntaje combinado de preselección estima el potencial de demo con la pauta del evento, dolor y brecha. Descarga obtiene 73, procurement 72, carga y cuadrilla 70. La nota de carga se revisó por la dependencia de una lista oportuna y una corrección todavía sin comprobar. El segmento pyme y el retorno son hipótesis. Las referencias internas reutilizan evidencia anterior.
+Cuando terreno cambia una fecha, el proveedor puede seguir despachando según el plan anterior. El jefe de bodega tiene que cruzar el programa de obra con reservas, órdenes y promesas de entrega, y llamar a varias personas antes de perder la ventana de recepción.
 
-Las matrices de ventaja toman tres pasos de `matrix10` y tres comprobaciones específicas de `moatDetails`. Cada ficha distingue cobertura publicada, relacionada, sin verificar, simulada y propuesta. Los enlaces anteriores de Top 3 siguen disponibles como alias.
+Proponemos un agente que haga ese cruce cada vez que cambie un plan. Consulta al proveedor, verifica si bodega puede recibir, pide aprobación y avisa a terreno cuando hay un acuerdo. Puede detectar el problema aunque nadie haya enviado una solicitud.
 
-**V10 · [¿Podemos montar mañana?](https://mapa-dinamita-cchc.vercel.app/#despacho)** La pizarra reúne entrega, disponibilidad y movilización en un solo flujo. El [comparador](https://mapa-dinamita-cchc.vercel.app/#comparador/carga) contiene 11 matrices y permite exportar la cobertura y sus fuentes. La vista [Canales y voz](https://mapa-dinamita-cchc.vercel.app/#canales) usa mensajes ficticios. [Encargo de segunda revisión](docs/evidencia/revision-fable.md).
+## Prueba el caso en un minuto
 
-**V9 · [Top 3 del Track 3](https://mapa-dinamita-cchc.vercel.app/#top-3).** Once casos en cinco grupos. La vista separa preselección y final según las bases v4 del 17 de diciembre, págs. 9–10 y 16. El modo combinado usa 60% pauta estimada, 20% dolor y 20% brecha. Las notas son estimaciones internas. El análisis y los datos de entrada por responsable se encuentran en `flowData`.
+En la rama `dev`, ejecuta el ensayo desde la raíz con Node.js 20 o posterior.
 
-**V8 · Decisión abierta.** [Comparar once problemas en la web local](docs/problemas.html) o [leer la guía de investigación](docs/evidencia/decision-problemas.md). La vista Problemas permite contrastar dos flujos, revisar su cobertura comercial y descargar la guía de validación con las respuestas de la sesión.
+```sh
+node demo/ensayo.mjs
+```
 
-**¿Qué puede montar mañana la obra con los diez paneles que ofrece el proveedor?** La simulación contrasta una orden de 20, el último acuerdo de entrega y las piezas que requiere terreno. El jefe de bodega puede solicitar un cambio y revisar qué respondió planta.
+Al adelantar tabiques del piso 4, pasan a faltar **60 planchas**. Quedan **seis horas** para mover un despacho. Si solo se logra adelantar 40, siguen faltando 20. El ensayo verifica siete resultados con datos ficticios y sin dependencias externas.
 
-[Abrir el mapa](https://mapa-dinamita-cchc.vercel.app/) · [Probar Despacho](https://mapa-dinamita-cchc.vercel.app/#propuesta/despacho) · [Comparar productos](https://mapa-dinamita-cchc.vercel.app/#competencia) · [Consultar el historial](https://mapa-dinamita-cchc.vercel.app/#historial)
+**Estado del proyecto** · Disponemos de datos, eventos, cálculo de referencia y guion. El agente conectado, los mensajes reales, la integración con un ERP y la interfaz operativa quedan por implementar y validar. El ensayo funciona sin cuentas, credenciales ni red.
 
-![Mapa de dolores de la cadena de valor](docs/mapa-cadena-preview.png)
+## Quién toma qué
 
-## Base de conocimiento
+| Frente | Responsable | Primera entrega |
+| --- | --- | --- |
+| Tecnología | Carlos | Conectar el agente y los canales, empezando por Twilio. Integrar el cambio de programa y la aprobación con el estado del caso. |
+| Tecnología | Clau | Continuar la [cadena ficticia y los escenarios](docs/handoff-clau.md). Entregar datos reproducibles que funcionen también sin WhatsApp. |
+| Pitch, demo y presentación | Alonso y Alberto | Preparar juntos el [relato y el ensayo](docs/pitch-demo.md), mostrar el cambio de fecha y probar una respuesta inesperada del proveedor. |
 
-- [Caso de despacho parcial y prueba para el jurado](docs/evidencia/cristobal-02-despacho.md)
-- [Competencia y cálculo de prioridad](docs/evidencia/competencia-despacho.md)
-- [Diagnóstico inicial](docs/dolores-y-agentes.md) y [nueve informes](docs/informes-cadena-de-valor.md)
-- [Catálogo de fuentes con exportación CSV](https://mapa-dinamita-cchc.vercel.app/#data-sources)
+## Por dónde empezar
 
-La web usa escenarios y respuestas simulados. No se conecta a un ERP, no envía mensajes y no ejecuta cambios externos. Las fuentes comerciales documentan funciones anunciadas. Las tres conversaciones corresponden a dos mentores. Los indicadores de la encuesta no son tasas de fallas por viaje.
+- [Base de conocimiento](docs/README.md) · Decisión, mentorías, evidencia y preguntas pendientes.
+- [Problema, reglas y casos de uso](docs/despacho.md) · Qué delega cada persona y cuándo se escala.
+- [Datos y contrato de la demo](demo/README.md) · Qué leer, qué cambiar y qué resultados esperar.
+- [Encargo para el Codex de Clau](docs/handoff-clau.md) · Alcance, criterios de aceptación y texto para iniciar su sesión.
+- [Ficha de dos páginas para mentores](docs/despacho-propuesta-y-demo.pdf) · Problema y demostración de 90 segundos.
 
-## Desarrollo
+## Cómo mantenernos sincronizados
 
-Trabajamos en `dev`. La rama `main` contiene la versión de producción. Para probar sin instalar dependencias, abrir [el HTML autónomo](docs/mapa-cadena-de-valor.html) o ejecutar `python3 -m http.server 8000 --directory docs` y visitar [el mapa local](http://localhost:8000/mapa-cadena-de-valor.html).
+Partimos de `origin/dev`. Si cambian cantidades, fechas o reglas, actualicemos el escenario, sus pruebas y el guion en el mismo cambio. Si cambia una decisión de producto, registremos la evidencia y la duda pendiente en [la base de conocimiento](docs/README.md). Mantengamos teléfonos, claves, conversaciones reales y archivos privados fuera de Git.
 
-El HTML incluye estilos, datos, componentes y rutas con fragmentos para que una copia funcione sin conexión. Las fuentes externas requieren internet. Para incorporar evidencia, agregar la ficha y sus vinculaciones en `fieldAndMarket`, registrar su identificador una sola vez al final de `releases` y documentar la decisión y la prueba pendiente. Mantener los cortes anteriores. Si cambia la priorización, revisar `review`, el guion, el ejemplo de cálculo y las pruebas.
-
-## Pruebas y publicación
-
-Con Node.js 20 o superior y Google Chrome instalado, ejecutar `npm ci` y `npm test`. Las pruebas cubren vínculos de fuentes, historial, versiones del CSV, filtros, pantallas de 320 a 1536 píxeles y escenarios de bodega y cuadrilla.
-
-Desde `main`, con Vercel CLI autenticada en el proyecto, ejecutar `sh scripts/deploy-map.sh`. El script publica únicamente el HTML. Para verificar la versión pública, ejecutar `MAPA_URL=https://mapa-dinamita-cchc.vercel.app/ npm test`. Mantener grabaciones, transcripciones y notas privadas fuera del repositorio público.
+El [mapa de investigación de Vercel](https://mapa-dinamita-cchc.vercel.app/) conserva las alternativas que evaluamos. Su [código y guía de publicación](_legacy/mapa-vercel/README.md) están archivados. Las prioridades y decisiones actuales están aquí.

@@ -2,7 +2,7 @@
 
 19 de diciembre de 2026 · Equipo Dinamita · Investigación exploratoria V8
 
-[Abrir la matriz local](../problemas.html) · [Revisar Gemines 2026](gemines-2026.md) · [Revisar el caso de la mentoría](cristobal-02-despacho.md)
+[Abrir la matriz local](../problemas.html) · [Revisar Gemines 2026](../../../../docs/evidencia/gemines-2026.md) · [Revisar el caso de la mentoría](../../../../docs/evidencia/cristobal-02-despacho.md)
 
 **Decisión abierta.** Empezaría por reconstruir una sola partida que se detuvo porque faltaba una pieza. Pediría a planta, bodega y terreno que reconstruyan esa entrega por separado. Saber dónde se rompió el flujo permite elegir entre tres problemas que se ven iguales desde la cuadrilla.
 

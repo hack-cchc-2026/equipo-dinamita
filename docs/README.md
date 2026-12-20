@@ -29,6 +29,7 @@ La encuesta admite respuestas múltiples y predominan empresas grandes. Sus porc
 
 ## Material de respaldo
 
-- [Ficha del equipo en PDF](despacho-propuesta-y-demo.pdf) y [encargo técnico para Clau](handoff-clau.md).
+- [Guía de pitch en PDF](despacho-propuesta-y-demo.pdf) y [Markdown para Alberto](despacho-guia-pitch.md).
+- [Ficha breve para mentores](despacho-ficha-mentores.pdf) y [encargo técnico para Clau](handoff-clau.md).
 - [Nueve informes por actor](dolores-y-agentes.md) y [lectura de la cadena de valor](informes-cadena-de-valor.md).
 - [Archivo de exploración](../_legacy/mapa-vercel/README.md). Los rankings, el Top 4 y el caso original de 10 paneles documentan decisiones anteriores.

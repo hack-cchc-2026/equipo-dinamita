@@ -1,6 +1,6 @@
 # Guion de 90 segundos · Alonso y Alberto
 
-[Problema y casos de uso](despacho.md) · [Ficha para mentores](despacho-propuesta-y-demo.pdf) · [Datos y pruebas](../demo/README.md)
+[Problema y casos de uso](despacho.md) · [Guía de pitch](despacho-propuesta-y-demo.pdf) · [Para el Codex de Alberto](despacho-guia-pitch.md) · [Ficha para mentores](despacho-ficha-mentores.pdf) · [Datos y pruebas](../demo/README.md)
 
 ## Apertura
 

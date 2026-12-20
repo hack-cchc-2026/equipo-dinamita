@@ -34,7 +34,9 @@ Al adelantar tabiques del piso 4, pasan a faltar **60 planchas**. Quedan **seis 
 - [Problema, reglas y casos de uso](docs/despacho.md) · Qué delega cada persona y cuándo se escala.
 - [Datos y contrato de la demo](demo/README.md) · Qué leer, qué cambiar y qué resultados esperar.
 - [Encargo para el Codex de Clau](docs/handoff-clau.md) · Alcance, criterios de aceptación y texto para iniciar su sesión.
-- [Ficha de dos páginas para mentores](docs/despacho-propuesta-y-demo.pdf) · Problema y demostración de 90 segundos.
+- [Guía de pitch para Alonso y Alberto](docs/despacho-propuesta-y-demo.pdf) · Guion, rúbrica, simulación y preguntas del jurado.
+- [Markdown y encargo para Codex](docs/despacho-guia-pitch.md) · Alberto puede usarlo sin el historial del chat.
+- [Ficha de dos páginas para mentores](docs/despacho-ficha-mentores.pdf) · Problema y demostración de 90 segundos.
 
 ## Cómo mantenernos sincronizados
 

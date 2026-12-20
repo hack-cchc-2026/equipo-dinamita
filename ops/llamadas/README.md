@@ -26,7 +26,7 @@ El script hace una llamada por ejecución y muestra los identificadores de Eleve
 
 ## Llamar con el contexto de la base y cerrar la llamada
 
-Con `--caso` y `--persona`, `llamar.mjs` lee en la base, en solo lectura, la acción pendiente de esa persona en la bandeja, quién es y lo último registrado en el caso por cualquier canal. Lo envía como `dynamic_variables` a la rama **salientes-contexto**, que tiene el guion v008. Sin `--caso`, la llamada va a la rama salientes con el guion fijo de siempre. Si la bandeja no tiene una acción para esa persona en ese caso, no llama y dice a quién le toca. Requiere `npm ci` en `ops/despacho-mcp` y la conexión de `DESPACHO_DB_ENV`. El [guion v008](../../agents/dani/v008/system-prompt.txt) usa las 22 variables y todavía no se ha probado por teléfono.
+Con `--caso` y `--persona`, `llamar.mjs` lee en la base, en solo lectura, la acción pendiente de esa persona en la bandeja, quién es y lo último registrado en el caso por cualquier canal. Lo envía como `dynamic_variables` a la rama **salientes-contexto**, que tiene el guion v008. Sin `--caso`, la llamada va a la rama salientes con el guion fijo de siempre. Si la bandeja no tiene una acción para esa persona en ese caso, no llama y dice a quién le toca. Requiere `npm ci` en `ops/despacho-mcp` y la conexión de `DESPACHO_DB_ENV`. El [guion v008](../../agents/dani/v008/system-prompt.txt) usa las 22 variables. Se probó por teléfono el 20 de diciembre de 2026 con el caso CANT-P4; el resultado está en el [registro de versiones](../../agents/dani/README.md).
 
 ```sh
 node llamar.mjs --ensayo --caso CANT-P4 --persona BOD-01 +569XXXXXXXX   # muestra el cuerpo, con el número enmascarado

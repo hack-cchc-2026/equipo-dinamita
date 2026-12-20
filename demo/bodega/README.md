@@ -10,11 +10,34 @@ Desde la raíz del repositorio con Node.js 20 o posterior, sin instalar paquetes
 node demo/bodega/abrir.mjs
 ```
 
-Abre [ensayo.html en el servidor local](http://127.0.0.1:4173/ensayo.html) y pulsa **Usar obra de ejemplo**. Para cambiar el puerto, agrega un número al comando. Presiona Ctrl+C para detenerlo. Sirve únicamente los siete archivos públicos del ensayo en la interfaz local.
+Abre [ensayo.html en el servidor local](http://127.0.0.1:4173/ensayo.html) y pulsa **Usar obra de ejemplo**. Para cambiar el puerto, agrega un número al comando. Presiona Ctrl+C para detenerlo. El servidor solo expone los archivos públicos de la pantalla en la interfaz local.
 
 **Reiniciar** vuelve a leer los dos JSON y limpia el historial. Recargar vuelve al ingreso. Cada pestaña conserva los cambios en memoria. No hay acceso a Supabase, a los agentes de voz ni a canales de mensajería.
 
 El archivo [caso.json](caso.json) conserva el ejemplo del reparto. [simulacion.json](simulacion.json) separa los datos adicionales del prototipo, los turnos ficticios y los 60 minutos supuestos para recepción y traslado. Se usa la hora de Santiago. No se estima una hora límite con `plazo_aviso_horas: null`.
+
+## Presentar ante el jurado
+
+- [Guion de ocho pasos](http://127.0.0.1:4173/ensayo.html?guion=1). Usa las flechas ← y → o los botones. La duración sugerida es 80 segundos. Desde el ingreso también puedes pulsar **Presentación guiada**. Funciona en la copia autónoma. Los pasos reproducen eventos de la simulación en memoria, sin enviar solicitudes al proveedor. **Salir del guion** conserva el caso manual previo.
+- [Presentación interactiva](http://127.0.0.1:4173/ensayo.html?presentar=1). El botón **Presentar** conserva los controles y muestra la comparación. Puedes ampliar a pantalla completa y usar **Salir** para volver a bodega. Al cambiar el inicio o confirmar un acuerdo se conserva la lectura anterior. Antes del primer cambio se muestra un solo valor.
+- **Actividad del agente** resume programa, stock útil, oferta, OK de bodega, confirmación y recepción con los datos del caso. Las etapas muestran el estado registrado. Una oferta visible no acredita un contacto externo. El historial completo está en la vista de bodega.
+
+![El mismo camión deja 10 o 25 placas faltantes según la hora de uso](02-inicio-08.png)
+
+## Ensayar en dos ventanas
+
+Para demostrar la actualización automática con un servidor de prueba local, ejecuta en otra terminal
+
+```sh
+node demo/bodega/equipo.mjs
+```
+
+1. Abre [bodega en el proyector](http://127.0.0.1:4174/ensayo.html?modo=servidor&presentar=1) y [el control de ensayo](http://127.0.0.1:4174/ensayo.html?modo=control) en dos ventanas visibles del mismo equipo. En la segunda, pulsa **Simular terreno y proveedor**.
+2. En control, selecciona las 12:00. En bodega, aprueba. Confirma en control y adelanta el inicio a las 08:00. La pantalla compara 10 y 25 sin recargar.
+3. Ofrece 25 a las 07:00, aprueba en bodega y reduce la oferta a 15 en control. Verifica que caduca el OK. Aprueba otra vez, confirma en control y simula la recepción. **Reiniciar** en control limpia las dos ventanas.
+4. **Actualizar** fuerza una lectura en bodega. La pantalla consulta el caso cada dos segundos mientras está visible y vuelve a consultarlo al regresar. Si se pierde la conexión, conserva la última lectura y suspende las decisiones hasta recuperarla.
+
+La API de ensayo solo escucha en 127.0.0.1. Su estado vive en memoria hasta detener el proceso con Ctrl+C. Si reinicias el proceso, recarga ambas ventanas para comenzar una sesión nueva. Para conectar un servicio de Carlos, consulta [INTEGRACION.md](INTEGRACION.md).
 
 ## Qué comprobar
 
@@ -47,6 +70,6 @@ npm --prefix demo/bodega run portatil
 npm --prefix demo/bodega run test:ui
 ```
 
-Abre `demo/bodega/output/Despacho.html` con doble clic, incluso sin internet. Integra una instantánea de ambos JSON. Vuelve a generarla si cambian los datos. La prueba de navegador también la regenera, recorre escritorio de 1440 × 900, móvil de 390 × 844 y copia autónoma de 360 × 800. Guarda capturas en `output/` y prueba las respuestas HTTP simuladas. Los archivos generados quedan fuera de Git.
+Abre `demo/bodega/output/Despacho.html` con doble clic, incluso sin internet. Integra una instantánea de ambos JSON. Vuelve a generarla si cambian los datos. La prueba de navegador también la regenera, recorre escritorio de 1440 × 900, móvil de 390 × 844 y copia autónoma de 360 × 800. Verifica los ocho pasos a 1440 × 810, 1280 × 720 y 1024 × 768 sin desplazamiento vertical, la pantalla completa, la versión móvil, la recuperación HTTP y las dos ventanas. Guarda las capturas en `output/`.
 
 Para la demostración usa el recorrido local. La conexión al servidor de Carlos todavía requiere acordar su URL y el formato de las respuestas. La prueba HTTP se ejecuta sin acceder a canales externos.

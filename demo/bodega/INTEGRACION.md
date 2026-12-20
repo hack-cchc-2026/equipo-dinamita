@@ -1,6 +1,6 @@
 # Integración de Clau y Carlos
 
-El escenario local funciona en `codex/cadena-ficticia`, con base en `origin/dev` a partir de `343996e`. Se probó el adaptador contra respuestas simuladas en Chrome y contra un servidor HTTP efímero en las pruebas de Node. Falta probarlo con el servicio de Carlos. Esta carpeta no modifica el servidor, los agentes, el esquema ni las migraciones.
+El escenario local funciona en `codex/cadena-ficticia`, con base en `origin/dev` a partir de `343996e`. El adaptador se probó con respuestas simuladas en Chrome y con dos ventanas conectadas a [un servidor local de ensayo](README.md#ensayar-en-dos-ventanas). Falta probarlo con el servicio de Carlos. Esta carpeta no modifica el servidor de Carlos, los agentes, el esquema ni las migraciones.
 
 ## Cómo reproducir el intercambio
 
@@ -10,8 +10,9 @@ La pantalla usa `leer()` y `enviar(evento)` de [adaptador.mjs](adaptador.mjs). A
 
 1. Arrancar `node demo/bodega/abrir.mjs`. El modo predeterminado funciona localmente. El servidor estático no expone una API de negocio.
 2. Cuando Carlos habilite una API de **pruebas sin envíos**, abrir `http://127.0.0.1:4173/ensayo.html?modo=servidor&api=http://127.0.0.1:3000/api`. El puerto 3000 es un ejemplo. Para otro puerto local ajustar la URL y permitir en el servicio el origen de la pantalla con GET, POST y Content-Type. Si se monta la interfaz en el mismo origen de la API, basta `?modo=servidor` y la base predeterminada es `/api`.
-3. Comprobar el distintivo **Servidor de prueba**. Usar **Actualizar** después de que terreno o el proveedor cambien el caso. Solo bodega dispone de botones para aprobar o pedir corrección. Los controles de simulación desaparecen. No hay reinicio remoto.
-4. El cliente omite cookies y no requiere secretos. Rechaza un caso distinto o sin `simulado: true`. Ante un fallo o conflicto 409 conserva la última lectura, bloquea la decisión y pide actualizar. No cambia de modo automáticamente ni reintenta una solicitud por sí solo. Para volver a la simulación local, abrir la URL sin parámetros.
+3. Comprobar el distintivo **Servidor de prueba**. La pantalla consulta el caso cada dos segundos tras la última respuesta mientras está visible. **Actualizar** fuerza una lectura. Las lecturas idénticas conservan una corrección en curso. Un cambio de estado obliga a revisar de nuevo la propuesta. El envío de una decisión cancela una lectura en curso.
+4. El cliente omite cookies y no requiere secretos. Rechaza un caso distinto, una revisión anterior o datos sin `simulado: true`. Ante un fallo o un conflicto 409 conserva la última lectura, bloquea las decisiones y vuelve a consultar el caso. Nunca reenvía el POST automáticamente. Para volver a la simulación local, abrir la URL sin parámetros.
+5. El control de terreno y proveedor se limita al servidor de prueba del equipo, en las rutas locales `/simulacion/`. El adaptador de Carlos solo necesita las dos operaciones de la tabla. Los controles para fingir una respuesta o reiniciar quedan fuera del modo servidor de bodega.
 
 ## Contrato HTTP propuesto
 
@@ -58,7 +59,8 @@ Conservar en el primer nivel los campos de [caso.json](caso.json), con valores v
 | `cobertura` | Enteros `utiles`, `a_tiempo`, `faltan` y `saldo`. Tras el OK del ejemplo son 15, 0, 25 y 25. |
 | `recepcion` | Nulo hasta recibir. Después incluye `cantidad`, `llegada` y `guia`. |
 | `siguiente` y `acciones` | Texto de la próxima gestión y lista de tipos de evento disponibles. |
-| `historial` | Eventos en orden cronológico, del más antiguo al más reciente. La vista invierte el orden. |
+| `historial` | Eventos en orden cronológico. La vista invierte el orden y muestra `rol`, `revision` y los campos opcionales `momento` (ISO con zona) y `canal` (WhatsApp, Voz, Web o ERP) cuando están disponibles. |
+| `antes` | Opcional. Última lectura anterior al cambio de inicio o al nuevo compromiso, con `revision`, `inicio`, `cobertura`, `aceptadas`, `necesarias` y `compromiso`. Un valor nulo borra la referencia. Si el servicio omite el campo, la pantalla compara revisiones consecutivas que haya observado y descarta la comparación si se saltó alguna. |
 
 En el cálculo local, las 15 reservadas para el piso 6 ya están incluidas al restar 60 de 75. La entrega comprometida se cuenta si queda utilizable a más tardar al inicio. Cuando se recibe pasa a stock y se descuenta del saldo de la OC. Las 10 placas sin resolver después del parcial conservan su saldo pendiente y no tienen otro horario confirmado en el JSON.
 

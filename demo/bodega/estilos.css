@@ -168,3 +168,110 @@ summary{width:fit-content;color:var(--verde);font-size:14px;font-weight:600}
   #history li{padding:10px 0}
   .registro{padding-bottom:6px}
 }
+
+/* Actividad e intercambio con el proveedor */
+#presentar,#pantalla,#ensayar,#iniciar-guion,#terminar{min-height:38px;padding:7px 13px}
+#presentar{color:var(--verde);border-color:#a9cfc6}
+#pantalla{padding:7px}
+#ensayar{margin-top:11px;width:100%}
+#conexion{font-size:13px;color:var(--verde);font-weight:600}
+#conexion.fallo{color:var(--naranja)}
+#actividad{margin-bottom:17px;padding:17px 23px}
+#actividad h2{font-size:17px}
+#resumen-agente{color:var(--verde);font-size:14px;margin-top:4px}
+#origen-actividad{color:var(--gris);font-size:13px}
+#etapas{margin:14px 0 0;list-style:none;display:grid;grid-template-columns:repeat(6,1fr);padding:0;gap:10px}
+#etapas li{display:grid;grid-template-columns:auto 1fr;align-content:start;align-items:center;gap:3px 8px}
+#etapas span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:#eaf0f0;color:#516368}
+#etapas b{font-size:14px;line-height:1.25}
+#etapas small{grid-column:2;color:var(--gris);font-size:13px}
+#etapas .hecho span{background:#d9f6ea;color:#006350}
+#etapas .actual span{background:#006c5b;color:white;box-shadow:0 0 0 3px #dff5ee}
+#etapas .actual small{color:var(--verde);font-weight:650}
+#etapas .alerta span{background:#fdead9;color:var(--naranja)}
+#etapas .alerta small{color:var(--naranja)}
+#history small{display:block;margin-top:3px;font-size:12px;font-weight:400;color:var(--gris)}
+
+/* Proyección y recorrido local */
+.proyector nav,.proyector main{width:min(1300px,94%)}
+.proyector .cobertura,.proyector .registro,.proyector .supuestos,.proyector footer,
+.proyector .decision:has(#guion:not([hidden])) .accion,
+.proyector #panel:has(#guion:not([hidden])) #start{display:none}
+.proyector #panel{display:flex;flex-direction:column}
+.proyector .columnas{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px}
+.proyector #actividad{order:2;margin:16px 0 0}
+.proyector #pie-presentacion{order:3;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;color:var(--gris);font-size:14px}
+.proyector .migas{margin:18px 0 5px}
+.proyector .cabecera{margin-bottom:16px}
+.proyector .cabecera h1{font-size:clamp(26px,2.5vw,38px)}
+.proyector .decision{display:flex;flex-direction:column}
+.proyector .proveedor{margin:14px 0;padding:12px 16px}
+.proyector .proveedor h3{font-size:clamp(24px,2vw,30px)}
+.proyector #action,.proyector #relato{font-size:17px}
+.proyector #etapas small{font-size:14px}
+.proyector #etapas b{font-size:15px}
+#comparativa{background:#10393b;color:white;padding:clamp(20px,2vw,32px);border-radius:16px;display:flex;flex-direction:column;justify-content:space-between}
+#comparativa h2{font-size:22px}
+#diferencia{font-weight:650;color:#98f3ce;background:#20544d;font-size:15px;padding:6px 13px;border-radius:24px}
+#diferencia.sube{color:#ffcfab;background:#604537}
+.comparar{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:center;text-align:center;gap:8px;margin:24px 0}
+.comparar>div{display:grid;justify-items:center;gap:5px}
+.sin-antes .comparar{grid-template-columns:1fr}
+.sin-antes #antes,.sin-antes .comparar svg{display:none}
+.comparar b{font-size:clamp(16px,1.5vw,22px);color:#c6e2dc}
+.comparar strong{font-size:clamp(68px,7.5vw,114px);letter-spacing:-.05em;line-height:1.04}
+.comparar em{font-style:normal;font-weight:600;font-size:clamp(16px,1.45vw,22px)}
+.comparar small{font-size:clamp(13px,1.2vw,17px);color:#b3d8d1}
+.comparar #ahora strong{color:#89efc3}
+#comparativa:has(.sube) #ahora strong{color:#ffb380}
+.comparar svg{transform:scale(1.7);margin:auto;color:#8bc9bc}
+.dato-obra{border-top:1px solid #47706e;padding-top:16px;display:grid;gap:5px;font-size:16px}
+#acuerdo-actual{color:#c0e2dc}
+#guion{flex:1;display:flex;flex-direction:column;gap:8px}
+#guion .botones{margin-top:auto;padding-top:12px}
+#terminar{font-size:13px;border:none;padding-inline:4px;color:var(--verde)}
+@media(min-width:961px) and (max-height:820px){
+  .proyector nav{height:54px}
+  .proyector .migas{margin:11px 0 1px}
+  .proyector .cabecera{margin-bottom:11px}
+  .proyector .cabecera p{margin-top:3px}
+  .proyector .decision,.proyector #comparativa{padding:16px 20px}
+  .proyector .comparar{margin:14px 0}
+  .proyector .proveedor{margin:10px 0;padding:9px 13px}
+  .proyector .accion{padding-top:10px;margin-top:10px}
+  .proyector #action{font-size:15px}
+  .proyector #pruebas,.proyector .botones{margin-top:8px}
+  .proyector #actividad{padding:12px 20px;margin-top:12px}
+  .proyector #etapas{margin-top:9px}
+  .proyector #pie-presentacion{margin:6px 0}
+}
+@media(max-width:960px){
+  #etapas{grid-template-columns:repeat(3,1fr);row-gap:14px}
+  .proyector .columnas{grid-template-columns:1fr}
+  .proyector nav,.proyector main{max-width:700px}
+  nav{flex-wrap:wrap;height:auto;min-height:63px;padding-block:9px}
+  .proyector .comparar{margin:12px 0 18px}
+  .comparar strong{font-size:68px}
+  .proyector #pie-presentacion{flex-wrap:wrap}
+}
+@media(max-width:580px){
+  #actividad{padding:13px 14px;margin-bottom:12px}
+  #actividad h2{font-size:16px}
+  #resumen-agente{font-size:13px}
+  #origen-actividad{font-size:11px;text-align:right}
+  #etapas{grid-template-columns:repeat(2,1fr);gap:10px}
+  #etapas span{width:19px;height:19px;font-size:11px}
+  #etapas b,.proyector #etapas b{font-size:13px}
+  #etapas small,.proyector #etapas small{font-size:12px}
+  #presentar,#pantalla,#reset{font-size:12px;padding:6px 8px;margin:0}
+  #conexion{font-size:11px}
+  #comparativa{padding:16px}
+  #comparativa h2{font-size:18px}
+  #diferencia{font-size:12px;padding:4px 8px}
+  .comparar{gap:3px;grid-template-columns:1fr 15px 1fr}
+  .comparar b,.comparar em,.dato-obra{font-size:14px}
+  .comparar strong{font-size:58px}
+  .comparar small{font-size:12px}
+  .comparar svg{transform:scale(.9)}
+  .proyector #action,.proyector #relato{font-size:15px}
+}

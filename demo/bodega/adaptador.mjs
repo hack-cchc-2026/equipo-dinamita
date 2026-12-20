@@ -5,8 +5,9 @@ export function evento(estado, tipo, datos, revision = estado.revision) {
 }
 
 async function json(url, opciones = {}) {
+  const limite = AbortSignal.timeout(8000)
   const r = await fetch(url, { cache: 'no-store', credentials: 'omit', redirect: 'error',
-    signal: AbortSignal.timeout(8000), ...opciones })
+    ...opciones, signal: opciones.signal ? AbortSignal.any([limite, opciones.signal]) : limite })
   if (!r.ok) throw new Error(r.status === 409 ? 'Revisión vencida. Actualiza el caso.' : 'No se pudo leer el caso (HTTP ' + r.status + ').')
   return r.json()
 }
@@ -27,12 +28,16 @@ export function local(cargar = async () => Promise.all([json('./caso.json'), jso
 }
 
 // Contrato propuesto para Carlos. El servidor decide la cobertura y las acciones válidas.
-export function servidor(api, caso) {
+export function servidor(api, caso, control = false) {
+  if (control && api !== '/simulacion') throw new Error('El control solo funciona en el ensayo local')
   async function consultar(ruta, opciones) {
     const c = await json(api + ruta, opciones)
     validarCaso(c)
     validarContexto(c.contexto)
-    if (c.caso !== caso || !c.simulado || typeof c.siguiente !== 'string' || !c.siguiente.trim() ||
+    if (c.caso !== caso || !c.simulado || (control && !c.ensayo_equipo) ||
+        typeof c.siguiente !== 'string' || !c.siguiente.trim() ||
+        (c.antes != null && (!Number.isFinite(Date.parse(c.antes.inicio)) ||
+          !['utiles','a_tiempo','faltan'].every(k => Number.isSafeInteger(c.antes.cobertura?.[k])))) ||
         !Array.isArray(c.historial) || !Array.isArray(c.acciones) ||
         c.historial.some(e => !e?.tipo || !e.datos || !Number.isInteger(e.revision)) ||
         !['oferta','aprobada','confirmada','recibida','corregir','escalada'].includes(c.fase) ||
@@ -42,9 +47,14 @@ export function servidor(api, caso) {
     return c
   }
   return {
-    leer: () => consultar('/caso?caso=' + encodeURIComponent(caso)),
+    leer: signal => consultar('/caso?caso=' + encodeURIComponent(caso), { signal }),
+    reiniciar() {
+      if (!control) throw new Error('Solo el control de ensayo puede reiniciar')
+      return consultar('/reiniciar', { method: 'POST' })
+    },
     enviar(e) {
-      if (e.caso !== caso || !['aprobacion', 'correccion'].includes(e.tipo) || e.rol !== 'bodega') {
+      const bodega = ['aprobacion', 'correccion'].includes(e.tipo)
+      if (e.caso !== caso || !Object.hasOwn(roles, e.tipo) || e.rol !== roles[e.tipo] || bodega === control) {
         throw new Error('En servidor solo se envían decisiones de bodega del caso simulado.')
       }
       return consultar('/eventos', {

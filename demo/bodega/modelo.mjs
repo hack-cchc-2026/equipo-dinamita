@@ -43,6 +43,12 @@ export function disponible(entrega, minutos) {
   return Date.parse(entrega.llegada) + minutos * 60_000
 }
 
+// Solo los campos visibles, sin encadenar copias de todo el historial.
+export function instantanea(c) {
+  const { revision, inicio, cobertura, necesarias, aceptadas, compromiso } = c
+  return { revision, inicio, cobertura: { ...cobertura }, necesarias, aceptadas, compromiso }
+}
+
 // Solo para el ensayo local. En modo servidor la pantalla consume su proyección completa.
 function proyectar(c) {
   const { fase, compromiso, recepcion, oferta, contexto } = c
@@ -91,7 +97,7 @@ export function iniciar(caso, config) {
   for (const p of alternativas) validarCaso({ ...caso, oferta: p })
   const inicial = { id: 'inicial', caso: caso.caso, rol: 'proveedor', revision: caso.revision, tipo: 'oferta', datos: caso.oferta }
   return proyectar({ ...caso, contexto, fase: caso.compromiso && igual(caso.compromiso, caso.oferta) ? 'confirmada' : 'oferta',
-    recepcion: null, historial: [inicial] })
+    antes: null, recepcion: null, historial: [inicial] })
 }
 
 export function aplicar(c, evento) {
@@ -108,6 +114,7 @@ export function aplicar(c, evento) {
   const registro = { id, caso, revision, rol, tipo, datos }
   if (tipo === 'programa') {
     exigir(c.contexto.inicios.includes(datos.inicio) && datos.inicio !== c.inicio, 'Inicio sin cambios o desconocido')
+    cambio.antes = instantanea(c)
     cambio.inicio = datos.inicio
     if (c.fase === 'aprobada') cambio.fase = 'oferta'
   } else if (tipo === 'oferta') {
@@ -124,6 +131,7 @@ export function aplicar(c, evento) {
     exigir(igual(datos, c.oferta), 'Las condiciones cambiaron')
     if (tipo === 'aprobacion') cambio.fase = 'aprobada'
     if (tipo === 'confirmacion') {
+      cambio.antes = instantanea(c)
       cambio.compromiso = c.oferta
       cambio.fase = 'confirmada'
     }

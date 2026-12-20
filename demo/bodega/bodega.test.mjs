@@ -6,6 +6,8 @@ import { once } from 'node:events'
 import { aplicar, iniciar, validarCaso } from './modelo.mjs'
 import { evento, local, servidor } from './adaptador.mjs'
 import { crearServidor } from './abrir.mjs'
+import { crearEquipo } from './equipo.mjs'
+import { actividad, crearGuion, referencia } from './presentacion.mjs'
 
 const leer = async f => JSON.parse(await readFile(new URL(f, import.meta.url), 'utf8'))
 const caso = await leer('caso.json')
@@ -112,6 +114,49 @@ test('El margen de traslado es configurable. Un minuto extra deja fuera el turno
   assert.throws(() => confirmar(actuar(c, 'oferta', total)), /no permitida/)
 })
 
+test('Antes y después conservan la lectura al mover el inicio sin duplicar el historial', () => {
+  const original = confirmar(mediodia())
+  const temprano = cambiar(original, caso.inicio)
+  assert.equal(temprano.antes.inicio, config.inicio_alternativo)
+  assert.equal(temprano.antes.cobertura.faltan, 10)
+  assert.equal(temprano.cobertura.faltan, 25)
+  assert.equal(temprano.antes.historial, undefined)
+  assert.equal(temprano.antes.antes, undefined)
+  const acuerdo = confirmar(actuar(temprano, 'oferta', parcial))
+  const cierre = aplicar(acuerdo, recibir(acuerdo))
+  assert.equal(cierre.antes.aceptadas, 75)
+  assert.equal(cierre.aceptadas, 90)
+  assert.deepEqual(cierre.antes, acuerdo.antes)
+  assert.equal(cierre.antes.inicio, caso.inicio)
+  assert.equal(cierre.antes.cobertura.faltan, 25)
+  const oferta = cambiar(base(), config.inicio_alternativo)
+  assert.equal(oferta.cobertura.faltan, oferta.antes.cobertura.faltan)
+})
+
+test('Si faltan revisiones del servidor, no se fabrica una comparación', () => {
+  const c = mediodia()
+  const { antes, ...sinReferencia } = c
+  assert.deepEqual(referencia(base(), sinReferencia, null), antes)
+  assert.equal(referencia(null, sinReferencia, null), null)
+  assert.equal(referencia(base(), { ...sinReferencia, revision: 8 }, null), null)
+  assert.equal(referencia(c, base(), antes), null)
+})
+
+test('Los ocho pasos del guion son simulaciones independientes y mantienen las reglas de bodega', () => {
+  const c = base()
+  const pasos = crearGuion(c, fecha => fecha.slice(11,16))
+  assert.deepEqual(pasos.map(p => p.caso.cobertura.faltan), [10,25,25,25,25,25,10,10])
+  assert.deepEqual(pasos.map(p => p.caso.aceptadas), [75,75,75,75,75,75,75,90])
+  assert.equal(pasos[4].caso.historial.at(-1).ok_caducado, true)
+  assert.deepEqual(c, base())
+  const etapas = i => actividad(pasos[i].caso, x => x).map(p => p[2])
+  assert.equal(etapas(1)[4], 'alerta')
+  assert.equal(etapas(3)[4], 'actual')
+  assert.equal(etapas(4)[3], 'alerta')
+  assert.equal(etapas(6)[5], 'actual')
+  assert.ok(etapas(7).every(e => e === 'hecho'))
+})
+
 test('Validación de cantidades, reservas, identidad, rol, revisión y modo de ensayo', () => {
   for (const datos of [
     { aceptadas: 110 }, { reservadas_otro_frente: 61 }, { revision: 0 }, { necesarias: -1 },
@@ -153,6 +198,32 @@ test('La página local sirve el caso del disco y limita los archivos disponibles
   for (const path of ['/.env', '/README.md', '/api/eventos', '/demo/obra.json']) {
     assert.equal((await fetch(origen + path)).status, 404)
   }
+})
+
+test('El ensayo en dos ventanas separa roles, rechaza decisiones antiguas y reinicia sin reutilizar revisión', async t => {
+  const origen = await escuchar(t, await crearEquipo())
+  const ruta = '/api/caso?caso=' + encodeURIComponent(caso.caso)
+  const leerEstado = async () => (await fetch(origen + ruta)).json()
+  const post = (path, e) => fetch(origen + path, {
+    method: 'POST', headers: { Origin: origen, 'Content-Type': 'application/json' }, body: JSON.stringify(e)
+  })
+  const c = await leerEstado()
+  const programa = evento(c, 'programa', { inicio: config.inicio_alternativo })
+  assert.equal((await post('/api/eventos', programa)).status, 403)
+  assert.equal((await post('/simulacion/eventos', programa)).status, 200)
+  const tarde = await leerEstado()
+  const ok = evento(tarde, 'aprobacion', tarde.oferta)
+  assert.equal((await post('/simulacion/eventos', ok)).status, 403)
+  assert.equal((await post('/api/eventos', ok)).status, 200)
+  assert.equal((await post('/api/eventos', ok)).status, 200)
+  assert.equal((await leerEstado()).revision, 3)
+  assert.equal((await post('/api/reiniciar', {})).status, 404)
+  assert.equal((await post('/simulacion/reiniciar', {})).status, 200)
+  assert.equal((await post('/api/eventos', ok)).status, 409)
+  const limpio = await leerEstado()
+  assert.equal(limpio.revision, 4)
+  assert.equal(limpio.antes, null)
+  assert.equal(limpio.aceptadas, 75)
 })
 
 test('Adaptador HTTP. El servidor de prueba decide la proyección, rechaza el modo real y maneja 409', async t => {

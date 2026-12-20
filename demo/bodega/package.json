@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "start": "node abrir.mjs",
+    "equipo": "node equipo.mjs",
     "test": "node --test bodega.test.mjs",
     "portatil": "node empaquetar.mjs",
     "test:ui": "node empaquetar.mjs && node navegador.mjs"

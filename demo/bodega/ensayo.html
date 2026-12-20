@@ -23,6 +23,11 @@
   <nav>
     <div class="marca"><svg width="31" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#54dbac" d="m0 9 16-8 16 8-16 8z"/><path fill="#19a88b" d="m0 16 5-2.5L16 19l11-5.5 5 2.5-16 8z"/><path fill="#067063" d="m0 23 5-2.5L16 26l11-5.5 5 2.5-16 8z"/></svg>Despacho</div>
     <span class="modo" id="modo">Ensayo local</span>
+    <span id="conexion" role="status" hidden></span>
+    <button id="presentar" aria-pressed="false" hidden>Presentar</button>
+    <button id="pantalla" title="Pantalla completa" aria-label="Pantalla completa" hidden>
+      <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+    </button>
     <button class="reinicio" id="reset" hidden><svg><use href="#volver"/></svg><span id="reset-label">Reiniciar</span></button>
   </nav>
 </header>
@@ -64,6 +69,7 @@
       </dl>
       <p class="aviso" id="validar"></p>
       <button class="principal" id="abrir"><span id="usar">Usar obra de ejemplo</span><svg><use href="#flecha"/></svg></button>
+      <button id="ensayar" hidden>Presentación guiada · 80 s</button>
     </div>
   </section>
 
@@ -76,7 +82,21 @@
         <div id="start" class="segmentos" role="group" aria-label="Hora de inicio"></div>
       </div>
     </div>
+    <section id="actividad" class="ficha">
+      <div class="entre"><h2>Actividad del agente</h2><span id="origen-actividad"></span></div>
+      <p id="resumen-agente" role="status"></p>
+      <ol id="etapas"></ol>
+    </section>
     <div class="columnas">
+      <section id="comparativa" aria-label="Antes y después" aria-live="polite" hidden>
+        <div class="entre"><h2>Impacto en obra</h2><span id="diferencia"></span></div>
+        <div class="comparar">
+          <div id="antes"><b>Antes · <time></time></b><strong></strong><em></em><small></small></div>
+          <svg><use href="#flecha"/></svg>
+          <div id="ahora"><b>Ahora · <time></time></b><strong></strong><em></em><small></small></div>
+        </div>
+        <div class="dato-obra"><span id="impacto"></span><span id="acuerdo-actual"></span></div>
+      </section>
       <section class="ficha cobertura">
         <div class="entre"><h2>Cobertura al inicio</h2><span class="sello" id="hora"></span></div>
         <div id="risk" aria-live="polite"><h3 id="title"></h3><p id="explain"></p></div>
@@ -100,6 +120,12 @@
           <div class="entre"><b id="proveedor"></b><span id="origen"></span></div>
           <h3 id="quote"></h3><p id="disponible"></p>
         </div>
+        <section id="guion" hidden>
+          <div class="entre"><span class="rotulo" id="numero-paso"></span><button id="terminar">Salir del guion</button></div>
+          <h3 id="titulo-paso"></h3>
+          <p id="relato"></p>
+          <div class="botones"><button id="anterior">Atrás</button><button class="principal" id="siguiente">Siguiente</button></div>
+        </section>
         <div id="alternativas">
           <div class="etiqueta">Simular oferta del proveedor</div>
           <div id="offers" class="segmentos" role="group" aria-label="Ofertas del proveedor"></div>
@@ -128,6 +154,10 @@
           <button id="tardia">Respuesta tardía</button><button id="silencio">Silencio del proveedor</button>
         </div></details>
       </section>
+    </div>
+    <div id="pie-presentacion" hidden>
+      <span id="nota-presentacion"></span>
+      <button id="iniciar-guion">Iniciar guion · 80 s</button>
     </div>
     <section class="ficha registro">
       <div class="entre"><h2>Historial de la decisión</h2><span class="revision" id="revision"></span></div>

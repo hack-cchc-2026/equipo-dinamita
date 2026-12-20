@@ -1,15 +1,19 @@
 import { evento, local, servidor } from './adaptador.mjs'
 import { disponible } from './modelo.mjs'
+import { crearGuion, pintarActividad, pintarComparacion, referencia } from './presentacion.mjs'
 
 const $ = id => document.getElementById(id)
 const texto = (id, valor) => { $(id).textContent = valor }
 const ver = (id, mostrar) => { $(id).hidden = !mostrar }
 const portatil = globalThis.ENSAYO_PORTATIL
 const params = new URLSearchParams(location.search)
-const remoto = !portatil && params.get('modo') === 'servidor'
+const control = !portatil && params.get('modo') === 'control' && location.hostname === '127.0.0.1'
+const remoto = control || (!portatil && params.get('modo') === 'servidor')
 const fases = { oferta: 'Oferta', aprobada: 'OK de bodega', confirmada: 'Confirmada',
   recibida: 'Recibida', corregir: 'En corrección', escalada: 'Escalada' }
 let adaptador, estado, ocupado = false, abierto = false
+let antes = null, baseLocal, pasos, indice = 0, presentando = false
+let temporizador, lectura, bloqueado = false
 const formato = (fecha, opciones) => new Intl.DateTimeFormat('es-CL',
   { timeZone: estado.contexto.zona, ...opciones }).format(new Date(fecha))
 const hora = fecha => formato(fecha, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
@@ -18,7 +22,7 @@ const turno = oferta => oferta.cantidad + ' placas a las ' + hora(oferta.llegada
 
 async function conectar() {
   if (!remoto) return local(portatil ? async () => structuredClone(portatil) : undefined)
-  const api = new URL(params.get('api') || '/api', location.origin)
+  const api = new URL(control ? '/simulacion' : params.get('api') || '/api', location.origin)
   if (api.origin !== location.origin && !['127.0.0.1', 'localhost'].includes(api.hostname)) {
     throw new Error('Usa el mismo origen o una API local de pruebas.')
   }
@@ -27,34 +31,101 @@ async function conectar() {
   }
   const r = await fetch('./caso.json', { credentials: 'omit', cache: 'no-store' })
   if (!r.ok) throw new Error('No se pudo identificar el caso de ejemplo.')
-  return servidor(api.href.replace(/\/$/, ''), (await r.json()).caso)
+  return servidor(control ? '/simulacion' : api.href.replace(/\/$/, ''), (await r.json()).caso, control)
 }
+
+function estadoConexion(textoEstado, error = false) {
+  if (!remoto) return
+  ver('conexion', true)
+  texto('conexion', textoEstado)
+  $('conexion').classList.toggle('fallo', error)
+}
+
+function programarLectura(espera = 2000) {
+  clearTimeout(temporizador)
+  if (remoto && !document.hidden && !ocupado && !lectura) {
+    temporizador = setTimeout(actualizar, espera)
+  }
+}
+
+function mostrarEstado(nuevo) {
+  if (remoto && estado && nuevo.revision < estado.revision) throw new Error('El servidor devolvió una revisión anterior.')
+  const cambio = !remoto || bloqueado || JSON.stringify(nuevo) !== JSON.stringify(estado)
+  if (cambio) {
+    antes = referencia(estado, nuevo, antes)
+    estado = nuevo
+    if (!remoto && !baseLocal) baseLocal = nuevo
+    pintar()
+  }
+  bloqueado = false
+  ver('error', false)
+  ver('reset', abierto)
+  estadoConexion('Sincronizado')
+}
+
+function mostrarError(error) {
+  texto('error', (remoto ? 'Servidor de prueba. ' : 'Ensayo local. ') + error.message +
+    (remoto ? ' Decisiones en pausa hasta recuperar el estado.' : ' Revisa los datos y reinicia.'))
+  ver('error', true)
+  ver('reset', true)
+  if (remoto) {
+    bloqueado = true
+    estadoConexion('Sin sincronizar', true)
+    for (const id of ['decidir', 'edicion', 'pruebas', 'alternativas']) ver(id, false)
+    $('start').inert = true
+  }
+}
+
+// El sondeo no bloquea los botones ni pisa una corrección en curso si la lectura no cambió.
+async function actualizar() {
+  if (ocupado || lectura || document.hidden) return
+  const peticion = new AbortController()
+  lectura = peticion
+  try {
+    adaptador ??= await conectar()
+    const nuevo = await adaptador.leer(peticion.signal)
+    if (!peticion.signal.aborted) mostrarEstado(nuevo)
+  } catch (error) {
+    if (!peticion.signal.aborted) mostrarError(error)
+  } finally {
+    if (lectura === peticion) {
+      lectura = null
+      programarLectura()
+    }
+  }
+}
+
+function detenerLectura() {
+  clearTimeout(temporizador)
+  lectura?.abort()
+  lectura = null
+}
+if (remoto) document.addEventListener('visibilitychange', () => {
+  detenerLectura()
+  if (!document.hidden) programarLectura(0)
+})
 
 async function ejecutar(operacion) {
   if (ocupado) return
+  detenerLectura()
   ocupado = true
   document.body.setAttribute('aria-busy', 'true')
-  ver('error', false)
   try {
-    const siguiente = await operacion()
-    if (remoto && estado && siguiente.revision < estado.revision) throw new Error('El servidor devolvió una revisión anterior.')
-    estado = siguiente
-    pintar()
+    mostrarEstado(await operacion())
   } catch (error) {
-    texto('error', (remoto ? 'Servidor de prueba. ' : 'Ensayo local. ') + error.message +
-      (remoto ? ' Actualiza antes de volver a decidir.' : ' Revisa los datos y reinicia.'))
-    ver('error', true)
-    if (remoto) for (const id of ['approve','correct']) ver(id, false)
+    mostrarError(error)
     $('error').scrollIntoView({ block: 'nearest' })
   } finally {
     ocupado = false
     document.body.setAttribute('aria-busy', 'false')
     ver('carga', false)
     ver('reset', abierto || !estado || !$('error').hidden)
+    programarLectura()
   }
 }
 
 function enviar(tipo, datos = {}, revision) {
+  if (bloqueado || pasos || ocupado || (!estado.acciones.includes(tipo) && !revision)) return
   const e = evento(estado, tipo, datos, revision)
   return ejecutar(() => adaptador.enviar(e))
 }
@@ -118,6 +189,11 @@ function historial(c) {
     nombre.textContent = titulo
     const descripcion = document.createElement('p')
     descripcion.textContent = detalle
+    const evidencia = document.createElement('small')
+    const canal = ['WhatsApp', 'Voz', 'Web', 'ERP'].find(x => x.toLowerCase() === e.canal?.toLowerCase?.())
+    const instante = Number.isFinite(Date.parse(e.momento)) ? hora(e.momento) : null
+    evidencia.textContent = [instante, e.rol, canal || (remoto ? 'Servidor' : 'Simulación'), 'Rev. ' + e.revision].filter(Boolean).join(' · ')
+    nombre.append(evidencia)
     if (e.ignorado || e.ok_caducado) descripcion.className = 'atencion'
     fila.append(indice, nombre, descripcion)
     return fila
@@ -126,11 +202,12 @@ function historial(c) {
 }
 
 function pintar() {
-  const c = estado
+  const c = pasos ? pasos[indice].caso : estado
   const ctx = c.contexto
   const [oc, partida] = c.caso.split('/')
   const { utiles, a_tiempo, faltan, saldo } = c.cobertura
-  const puede = tipo => c.acciones.includes(tipo)
+  const puede = tipo => !pasos && c.acciones.includes(tipo) &&
+    (!remoto || (control ? !['aprobacion', 'correccion'].includes(tipo) : ['aprobacion', 'correccion'].includes(tipo)))
   const plazo = c.plazo_aviso_horas === null ? 'Falta validar los turnos de descarga y el plazo de aviso del proveedor.' :
     'Aviso de ' + c.plazo_aviso_horas + ' h. Falta validar los turnos de descarga.'
   const supuesto = 'Recepción y traslado estimados en ' + ctx.minutos_hasta_uso + ' min.'
@@ -139,6 +216,8 @@ function pintar() {
   const inicio = hora(c.inicio)
   ver('bienvenida', !abierto)
   ver('panel', abierto)
+  ver('presentar', abierto)
+  ver('ensayar', !remoto && !abierto)
   if (!abierto) {
     const [obra, ...zonas] = c.obra.split(' · ')
     texto('nombre', obra)
@@ -160,8 +239,9 @@ function pintar() {
   texto('partida', ctx.partida + ' · ' + c.frente)
   texto('material', partida + '  /  ' + ctx.contratista + '  /  ' + c.material)
   texto('fecha', 'Inicio · ' + fecha + ' ' + anio)
-  opciones('start', remoto ? [c.inicio] : ctx.inicios, hora, h => h === c.inicio,
-    h => enviar('programa', { inicio: h }), !remoto && puede('programa'))
+  $('start').inert = false
+  opciones('start', (remoto && !control) || pasos ? [c.inicio] : ctx.inicios, hora, h => h === c.inicio,
+    h => enviar('programa', { inicio: h }), puede('programa'))
   texto('hora', inicio + ' h')
   texto('title', faltan ? 'Faltan ' + faltan + ' placas' : c.recepcion ? 'Material disponible' : 'Cobertura prevista')
   texto('resumen-movil', inicio + ' · ' + $('title').textContent)
@@ -186,12 +266,12 @@ function pintar() {
     (c.recepcion ? ' · Recibidas con ' + c.recepcion.guia : ' · Sin recibir') : 'Sin entrega confirmada por el proveedor.')
   texto('state', fases[c.fase])
   texto('proveedor', c.proveedor)
-  texto('origen', remoto ? 'Servidor' : 'Simulación')
+  texto('origen', remoto && !c.ensayo_equipo ? 'Servidor' : 'Simulación')
   texto('quote', turno(c.oferta))
   texto('disponible', dia(c.oferta.llegada) + ' · ' + (c.recepcion ? 'Recepción registrada' :
     'Listas en obra a las ' + hora(disponible(c.oferta, ctx.minutos_hasta_uso)) + ' (estimado)'))
-  ver('alternativas', !remoto && puede('oferta'))
-  if (!remoto) opciones('offers', ctx.ofertas, o => o.cantidad + ' a las ' + hora(o.llegada),
+  ver('alternativas', puede('oferta'))
+  if (puede('oferta')) opciones('offers', ctx.ofertas, o => o.cantidad + ' a las ' + hora(o.llegada),
     o => !['corregir','escalada'].includes(c.fase) && o.cantidad === c.oferta.cantidad && o.llegada === c.oferta.llegada,
     o => enviar('oferta', o), puede('oferta'))
   texto('action', c.siguiente)
@@ -204,26 +284,92 @@ function pintar() {
   ver('cambio', !!aviso)
   ver('approve', puede('aprobacion'))
   ver('correct', puede('correccion'))
-  $('correct').classList.toggle('principal', !puede('aprobacion') && !puede('confirmacion'))
-  ver('confirm', !remoto && puede('confirmacion'))
-  ver('receive', !remoto && puede('recepcion'))
+  $('correct').classList.toggle('principal', !puede('aprobacion') && c.fase !== 'aprobada')
+  ver('confirm', puede('confirmacion'))
+  ver('receive', puede('recepcion'))
   ver('silencio', puede('silencio'))
-  ver('pruebas', !remoto && !c.recepcion && (c.revision > 1 || puede('silencio')))
+  ver('pruebas', (!remoto || control) && !pasos && !c.recepcion && (c.revision > 1 || puede('silencio')))
   ver('tardia', c.revision > 1)
   texto('revision', 'Revisión ' + c.revision)
+  pintarActividad(c, hora)
+  texto('origen-actividad', (pasos ? 'Guion simulado' : !remoto ? 'Simulación local' :
+    c.ensayo_equipo ? 'Simulación en equipo' : 'Estado del servidor') + ' · Rev. ' + c.revision)
+  pintarComparacion(c, pasos ? c.antes : antes, hora)
+  texto('acuerdo-actual', acuerdo ? 'Acuerdo · ' + $('committed').textContent : 'Sin entrega confirmada')
+  texto('nota-presentacion', c.necesarias + ' placas necesarias · ' + supuesto)
+  ver('guion', !!pasos)
+  ver('iniciar-guion', !remoto && !pasos)
+  if (pasos) {
+    texto('numero-paso', 'Paso ' + (indice + 1) + ' de ' + pasos.length)
+    texto('titulo-paso', pasos[indice].titulo)
+    texto('relato', pasos[indice].relato)
+    $('anterior').disabled = indice === 0
+    texto('siguiente', indice === pasos.length - 1 ? 'Repetir' : 'Siguiente →')
+  }
   historial(c)
   texto('supuestos', ctx.guia + ' · ' + (c.aceptadas - (c.recepcion?.cantidad || 0) + ctx.rechazadas) +
     ' placas recibidas inicialmente y ' + ctx.rechazadas + ' rechazadas. ' + supuesto +
     ' ' + plazo + ' Terreno decide si la partida puede empezar.')
 }
 
-$('abrir').onclick = () => {
+function abrir() {
   abierto = true
   pintar()
   ver('reset', true)
   $('partida').focus({ preventScroll: true })
   window.scrollTo(0, 0)
 }
+$('abrir').onclick = abrir
+function presentar(activo) {
+  if (!activo) pasos = null
+  presentando = activo
+  document.body.classList.toggle('proyector', activo)
+  $('presentar').setAttribute('aria-pressed', activo)
+  texto('presentar', activo ? 'Salir' : 'Presentar')
+  ver('pantalla', activo && document.fullscreenEnabled)
+  ver('comparativa', activo)
+  ver('pie-presentacion', activo)
+  if (!activo && document.fullscreenElement) document.exitFullscreen().catch(() => {})
+  abrir()
+  if (bloqueado) mostrarError(new Error('Lectura pendiente.'))
+}
+function iniciarGuion() {
+  if (remoto || !baseLocal) return
+  try {
+    pasos = crearGuion(baseLocal, hora)
+    indice = 0
+    presentar(true)
+  } catch (error) {
+    pasos = null
+    mostrarError(error)
+  }
+}
+function avanzar(direccion) {
+  if (!pasos) return
+  indice = Math.max(0, indice + direccion) % pasos.length
+  pintar()
+}
+$('ensayar').onclick = $('iniciar-guion').onclick = iniciarGuion
+$('anterior').onclick = () => avanzar(-1)
+$('siguiente').onclick = () => avanzar(1)
+$('terminar').onclick = () => { pasos = null; presentar(true) }
+$('presentar').onclick = () => presentar(!presentando)
+$('pantalla').onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen()
+    else await document.documentElement.requestFullscreen()
+  } catch {
+    texto('nota-presentacion', 'Usa la opción de pantalla completa del navegador.')
+  }
+}
+document.addEventListener('keydown', e => {
+  if (!presentando || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('select,input,textarea')) return
+  if (e.key === 'Escape' && !document.fullscreenElement) presentar(false)
+  if (pasos && ['ArrowRight', 'ArrowLeft'].includes(e.key)) {
+    e.preventDefault()
+    avanzar(e.key === 'ArrowRight' ? 1 : -1)
+  }
+})
 $('approve').onclick = () => enviar('aprobacion', estado.oferta)
 $('correct').onclick = () => {
   const { ofertas } = estado.contexto
@@ -251,7 +397,10 @@ $('tardia').onclick = () => {
   enviar('confirmacion', anterior?.datos ?? estado.oferta, anterior ? anterior.revision + 1 : estado.revision - 1)
 }
 $('reset').onclick = () => {
+  if (control && estado) return ejecutar(() => adaptador.reiniciar())
   if (!remoto) {
+    pasos = null
+    baseLocal = null
     $('pruebas').open = false
     document.querySelector('.supuestos').open = false
     window.scrollTo(0, 0)
@@ -259,17 +408,21 @@ $('reset').onclick = () => {
   cargar()
 }
 function cargar() {
-  ejecutar(async () => {
+  return ejecutar(async () => {
     adaptador ??= await conectar()
     return adaptador.leer()
   })
 }
 if (remoto) {
-  texto('modo', 'Servidor de prueba')
+  texto('modo', control ? 'Control de ensayo' : 'Servidor de prueba')
   $('modo').classList.add('remoto')
-  texto('usar', 'Abrir obra del servidor')
-  texto('reset-label', 'Actualizar')
+  texto('usar', control ? 'Simular terreno y proveedor' : 'Abrir obra del servidor')
+  texto('reset-label', control ? 'Reiniciar' : 'Actualizar')
 }
-texto('pie', remoto ? 'Datos ficticios · Actualiza para ver las respuestas del servidor.' :
+texto('pie', remoto ? 'Datos ficticios · Actualización automática cada 2 segundos mientras esta pestaña esté visible.' :
   'Datos ficticios · Sin envíos · Los cambios se descartan al recargar.')
-cargar()
+cargar().then(() => {
+  if (!estado) return
+  if (!remoto && params.get('guion') === '1') iniciarGuion()
+  else if (params.get('presentar') === '1') presentar(true)
+})

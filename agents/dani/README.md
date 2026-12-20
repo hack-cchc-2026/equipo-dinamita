@@ -10,6 +10,8 @@ La prueba usa la [OC-1847 ficticia](../../docs/evidencia/cristobal-02-despacho.m
 
 El [prompt de chat v002](whatsapp/v002/system-prompt.txt) se carga como `AGENTS.md` en el espacio de trabajo de OpenClaw desde el 20 de diciembre de 2026, con la misma suma SHA-256 en la VM y en el repo. Reemplaza a la [v001](whatsapp/v001/system-prompt.txt). Dani responde al primer mensaje del ensayo con una o dos frases, se presenta una sola vez y entiende notas de voz, fotos de guías y documentos. Se probó con mensajes de ensayo por consola, con la transcripción de una nota de voz sintética y con una guía ficticia. Falta la prueba desde un teléfono. El saludo de voz se mantiene en ElevenLabs. Consulta la [guía de la VM](../../ops/openclaw/README.md) para autorizar Codex, probar el modelo y vincular la línea.
 
+El [prompt de chat v003](whatsapp/v003/system-prompt.txt) está cargado en la VM desde el 20 de diciembre de 2026, con la misma suma SHA-256 que en el repo, y reemplaza al v002. Ya no trae los datos de la OC-1847 escritos: Dani consulta cada cifra en las herramientas de solo lectura de [`ops/despacho-mcp`](../../ops/despacho-mcp/README.md), sobre la obra ficticia Edificio Mirador Los Aromos. Deja la aprobación sin recargo en bodega y los recargos en compras. Se probó por consola con preguntas de bodega, proveedor y terreno, y respondió con los datos de la base. La transcripción de la nota de voz y la lectura de la guía de ensayo siguen funcionando. Falta la prueba desde un teléfono. En las pruebas el primer mensaje salió sin la presentación. Un OK dado por chat todavía no queda registrado en la base.
+
 ## Versiones locales de voz
 
 | Versión | Texto de ElevenLabs | Voz e identificador | Estado |

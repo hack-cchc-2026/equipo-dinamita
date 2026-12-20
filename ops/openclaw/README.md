@@ -57,9 +57,25 @@ docker compose exec gateway openclaw infer image describe --file /home/node/prue
 
 La transcripción esperada menciona el cambio de la B1 por «la diez» antes de las tres y el saldo para el viernes. La lectura esperada de la guía es A1 a A9 más B1, 10 paneles, OC-1847. La prueba completa se hace desde un teléfono autorizado, con una nota de voz y con la foto de la guía.
 
+## Datos en vivo
+
+Desde el 20 de diciembre de 2026 Dani consulta la base con el servidor [`ops/despacho-mcp`](../despacho-mcp/README.md), que OpenClaw lanza por stdio dentro del contenedor. Solo tiene las nueve herramientas de lectura. `tools.allow` es una lista cerrada con `despacho__*`, así que no hay terminal ni archivos, y las llamadas corren en el ejecutor aislado `quickjs`. La copia anterior de la configuración quedó en `home/.openclaw/openclaw.json.antes-v003`.
+
+Para instalarlo, copiar `src/`, `package.json` y `package-lock.json` a `home/despacho-mcp/` y dejar en `home/.config/nexo-handoff/` el archivo `credenciales.env` con permisos 600, solo con las claves `PG*`, junto a `prod-ca-2021.crt`. Ambos quedan fuera de Git. Registrar un servidor exige el gateway detenido.
+
+```sh
+docker compose exec -w /home/node/despacho-mcp gateway npm ci --omit=dev --ignore-scripts
+docker compose stop gateway
+docker compose run --rm -T --no-deps --entrypoint openclaw gateway mcp add despacho --command node --arg /home/node/despacho-mcp/src/servidor.js --cwd /home/node/despacho-mcp --timeout 20 --include 'bandeja,faltante,viabilidad,piezas,stock,entregas,programa,contactos,reloj'
+docker compose start gateway
+docker compose exec gateway openclaw agent --agent main --session-id prueba-despacho --message '¿Cuántas planchas ST hay libres en bodega?'
+```
+
+La cuenta de base que usa tiene permisos de dueño sobre el esquema. El servidor impone la lectura en su código. Falta una cuenta de solo lectura, que debe crear quien administra el proyecto de Supabase.
+
 ## Recrear en una VM nueva
 
-Usa una carpeta privada con Docker Compose, UID 1000 y Python 3. Copia allí `compose.yaml`, `inicializar.py` y el [prompt de WhatsApp v002](../../agents/dani/whatsapp/v002/system-prompt.txt) como `system-prompt.txt`. Ejecuta desde esa carpeta una sola vez.
+Usa una carpeta privada con Docker Compose, UID 1000 y Python 3. Copia allí `compose.yaml`, `inicializar.py` y el [prompt de WhatsApp v003](../../agents/dani/whatsapp/v003/system-prompt.txt) como `system-prompt.txt`. Ejecuta desde esa carpeta una sola vez.
 
 ```sh
 set -eu

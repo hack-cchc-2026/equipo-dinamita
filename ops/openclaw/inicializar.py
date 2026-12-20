@@ -33,10 +33,28 @@ c.update({
         },
     },
     "tools": {
-        "deny": ["*"],
+        # Lista cerrada: Dani solo ve las herramientas de consulta de ops/despacho-mcp.
+        # Con una lista finita, el arnés deja fuera la terminal y los archivos.
+        "allow": ["despacho__*"],
+        "deny": [],
+        "codeMode": {"executor": "quickjs"},
         "media": {
             "models": [{"provider": "elevenlabs", "model": "scribe_v2", "capabilities": ["audio"]}],
             "audio": {"enabled": True, "preferredModel": "elevenlabs/scribe_v2", "language": "es"},
+        },
+    },
+    "mcp": {
+        "servers": {
+            "despacho": {
+                "command": "node",
+                "args": ["/home/node/despacho-mcp/src/servidor.js"],
+                "cwd": "/home/node/despacho-mcp",
+                "requestTimeoutMs": 20000,
+                "toolFilter": {
+                    "include": ["bandeja", "faltante", "viabilidad", "piezas", "stock",
+                                "entregas", "programa", "contactos", "reloj"],
+                },
+            },
         },
     },
     "messages": {"inbound": {"byChannel": {"whatsapp": 2500}}},

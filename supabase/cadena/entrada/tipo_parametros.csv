@@ -1,0 +1,36 @@
+Código;Descripción;Valor;Unidad;Fuente;origen
+L;Largo planta tipo;34;m;Plano ARQ-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 7
+W;Ancho planta tipo (incl. pasillo);18;m;Plano ARQ-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 8
+pisos;N° pisos sobre terreno;14;un;Ficha proyecto;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 9
+subt;N° subterráneos;2;un;Ficha proyecto;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 10
+h_piso;Altura piso a piso;2,55;m;Corte ARQ;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 11
+h_subt;Altura piso a piso subterráneo;2,8;m;Corte ARQ;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 12
+e_losa;Espesor losa tipo;0,15;m;EST-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 13
+e_ext;Espesor muros perimetrales HA;0,2;m;EST-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 14
+e_int;Espesor muros interiores HA;0,2;m;EST-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 15
+a_planta;Superficie bruta planta tipo;612;m2;ARQ-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 16
+a_subt;Superficie por nivel subterráneo;1360;m2;ARQ-02;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 17
+p_subt;Perímetro subterráneo;148;ml;ARQ-02;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 18
+fach;Desarrollo fachada por piso;104;ml;Medido en ARQ-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 19
+m_int;Muros HA interiores por piso (divisorios+pasillo+núcleo);140;ml;Medido en EST-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 20
+tab;Tabiques por piso (interior deptos);208;ml;Medido en ARQ-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 21
+a_hum;Superficie zonas húmedas por piso tipo;132,65;m2;Medido en ARQ-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 22
+a_seca;Superficie recintos secos por piso tipo;363,35;m2;Medido en ARQ-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 23
+per_bano;Perímetro de baños por piso tipo;132,23;ml;Medido en ARQ-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 24
+a_pasillo;Superficie pasillo común por piso;68;m2;ARQ-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 25
+u_piso;Deptos por piso tipo;8;un;ARQ-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 26
+pis_eq;Pisos equivalentes de deptos (piso 1 parcial);13,5;un;Piso 1: hall + sala multiuso;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 27
+n_deptos;N° total departamentos;108;un;Cuadro de superficies;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 28
+banos_piso;Baños por piso tipo;14;un;ARQ-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 29
+dorm_piso;Dormitorios por piso tipo;16;un;ARQ-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 30
+estac;Estacionamientos (vendibles + visitas);68;un;ARQ-02 / emplazamiento;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 31
+ascensores;Ascensores;2;un;ARQ-01;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 32
+a_terreno;Superficie terreno;1680;m2;Certificado de informaciones previas;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 33
+p_terreno;Perímetro terreno;164;ml;Plano topográfico;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 34
+meses_obra;Plazo de obra (meses);19;mes;Carta Gantt;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 35
+f_vanos;Factor descuento vanos en muros;0,85;-;Supuesto de cubicación;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 36
+f_vent;Razón ventana / fachada;0,3;-;Supuesto de cubicación;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 37
+uf;Valor UF referencial;41000;$;UF aprox. dic-2026 (referencial, actualizar);01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 38
+gg;Gastos generales constructora;0,13;%;Supuesto según tamaño de obra;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 39
+util;Utilidades constructora;0,07;%;Supuesto;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 40
+iva;IVA;0,19;%;DL 825;01_Presupuesto_A_Edificio_Mirador_Los_Aromos.xlsx · Parámetros · fila 41

@@ -1,0 +1,11 @@
+campo;valor;capa;origen
+id;MLA-01;dinamita;Código interno de obra
+direccion;Los Aromos 1450 (dirección ficticia), Ñuñoa;tipo;04_Ficha_y_Memorias_A_Edificio_Mirador_Los_Aromos.pdf · ficha del proyecto (transcrito)
+mandante;Inmobiliaria Aromos SpA (ficticia);tipo;04_Ficha_y_Memorias_A_Edificio_Mirador_Los_Aromos.pdf · ficha del proyecto (transcrito)
+constructora;Constructora Cordillera Ltda. (ficticia);tipo;04_Ficha_y_Memorias_A_Edificio_Mirador_Los_Aromos.pdf · ficha del proyecto (transcrito)
+zona_horaria;America/Santiago;dinamita;Hora oficial de Chile continental
+ahora;2027-12-15 09:00;dinamita;Reloj de la simulación: fecha de corte del paquete a las 09:00
+jornada_inicio;08:00;dinamita;Supuesto: las fechas del Gantt empiezan a las 08:00
+recepcion_desde;08:00;dinamita;Horario de recepción de bodega, lunes a viernes hábiles
+recepcion_hasta;17:00;dinamita;Horario de recepción de bodega, lunes a viernes hábiles
+traslado_a_piso;03:00;dinamita;Supuesto: descarga, conteo y alza de planchas al piso con huinche

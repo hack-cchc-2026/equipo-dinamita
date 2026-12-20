@@ -1,0 +1,5 @@
+oc;linea;emitida;proveedor_rut;comprador_id;sku;cantidad;precio_unit_clp;condicion_pago;lugar_entrega;hora_corte_cambio;regla_aviso;lead_time_dh
+OC-1795;1;2027-10-25;76.552.871-2;COM-01;YC-ST15;1703;10368;30 días desde la factura;Bodega de obra, Los Aromos 1450 (dirección ficticia), Ñuñoa;12:00;Cambios de fecha o cantidad hasta las 12:00 del día hábil anterior a la llegada;5
+OC-1795;2;2027-10-25;76.552.871-2;COM-01;YC-RH15;624;10368;30 días desde la factura;Bodega de obra, Los Aromos 1450 (dirección ficticia), Ñuñoa;12:00;Cambios de fecha o cantidad hasta las 12:00 del día hábil anterior a la llegada;5
+OC-1847;1;2027-11-10;77.068.334-3;COM-01;PAN-GRC;20;485000;30 días desde la factura;Acopio de prefabricados bajo la grúa torre, Los Aromos 1450 (dirección ficticia), Ñuñoa;;Cambios de carga hasta la hora de corte de cada despacho;10
+OC-1852;1;2027-11-12;77.068.334-3;COM-01;PAN-GRC;8;485000;30 días desde la factura;Acopio de prefabricados bajo la grúa torre, Los Aromos 1450 (dirección ficticia), Ñuñoa;;Cambios de carga hasta la hora de corte de cada despacho;10

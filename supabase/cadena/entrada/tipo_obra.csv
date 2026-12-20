@@ -1,0 +1,6 @@
+campo;valor;origen
+nombre_y_ubicacion;Edificio Mirador Los Aromos – Ñuñoa, Región Metropolitana;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 2
+inicio_obra;2027-03-01;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 5 · C5
+fecha_corte;2027-12-15;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 5 · F5
+termino_programado;2028-09-26;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 5 · I5
+calendario;Calendario lunes a viernes, sin feriados. Inicio/Fin se recalculan desde duraciones y predecesoras (FC + desfase).;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 3

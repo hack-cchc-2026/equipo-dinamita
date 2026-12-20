@@ -58,3 +58,5 @@ Con la copia local de la base y Python 3, este comando comprueba la integridad y
 python3 scripts/exportar_nexo.py tmp/nexo/nexo.sqlite > tmp/datos_nexo.sql
 cmp tmp/datos_nexo.sql supabase/migrations/20261220064120_datos_nexo.sql
 ```
+
+La [cadena de valor ficticia del Edificio Mirador Los Aromos](cadena/README.md) agrega objetos `cad_` al esquema. Está aplicada desde el 20-dic-2026 y sus escenarios se ensayan por separado.

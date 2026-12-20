@@ -1,0 +1,52 @@
+ID;EDT;Actividad;Dur. (dh);Predecesoras;Inicio;Fin;Holgura (dh);Crítica;% Plan corte;% Real corte;Desvío;Inicio real;Fin real;Costo (UF);origen
+15;3.11;Obra gruesa piso 1 (muros + losa);9;13FC;2027-09-27;2027-10-07;0;Sí;1;0,95;-0,05;2027-10-05;;2237,7;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 22
+16;3.12;Obra gruesa piso 2 (muros + losa);9;15FC;2027-10-08;2027-10-21;0;Sí;1;0,9;-0,1;2027-10-21;;2237,7;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 23
+17;3.13;Obra gruesa piso 3 (muros + losa);9;16FC;2027-10-22;2027-11-04;0;Sí;1;1;0;2027-10-28;2027-11-10;2237,7;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 24
+18;3.14;Obra gruesa piso 4 (muros + losa);9;17FC;2027-11-05;2027-11-17;0;Sí;1;0,91;-0,09;2027-11-12;;2237,7;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 25
+19;3.15;Obra gruesa piso 5 (muros + losa);9;18FC;2027-11-18;2027-11-30;0;Sí;1;1;0;2027-11-25;2027-12-10;2237,7;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 26
+20;3.16;Obra gruesa piso 6 (muros + losa);9;19FC;2027-12-01;2027-12-14;0;Sí;1;0,91;-0,09;2027-12-14;;2237,7;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 27
+21;3.17;Obra gruesa piso 7 (muros + losa);9;20FC;2027-12-15;2027-12-27;0;Sí;0,111111111111111;0,08;-0,0311111111111111;2027-12-15;;2237,7;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 28
+22;3.18;Obra gruesa piso 8 (muros + losa);9;21FC;2027-12-28;2028-01-07;0;Sí;0;0;0;;;2237,7;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 29
+23;3.19;Obra gruesa piso 9 (muros + losa);9;22FC;2028-01-10;2028-01-20;0;Sí;0;0;0;;;2237,7;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 30
+24;3.20;Obra gruesa piso 10 (muros + losa);9;23FC;2028-01-21;2028-02-02;0;Sí;0;0;0;;;2237,7;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 31
+25;3.21;Obra gruesa piso 11 (muros + losa);9;24FC;2028-02-03;2028-02-15;0;Sí;0;0;0;;;2237,7;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 32
+26;3.22;Obra gruesa piso 12 (muros + losa);9;25FC;2028-02-16;2028-02-28;0;Sí;0;0;0;;;2237,7;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 33
+27;3.23;Obra gruesa piso 13 (muros + losa);9;26FC;2028-02-29;2028-03-10;0;Sí;0;0;0;;;2237,7;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 34
+28;3.24;Obra gruesa piso 14 (muros + losa);9;27FC;2028-03-13;2028-03-23;0;Sí;0;0;0;;;2237,7;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 35
+29;3.30;Losa cubierta, sala de máquinas y antepechos;10;28FC;2028-03-24;2028-04-06;0;Sí;0;0;0;;;1657,6;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 36
+30;3.31;Desmontaje grúa torre;5;29FC+5;2028-04-17;2028-04-21;106;No;0;0;0;;;649,9;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 37
+31;4.1.1;Tabiquería y shafts piso 1;10;18FC;2027-11-18;2027-12-01;67;No;1;0,8;-0,2;2027-11-23;;1118,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 38
+32;4.1.2;Instalaciones embutidas (sanitarias, eléctricas, gas) piso 1;8;31FC-4;2027-11-26;2027-12-07;178;No;1;0,81;-0,19;2027-11-26;;1079,9;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 39
+33;4.1.3;Cielos, revestimientos y pinturas piso 1;10;32FC;2027-12-09;2027-12-22;178;No;0,5;0,32;-0,18;2027-12-10;;1118,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 40
+34;4.1.4;Ventanas, puertas, muebles y artefactos piso 1;8;33FC-2;2027-12-21;2027-12-30;178;No;0;0;0;;;894,8;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 41
+35;4.1.5;Pisos, quincallería y aseo piso 1;8;34FC;2027-12-31;2028-01-11;178;No;0;0;0;;;596,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 42
+36;4.2.1;Tabiquería y shafts piso 2;10;19FC, 31FC-5;2027-12-01;2027-12-15;63;No;1;0,78;-0,22;2027-12-06;;1118,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 43
+37;4.2.2;Instalaciones embutidas (sanitarias, eléctricas, gas) piso 2;8;36FC-4;2027-12-10;2027-12-21;169;No;0,5;0,35;-0,15;2027-12-10;;1079,9;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 44
+38;4.2.3;Cielos, revestimientos y pinturas piso 2;10;37FC;2027-12-22;2028-01-04;169;No;0;0;0;;;1118,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 45
+39;4.2.4;Ventanas, puertas, muebles y artefactos piso 2;8;38FC-2;2028-01-03;2028-01-12;169;No;0;0;0;;;894,8;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 46
+40;4.2.5;Pisos, quincallería y aseo piso 2;8;39FC;2028-01-13;2028-01-24;169;No;0;0;0;;;596,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 47
+41;4.3.1;Tabiquería y shafts piso 3;10;20FC, 36FC-5;2027-12-15;2027-12-28;59;No;0,1;0,04;-0,06;2027-12-15;;1118,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 48
+42;4.3.2;Instalaciones embutidas (sanitarias, eléctricas, gas) piso 3;8;41FC-4;2027-12-23;2028-01-03;160;No;0;0;0;;;1079,9;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 49
+43;4.3.3;Cielos, revestimientos y pinturas piso 3;10;42FC;2028-01-04;2028-01-17;160;No;0;0;0;;;1118,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 50
+44;4.3.4;Ventanas, puertas, muebles y artefactos piso 3;8;43FC-2;2028-01-14;2028-01-25;160;No;0;0;0;;;894,8;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 51
+45;4.3.5;Pisos, quincallería y aseo piso 3;8;44FC;2028-01-26;2028-02-04;160;No;0;0;0;;;596,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 52
+46;4.4.1;Tabiquería y shafts piso 4;10;21FC, 41FC-5;2027-12-28;2028-01-10;55;No;0;0;0;;;1118,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 53
+47;4.4.2;Instalaciones embutidas (sanitarias, eléctricas, gas) piso 4;8;46FC-4;2028-01-05;2028-01-14;151;No;0;0;0;;;1079,9;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 54
+48;4.4.3;Cielos, revestimientos y pinturas piso 4;10;47FC;2028-01-17;2028-01-28;151;No;0;0;0;;;1118,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 55
+49;4.4.4;Ventanas, puertas, muebles y artefactos piso 4;8;48FC-2;2028-01-27;2028-02-07;151;No;0;0;0;;;894,8;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 56
+50;4.4.5;Pisos, quincallería y aseo piso 4;8;49FC;2028-02-08;2028-02-17;151;No;0;0;0;;;596,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 57
+51;4.5.1;Tabiquería y shafts piso 5;10;22FC, 46FC-5;2028-01-10;2028-01-21;51;No;0;0;0;;;1118,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 58
+52;4.5.2;Instalaciones embutidas (sanitarias, eléctricas, gas) piso 5;8;51FC-4;2028-01-18;2028-01-27;142;No;0;0;0;;;1079,9;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 59
+53;4.5.3;Cielos, revestimientos y pinturas piso 5;10;52FC;2028-01-28;2028-02-10;142;No;0;0;0;;;1118,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 60
+54;4.5.4;Ventanas, puertas, muebles y artefactos piso 5;8;53FC-2;2028-02-09;2028-02-18;142;No;0;0;0;;;894,8;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 61
+55;4.5.5;Pisos, quincallería y aseo piso 5;8;54FC;2028-02-21;2028-03-01;142;No;0;0;0;;;596,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 62
+56;4.6.1;Tabiquería y shafts piso 6;10;23FC, 51FC-5;2028-01-21;2028-02-03;47;No;0;0;0;;;1118,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 63
+57;4.6.2;Instalaciones embutidas (sanitarias, eléctricas, gas) piso 6;8;56FC-4;2028-01-31;2028-02-09;133;No;0;0;0;;;1079,9;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 64
+58;4.6.3;Cielos, revestimientos y pinturas piso 6;10;57FC;2028-02-10;2028-02-23;133;No;0;0;0;;;1118,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 65
+59;4.6.4;Ventanas, puertas, muebles y artefactos piso 6;8;58FC-2;2028-02-22;2028-03-02;133;No;0;0;0;;;894,8;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 66
+60;4.6.5;Pisos, quincallería y aseo piso 6;8;59FC;2028-03-03;2028-03-14;133;No;0;0;0;;;596,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 67
+61;4.7.1;Tabiquería y shafts piso 7;10;24FC, 56FC-5;2028-02-03;2028-02-16;43;No;0;0;0;;;1118,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 68
+62;4.7.2;Instalaciones embutidas (sanitarias, eléctricas, gas) piso 7;8;61FC-4;2028-02-11;2028-02-22;124;No;0;0;0;;;1079,9;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 69
+63;4.7.3;Cielos, revestimientos y pinturas piso 7;10;62FC;2028-02-23;2028-03-07;124;No;0;0;0;;;1118,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 70
+64;4.7.4;Ventanas, puertas, muebles y artefactos piso 7;8;63FC-2;2028-03-06;2028-03-15;124;No;0;0;0;;;894,8;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 71
+65;4.7.5;Pisos, quincallería y aseo piso 7;8;64FC;2028-03-16;2028-03-27;124;No;0;0;0;;;596,5;02_Carta_Gantt_A_Edificio_Mirador_Los_Aromos.xlsx · Programa · fila 72

@@ -8,7 +8,7 @@ La prueba usa la [OC-1847 ficticia](../../docs/evidencia/cristobal-02-despacho.m
 
 ## WhatsApp
 
-El [prompt de chat v001](whatsapp/v001/system-prompt.txt) se carga como `AGENTS.md` en el espacio de trabajo de OpenClaw. Dani responde al primer mensaje del ensayo. El saludo de voz se mantiene en ElevenLabs. Consulta la [guía de la VM](../../ops/openclaw/README.md) para autorizar Codex, probar el modelo y vincular la línea.
+El [prompt de chat v002](whatsapp/v002/system-prompt.txt) se carga como `AGENTS.md` en el espacio de trabajo de OpenClaw desde el 20 de diciembre de 2026, con la misma suma SHA-256 en la VM y en el repo. Reemplaza a la [v001](whatsapp/v001/system-prompt.txt). Dani responde al primer mensaje del ensayo con una o dos frases, se presenta una sola vez y entiende notas de voz, fotos de guías y documentos. Se probó con mensajes de ensayo por consola, con la transcripción de una nota de voz sintética y con una guía ficticia. Falta la prueba desde un teléfono. El saludo de voz se mantiene en ElevenLabs. Consulta la [guía de la VM](../../ops/openclaw/README.md) para autorizar Codex, probar el modelo y vincular la línea.
 
 ## Versiones locales de voz
 

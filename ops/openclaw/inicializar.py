@@ -12,7 +12,7 @@ if set(c) - {"plugins", "meta"}:
 plugins = c["plugins"]
 if "whatsapp" not in plugins.get("entries", {}):
     raise SystemExit("Primero instala @openclaw/whatsapp.")
-plugins["allow"] = ["openai", "codex", "whatsapp"]
+plugins["allow"] = ["openai", "codex", "whatsapp", "elevenlabs"]
 for plugin in plugins["allow"]:
     plugins.setdefault("entries", {}).setdefault(plugin, {})["enabled"] = True
 plugins["entries"].pop("anthropic", None)
@@ -32,7 +32,14 @@ c.update({
             "models": {model: {"agentRuntime": {"id": "openclaw"}}},
         },
     },
-    "tools": {"deny": ["*"]},
+    "tools": {
+        "deny": ["*"],
+        "media": {
+            "models": [{"provider": "elevenlabs", "model": "scribe_v2", "capabilities": ["audio"]}],
+            "audio": {"enabled": True, "preferredModel": "elevenlabs/scribe_v2", "language": "es"},
+        },
+    },
+    "messages": {"inbound": {"byChannel": {"whatsapp": 2500}}},
     "commands": {"text": False, "native": False, "nativeSkills": False, "restart": False},
     "session": {"dmScope": "per-channel-peer"},
     "channels": {
@@ -41,7 +48,7 @@ c.update({
             "dmPolicy": "disabled",
             "allowFrom": [],
             "groupPolicy": "disabled",
-            "sendReadReceipts": False,
+            "sendReadReceipts": True,
         },
     },
 })

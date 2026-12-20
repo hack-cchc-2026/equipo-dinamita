@@ -1,6 +1,6 @@
 # Dani por WhatsApp
 
-OpenClaw 2026.12.16 usa el acceso de [Codex con ChatGPT](https://docs.openclaw.ai/providers/openai/setup) para una demo privada. Esta configuración deja WhatsApp apagado, bloquea grupos y deshabilita las herramientas del modelo. El gateway solo escucha dentro del contenedor. El volumen `home/` guarda credenciales y sesiones. Evita subirlo a Git o copiarlo a otra máquina.
+OpenClaw 2026.12.16 usa el acceso de [Codex con ChatGPT](https://docs.openclaw.ai/providers/openai/setup) para una demo privada. Esta configuración deja WhatsApp apagado, bloquea grupos y deshabilita las herramientas del modelo. Dani lee fotos y documentos con el modelo de OpenAI y recibe las notas de voz transcritas por ElevenLabs Scribe. El gateway solo escucha dentro del contenedor. El volumen `home/` guarda credenciales y sesiones. Evita subirlo a Git o copiarlo a otra máquina.
 
 Las llamadas se configuran aparte en [ElevenLabs con Twilio](https://elevenlabs.io/docs/agents-platform/phone-numbers/twilio-integration). El chat no dispara llamadas.
 
@@ -37,9 +37,29 @@ docker compose restart gateway
 
 Cuando el gateway esté listo ejecuta `docker compose exec gateway openclaw channels login --channel whatsapp`. En WhatsApp Business abre **Configuración → Dispositivos vinculados → Vincular un dispositivo** y escanea el QR solo desde el teléfono de la demo. Verifica con `docker compose exec gateway openclaw channels status`. Envía solo datos ficticios desde el número autorizado. La integración usa [WhatsApp como dispositivo vinculado](https://docs.openclaw.ai/channels/whatsapp). Para detener el servicio ejecuta `docker compose stop gateway`. Para revocar el acceso desvincula el dispositivo en el teléfono.
 
+## Notas de voz, fotos y forma de responder
+
+Las fotos y los PDF llegan al modelo sin configuración adicional. Las notas de voz se transcriben con ElevenLabs Scribe (`scribe_v2`, en español). La cuenta de OpenAI vinculada por OAuth no tiene saldo para transcribir y responde con un error 429. La clave de ElevenLabs solo tiene permiso de Speech to Text y se guarda como perfil `elevenlabs:dani-stt`, fuera de Git. Para cargarla, pegar la clave por la entrada estándar sin escribirla en la línea de comandos.
+
+```sh
+docker compose exec -T gateway openclaw models auth paste-api-key --provider elevenlabs --profile-id elevenlabs:dani-stt
+docker compose exec gateway openclaw capability audio providers
+```
+
+Dani junta los mensajes que llegan seguidos durante 2,5 segundos y contesta una vez. Marca los mensajes como leídos. Si un audio llega sin texto, pide que lo repitan o lo escriban.
+
+La carpeta [`pruebas/`](pruebas/) trae una guía de despacho ficticia y una nota de voz sintética. Copiarlas a `home/pruebas/` en la VM y comprobar la lectura sin entregar nada a WhatsApp. Consume cuota de OpenAI y créditos de ElevenLabs.
+
+```sh
+docker compose exec gateway openclaw infer audio transcribe --file /home/node/pruebas/nota-planta.ogg
+docker compose exec gateway openclaw infer image describe --file /home/node/pruebas/guia-ensayo.jpg --prompt 'Lista los códigos de panel, el total y la orden de compra.'
+```
+
+La transcripción esperada menciona el cambio de la B1 por «la diez» antes de las tres y el saldo para el viernes. La lectura esperada de la guía es A1 a A9 más B1, 10 paneles, OC-1847. La prueba completa se hace desde un teléfono autorizado, con una nota de voz y con la foto de la guía.
+
 ## Recrear en una VM nueva
 
-Usa una carpeta privada con Docker Compose, UID 1000 y Python 3. Copia allí `compose.yaml`, `inicializar.py` y el [prompt de WhatsApp v001](../../agents/dani/whatsapp/v001/system-prompt.txt) como `system-prompt.txt`. Ejecuta desde esa carpeta una sola vez.
+Usa una carpeta privada con Docker Compose, UID 1000 y Python 3. Copia allí `compose.yaml`, `inicializar.py` y el [prompt de WhatsApp v002](../../agents/dani/whatsapp/v002/system-prompt.txt) como `system-prompt.txt`. Ejecuta desde esa carpeta una sola vez.
 
 ```sh
 set -eu
@@ -52,4 +72,4 @@ docker compose run --rm -T --no-deps --entrypoint openclaw gateway config valida
 docker compose up -d gateway
 ```
 
-Para revisar el prompt crea una versión nueva en Git y sincroniza su contenido con `home/.openclaw/workspace/AGENTS.md`. Compara la suma SHA-256 antes de probarlo en una sesión nueva. El saludo de este canal se genera como respuesta al primer mensaje.
+Para revisar el prompt crea una versión nueva en Git y sincroniza su contenido con `home/.openclaw/workspace/AGENTS.md`. Compara la suma SHA-256 antes de probarlo en una sesión nueva. Después de `inicializar.py`, carga la clave de ElevenLabs como se indica arriba. El saludo de este canal se genera como respuesta al primer mensaje.

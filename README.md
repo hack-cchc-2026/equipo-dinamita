@@ -6,33 +6,64 @@ Hack CChC 2026 · Track 3 · Agentes para la cadena de valor · Rama de trabajo 
 
 Cuando terreno cambia una fecha, el proveedor puede seguir despachando según el plan anterior. El jefe de bodega tiene que cruzar el programa de obra con reservas, órdenes y promesas de entrega, y llamar a varias personas antes de perder la ventana de recepción.
 
-Proponemos un agente que haga ese cruce cada vez que cambie un plan. Consulta al proveedor, verifica si bodega puede recibir, pide aprobación y avisa a terreno cuando hay un acuerdo. Puede detectar el problema aunque nadie haya enviado una solicitud.
+Construimos una agente que hace ese cruce cada vez que cambia un plan. Detecta el problema aunque nadie haya enviado una solicitud, pide la aprobación de bodega, consulta al proveedor y deja el nuevo compromiso guardado.
 
-## Prueba el caso en un minuto
+## Qué hace hoy
 
-En la rama `dev`, ejecuta el ensayo desde la raíz con Node.js 20 o posterior.
+**Dani** es la agente. Mantiene el abastecimiento al ritmo de la obra: cruza el programa de obra con el plan de abastecimiento, calcula qué va a faltar cuando una fecha se mueve y coordina el nuevo acuerdo con bodega y proveedor.
 
-```sh
-node demo/ensayo.mjs
-```
+- **Detecta el faltante antes de que alguien lo pida.** Un motor en la base compartida recalcula cada caso cuando cambia el programa y deja en una bandeja quién tiene que hacer qué y hasta cuándo.
+- **Escribe primero.** Un despachador revisa la bandeja y Dani envía el pedido de aprobación por WhatsApp, con cifras de la base y plazo.
+- **Negocia con el proveedor.** Lee su respuesta, reconoce una entrega parcial como contraoferta y la registra como una versión nueva. La aprobación anterior caduca sola.
+- **Llama por teléfono** con el contexto del caso, y lo conversado en la llamada sigue disponible en WhatsApp.
+- **Reconoce a cada persona por su número.** El jefe de bodega define los contactos en el onboarding. Dani no pregunta quién escribe ni acepta que alguien diga ser otra persona, y el servidor rechaza un registro que no venga del número de quien lo firma.
+- **Deja cada aprobación y cada compromiso guardados**, también los intentos rechazados, y el panel los muestra en vivo.
 
-Al adelantar tabiques del piso 4, pasan a faltar **60 planchas**. Quedan **seis horas** para mover un despacho. Si solo se logra adelantar 40, siguen faltando 20. El ensayo verifica siete resultados con datos ficticios y sin dependencias externas.
+## Verlo funcionando
 
-**Estado del proyecto** · Disponemos de datos, eventos, cálculo de referencia y guion. El agente conectado, los mensajes reales, la integración con un ERP y la interfaz operativa quedan por implementar y validar. El ensayo funciona sin cuentas, credenciales ni red.
+- **Panel en vivo:** [despacho-panel-seven.vercel.app](https://despacho-panel-seven.vercel.app/). Lee la base compartida cada segundo y no escribe.
+- **Flujo de la demo:** [siete pasos en cinco minutos](docs/despacho-flujo-demo.pdf), con guion, comandos y respaldo.
+- **Ensayo sin red ni cuentas:** `node demo/ensayo.mjs` desde la raíz, con Node.js 20 o posterior. Verifica siete resultados del caso de referencia con datos ficticios.
+
+## Estado
+
+Comprobado el 20 de diciembre de 2026 con teléfonos reales, sobre la obra ficticia Edificio Mirador Los Aromos:
+
+| Qué | Evidencia |
+| --- | --- |
+| Aviso proactivo por WhatsApp | Dani pidió a bodega el OK de la OC-1847 con la propuesta guardada en la base. |
+| Llamada con contexto | Bodega aprobó la OC-1795 por teléfono y quedó registrado con canal teléfono. |
+| Contexto entre llamada y WhatsApp | A la pregunta «¿en qué quedó el piso 4?», Dani respondió por WhatsApp con lo aprobado en la llamada. |
+| Respuesta del proveedor | El proveedor ofreció 130 ST y 48 RH para el viernes a las 8:30. Dani lo reconoció por su número, registró la versión 2 y la aprobación anterior caducó. |
+| Panel | Cada registro aparece en el panel publicado en menos de dos segundos. |
+
+Queda fuera de esta versión, y así se presenta: Dani no lee correos, consulta a cada persona en su turno y no en paralelo, y al cerrar un acuerdo le escribe a quien le toca el paso siguiente en vez de avisar a todos. Los datos son ficticios y no hay un ERP conectado.
+
+## Piezas
+
+| Carpeta | Qué contiene |
+| --- | --- |
+| [`supabase/cadena/`](supabase/cadena/README.md) | La obra ficticia y el motor de desfases en Postgres. |
+| [`ops/despacho-mcp/`](ops/despacho-mcp/README.md) | Las herramientas de Dani: lectura, registro, directorio de contactos y despachador. |
+| [`ops/openclaw/`](ops/openclaw/README.md) | Dani en WhatsApp, sobre OpenClaw en una máquina virtual. |
+| [`ops/llamadas/`](ops/llamadas/README.md) | Llamadas con ElevenLabs y Twilio, y el paso de la llamada a WhatsApp. |
+| [`agents/dani/`](agents/dani/README.md) | Cada versión de los guiones de Dani y cuál está activa. |
+| [`demo/bodega/`](demo/bodega/README.md) | El panel de solo lectura y su publicación en Vercel. |
 
 ## Quién toma qué
 
 Cada integrante puede marcar sus tareas y dejar el enlace a su entrega en el [issue asignado](https://github.com/hack-cchc-2026/equipo-dinamita/issues).
 
-| Frente | Responsable | Primera entrega | Seguimiento |
+| Frente | Responsable | Entrega | Seguimiento |
 | --- | --- | --- | --- |
-| Tecnología | Carlos | Conectar el agente y Twilio. Integrar el cambio de programa, la aprobación y el compromiso del proveedor. | [#2 · Agente y canales](https://github.com/hack-cchc-2026/equipo-dinamita/issues/2) |
-| Tecnología | Clau | Continuar la [cadena ficticia](docs/handoff-clau.md) y entregar escenarios reproducibles sin WhatsApp. | [#1 · Datos y casos](https://github.com/hack-cchc-2026/equipo-dinamita/issues/1) |
+| Tecnología | Carlos | Dani conectada a WhatsApp y teléfono, el motor de desfases y el registro de aprobaciones y compromisos. | [#2 · Agente y canales](https://github.com/hack-cchc-2026/equipo-dinamita/issues/2) |
+| Tecnología | Clau | La [cadena ficticia](docs/handoff-clau.md), sus escenarios reproducibles y el panel conectado a la base. | [#1 · Datos y casos](https://github.com/hack-cchc-2026/equipo-dinamita/issues/1) |
 | Pitch y presentación | Alonso | Preparar la apertura, la evidencia y el cierre. Ensayar el [guion](docs/pitch-demo.md) con Alberto. | [#3 · Pitch](https://github.com/hack-cchc-2026/equipo-dinamita/issues/3) |
 | Demo y presentación | Alberto | Preparar las láminas, la demo con una respuesta parcial y el respaldo sin conexión. | [#4 · Demo](https://github.com/hack-cchc-2026/equipo-dinamita/issues/4) |
 
 ## Por dónde empezar
 
+- [Estado técnico para el relevo](docs/handoff-astra.md) · Piezas, pruebas, reglas y lo que queda abierto.
 - [Base de conocimiento](docs/README.md) · Decisión, mentorías, evidencia y preguntas pendientes.
 - [Problema, reglas y casos de uso](docs/despacho.md) · Qué delega cada persona y cuándo se escala.
 - [Datos y contrato de la demo](demo/README.md) · Qué leer, qué cambiar y qué resultados esperar.

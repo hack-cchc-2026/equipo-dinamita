@@ -1,4 +1,4 @@
-# Arteria · Panel conectado de Clau
+# Dani · Panel conectado de Clau
 
 [Issue 1](https://github.com/hack-cchc-2026/equipo-dinamita/issues/1) · [Guion para Alberto](RECORRIDO.md) · [Integración con Carlos](INTEGRACION.md)
 
@@ -17,7 +17,9 @@ El comando equivale a `node --env-file=.env demo/bodega/directo.mjs`. El archivo
 
 ## Escenas de la demo
 
-Usa las teclas **1 a 4**, las flechas o las pestañas para elegir qué proyectar. Cambiar de escena solo cambia la vista.
+Usa las teclas **1 a 4** (y **0** para el resumen), las flechas o las pestañas para elegir qué proyectar. Cambiar de escena solo cambia la vista.
+
+- [Resumen](http://127.0.0.1:4173/#resumen), la portada. A la izquierda, el inventario de cada material desde `cad_stock_estado`: físico dividido en reservado y útiles, la próxima entrega de `cad_entrega_vigente` y, en naranjo, lo que falta para el programa vigente según `cad_faltante`. A la derecha, el registro de Dani (`cad_registro`, los últimos 12) y las acciones pendientes de `cad_bandeja`.
 
 1. [Compra](http://127.0.0.1:4173/#compra). El inventario de cemento sale de `cad_stock_estado`. La propuesta depende del canal que registra la llamada y la OC depende de Compras.
 2. [Semana](http://127.0.0.1:4173/#semana). El gráfico cruza la ronda semanal con el programa vigente. Los casos sin respuesta se ordenan por criticidad y holgura. Pulsa un proveedor para ver su orden.

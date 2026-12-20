@@ -1,16 +1,16 @@
-# Arteria · Guion de presentación
+# Dani · Guion de presentación
 
 Abre [el tablero conectado](http://127.0.0.1:4173/#compra) y WhatsApp en paralelo. Recarga la pestaña para salir de una versión anterior. Verifica **Supabase · En línea**. Las teclas **1 a 4** cambian de escena sin tocar los datos.
 
 ## 1 · Solicitud de compra
 
-«Pongámoslo a prueba. Hola, Arteria. Necesito 20 sacos de cemento de aquí al jueves en la tarde».
+«Pongámoslo a prueba. Hola, Dani. Necesito 20 sacos de cemento de aquí al jueves en la tarde».
 
 Señala las existencias. Con 10 sacos libres, se necesitan 10 adicionales. Muestra la propuesta cuando aparezca en el canal real y aprueba en WhatsApp solo si corresponde. El tablero mostrará el borrador o la OC cuando se registren en Nexo. Si quedan solo en la llamada, no presentes una orden como emitida.
 
 ## 2 · Próxima semana
 
-«Arteria, ¿cómo viene la ronda de diez proveedores de la próxima semana?».
+«Dani, ¿cómo viene la ronda de diez proveedores de la próxima semana?».
 
 Señala la distribución y las dos respuestas pendientes. «¿A quién contactarías primero según la holgura de su partida?». La OC-9709 corresponde a la obra gruesa del piso 7, sin holgura. La OC-9710 tiene margen.
 

@@ -13,11 +13,11 @@ La presentación consulta directamente las vistas de Nexo en Supabase. [lectura.
 | Fase y propuesta vigente | `cad_caso_motor.propuesta_evento`, `cad_evento` y `cad_evento_linea` |
 | Acciones, roles y plazos de la obra | `cad_bandeja` |
 
-Para el caso de cantidad se usa por defecto el identificador del [puente de Carlos](https://github.com/hack-cchc-2026/equipo-dinamita/blob/fe8fbe1/ops/despacho-mcp/src/bodega.js). La presentación identifica como Arteria al actor con rol `agente` en una solicitud. El nombre operativo en los canales depende de Carlos. El rótulo de escenario respeta `cad_evento.capa`. Una tarea pendiente y una propuesta son registros distintos. El [despachador proactivo](https://github.com/hack-cchc-2026/equipo-dinamita/blob/fe8fbe1/ops/despacho-mcp/src/despachador.js) controla por separado si ya avisó a la persona. El panel no consulta ese archivo privado ni ejecuta el despachador.
+Para el caso de cantidad se usa por defecto el identificador del [puente de Carlos](https://github.com/hack-cchc-2026/equipo-dinamita/blob/fe8fbe1/ops/despacho-mcp/src/bodega.js). La presentación identifica como Dani al actor con rol `agente` en una solicitud. El nombre operativo en los canales depende de Carlos. El rótulo de escenario respeta `cad_evento.capa`. Una tarea pendiente y una propuesta son registros distintos. El [despachador proactivo](https://github.com/hack-cchc-2026/equipo-dinamita/blob/fe8fbe1/ops/despacho-mcp/src/despachador.js) controla por separado si ya avisó a la persona. El panel no consulta ese archivo privado ni ejecuta el despachador.
 
 La primera lectura establece una referencia. Las siguientes notifican una solicitud nueva de Dani o una acción nueva en bandeja, una sola vez mientras se mantenga. Si varios cambios suceden entre dos lecturas se muestra el estado vigente y se prioriza el aviso de la propuesta. El panel no acredita el envío ni la recepción de un mensaje. Las acciones de WhatsApp que no cambien las vistas de la base no se reflejarán aquí.
 
-## Contrato para Arteria
+## Contrato para Dani
 
 La carga inicial de [antecedentes](antecedentes.sql) añade exclusivamente filas ficticias. Comprueba el reloj de obra, aborta ante colisiones y deja la bandeja operativa intacta. No se ejecuta desde la aplicación. Las aprobaciones y confirmaciones históricas corresponden a órdenes de otros materiales del día 14. No se cargó ningún pedido, propuesta ni aprobación de cemento.
 

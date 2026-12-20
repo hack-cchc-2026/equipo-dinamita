@@ -1,0 +1,573 @@
+{
+ "motor": {
+  "caso_id": "CANT-P4",
+  "oc": "OC-1795",
+  "descripcion": "Planchas de yeso-cartón para la tabiquería del piso 4",
+  "obra": "Edificio Mirador Los Aromos",
+  "comuna": "Ñuñoa",
+  "zona_horaria": "America/Santiago",
+  "minutos_hasta_uso": 180,
+  "necesarias": 358,
+  "aceptadas": 380,
+  "reservadas_este_frente": 0,
+  "reservadas_otro_frente": 358,
+  "utiles": 22,
+  "a_tiempo": 0,
+  "faltan": 336,
+  "inicio": "2027-12-20T11:00:00.000Z",
+  "llegada_limite": "2027-12-17T17:00:00.000Z",
+  "primer_dia_sin_material": "2027-12-20",
+  "actividad": "Tabiquería y shafts piso 4",
+  "contado_en": "2027-12-15T10:30:00.000Z",
+  "saldo": 1432,
+  "otro_frente": "Piso 3",
+  "rechazadas": 0,
+  "frente": "Piso 4",
+  "partida": "Tabiquería y shafts",
+  "proveedor": "Distribuidora Tabiques del Mapocho SpA (ficticia)",
+  "contratista": "Montajes Interiores Pudahuel Ltda. (ficticia)",
+  "responsable": "Luis Vera · Jefe de bodega",
+  "revision": 5,
+  "materiales": [
+   {
+    "sku": "YC-ST15",
+    "libre": 18,
+    "linea": 1,
+    "fisico": 280,
+    "faltante": 244,
+    "hora_uso": "2027-12-20T11:00:00+00:00",
+    "actividad": "Tabiquería y shafts piso 4",
+    "requerido": 262,
+    "reservado": 262,
+    "contado_en": "2027-12-15T10:30:00+00:00",
+    "comprometido": 1048,
+    "libre_asignado": 18,
+    "llegada_limite": "2027-12-17T17:00:00+00:00",
+    "reservado_propio": 0,
+    "entradas_a_tiempo": 0,
+    "primer_dia_sin_material": "2027-12-20"
+   },
+   {
+    "sku": "YC-RH15",
+    "libre": 4,
+    "linea": 2,
+    "fisico": 100,
+    "faltante": 92,
+    "hora_uso": "2027-12-20T11:00:00+00:00",
+    "actividad": "Tabiquería y shafts piso 4",
+    "requerido": 96,
+    "reservado": 96,
+    "contado_en": "2027-12-15T10:30:00+00:00",
+    "comprometido": 384,
+    "libre_asignado": 4,
+    "llegada_limite": "2027-12-17T17:00:00+00:00",
+    "reservado_propio": 0,
+    "entradas_a_tiempo": 0,
+    "primer_dia_sin_material": "2027-12-20"
+   }
+  ],
+  "tramos": [
+   {
+    "tramo": "base",
+    "lineas": [
+     {
+      "sku": "YC-ST15",
+      "llegada": "2027-12-21T11:30:00+00:00",
+      "cantidad": 262
+     },
+     {
+      "sku": "YC-RH15",
+      "llegada": "2027-12-21T11:30:00+00:00",
+      "cantidad": 96
+     }
+    ],
+    "llegada": "2027-12-21T11:30:00+00:00",
+    "cantidad": 358
+   }
+  ],
+  "plan": {
+   "lineas": [
+    {
+     "sku": "YC-ST15",
+     "llegada": "2027-12-21T11:30:00+00:00",
+     "cantidad": 262
+    },
+    {
+     "sku": "YC-RH15",
+     "llegada": "2027-12-21T11:30:00+00:00",
+     "cantidad": 96
+    }
+   ],
+   "llegada": "2027-12-21T11:30:00+00:00",
+   "cantidad": 358
+  },
+  "propuestas": [
+   {
+    "id": "CANT-P4#01",
+    "tipo": "solicitud",
+    "lineas": [
+     {
+      "sku": "YC-ST15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 244
+     },
+     {
+      "sku": "YC-RH15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 92
+     }
+    ],
+    "llegada": "2027-12-17T11:30:00+00:00",
+    "momento": "2027-12-15T12:00:01+00:00",
+    "version": 1,
+    "cantidad": 336,
+    "recargo_clp": 0
+   },
+   {
+    "id": "CANT-P4#03",
+    "tipo": "contraoferta",
+    "lineas": [
+     {
+      "sku": "YC-ST15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 130
+     },
+     {
+      "sku": "YC-RH15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 48
+     }
+    ],
+    "llegada": "2027-12-17T11:30:00+00:00",
+    "momento": "2027-12-15T12:00:03+00:00",
+    "version": 2,
+    "cantidad": 178,
+    "recargo_clp": 0
+   }
+  ],
+  "programa": [
+   {
+    "rol": "oficina_tecnica",
+    "inicio": "2027-12-20T11:00:00+00:00",
+    "motivo": "Segunda cuadrilla de tabiquería",
+    "emitida": "2027-12-15T12:00:01+00:00",
+    "persona": "Paula Méndez",
+    "revision": 2,
+    "ok_caducado": false,
+    "inicio_antes": "2027-12-28T11:00:00+00:00"
+   }
+  ],
+  "eventos": [
+   {
+    "id": "CANT-P4#01",
+    "rol": "agente",
+    "tipo": "solicitud",
+    "texto": "Luis, con el piso 4 partiendo el lunes 20…",
+    "lineas": [
+     {
+      "sku": "YC-ST15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 244
+     },
+     {
+      "sku": "YC-RH15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 92
+     }
+    ],
+    "llegada": "2027-12-17T11:30:00+00:00",
+    "momento": "2027-12-15T12:00:01+00:00",
+    "persona": "Dani",
+    "version": 1,
+    "cantidad": 336,
+    "transporte": null,
+    "ok_caducado": false,
+    "version_ref": 1
+   },
+   {
+    "id": "CANT-P4#02",
+    "rol": "bodega",
+    "tipo": "aprobacion",
+    "texto": "Ya, dale.",
+    "lineas": [
+     {
+      "sku": "YC-ST15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 244
+     },
+     {
+      "sku": "YC-RH15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 92
+     }
+    ],
+    "llegada": "2027-12-17T11:30:00+00:00",
+    "momento": "2027-12-15T12:00:02+00:00",
+    "persona": "Luis Vera",
+    "version": null,
+    "cantidad": 336,
+    "transporte": null,
+    "ok_caducado": false,
+    "version_ref": 1
+   },
+   {
+    "id": "CANT-P4#03",
+    "rol": "proveedor",
+    "tipo": "contraoferta",
+    "texto": "El viernes te puedo mandar 130 ST y 48 RH",
+    "lineas": [
+     {
+      "sku": "YC-ST15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 130
+     },
+     {
+      "sku": "YC-RH15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 48
+     }
+    ],
+    "llegada": "2027-12-17T11:30:00+00:00",
+    "momento": "2027-12-15T12:00:03+00:00",
+    "persona": "Andrea Rojas",
+    "version": 2,
+    "cantidad": 178,
+    "transporte": null,
+    "ok_caducado": true,
+    "version_ref": 2
+   }
+  ],
+  "recepciones": [],
+  "motor": {
+   "fase": "por_aprobar",
+   "estado": "abierto",
+   "viable": true,
+   "aprobada": false,
+   "abierto_en": "2027-12-15T12:00:00+00:00",
+   "cerrado_en": null,
+   "confirmada": false,
+   "recargo_clp": 0,
+   "aprobador_id": "BOD-01",
+   "motivo_cierre": null,
+   "rechazada_por": null,
+   "propuesta_evento": "CANT-P4#03",
+   "desfases_vigentes": [
+    "aprobacion_caducada",
+    "entrega_tardia",
+    "faltante_cantidad"
+   ],
+   "propuesta_version": 2,
+   "ultimo_momento_cambio": "2027-12-16T15:00:00+00:00"
+  },
+  "bandeja": [
+   {
+    "vence": "2027-12-16T15:00:00+00:00",
+    "accion": "aprobar",
+    "cifras": {
+     "lineas": [
+      {
+       "sku": "YC-ST15",
+       "libre": 18,
+       "unidad": "plancha",
+       "llegada": "2027-12-17 08:30",
+       "a_tiempo": 0,
+       "cantidad": 130,
+       "faltante": 244,
+       "requerido": 262,
+       "reservado": 0,
+       "entrega_id": "E-1795-P4-ST",
+       "llegada_plan": "2027-12-21 08:30"
+      },
+      {
+       "sku": "YC-RH15",
+       "libre": 4,
+       "unidad": "plancha",
+       "llegada": "2027-12-17 08:30",
+       "a_tiempo": 0,
+       "cantidad": 48,
+       "faltante": 92,
+       "requerido": 96,
+       "reservado": 0,
+       "entrega_id": "E-1795-P4-RH",
+       "llegada_plan": "2027-12-21 08:30"
+      }
+     ],
+     "hora_uso": "2027-12-20 08:00",
+     "actividad": "Tabiquería y shafts piso 4",
+     "actividad_id": 46,
+     "llegada_limite": "2027-12-17 14:00",
+     "total_cantidad": 178,
+     "total_faltante": 336,
+     "revision_programa": 2,
+     "ultimo_momento_cambio": "2027-12-16 12:00",
+     "primer_dia_sin_material": "2027-12-20"
+    },
+    "hechos": "La propuesta v2 pide 130 planchas ST y 48 RH para el viernes 17-dic 08:30 (faltan 244 planchas ST y 92 RH). La aprobación anterior caducó con esta versión. La aprueba Luis Vera (bodega), sin recargo. Plazo: jueves 16-dic 12:00.",
+    "desfase": "aprobacion_caducada",
+    "vencida": false,
+    "aprobada": false,
+    "accion_id": "CANT-P4:aprobar:v2",
+    "copia_rol": null,
+    "contacto_id": "BOD-01",
+    "recargo_clp": 0,
+    "vence_texto": "jueves 16-dic 12:00",
+    "aprobador_id": "BOD-01",
+    "contacto_rol": "bodega",
+    "copia_nombre": null,
+    "contacto_nombre": "Luis Vera",
+    "aprobador_nombre": "Luis Vera",
+    "propuesta_version": 2
+   }
+  ]
+ },
+ "base": {
+  "caso_id": "CANT-P4",
+  "oc": "OC-1795",
+  "descripcion": "Planchas de yeso-cartón para la tabiquería del piso 4",
+  "obra": "Edificio Mirador Los Aromos",
+  "comuna": "Ñuñoa",
+  "zona_horaria": "America/Santiago",
+  "minutos_hasta_uso": 180,
+  "necesarias": 358,
+  "aceptadas": 380,
+  "reservadas_este_frente": 0,
+  "reservadas_otro_frente": 358,
+  "utiles": 22,
+  "a_tiempo": 0,
+  "faltan": 336,
+  "inicio": "2027-12-20T11:00:00.000Z",
+  "llegada_limite": "2027-12-17T17:00:00.000Z",
+  "primer_dia_sin_material": "2027-12-20",
+  "actividad": "Tabiquería y shafts piso 4",
+  "contado_en": "2027-12-15T10:30:00.000Z",
+  "saldo": 1432,
+  "otro_frente": "Piso 3",
+  "rechazadas": 0,
+  "frente": "Piso 4",
+  "partida": "Tabiquería y shafts",
+  "proveedor": "Distribuidora Tabiques del Mapocho SpA (ficticia)",
+  "contratista": "Montajes Interiores Pudahuel Ltda. (ficticia)",
+  "responsable": "Luis Vera · Jefe de bodega",
+  "revision": 5,
+  "materiales": [
+   {
+    "sku": "YC-ST15",
+    "libre": 18,
+    "linea": 1,
+    "fisico": 280,
+    "faltante": 244,
+    "hora_uso": "2027-12-20T11:00:00+00:00",
+    "actividad": "Tabiquería y shafts piso 4",
+    "requerido": 262,
+    "reservado": 262,
+    "contado_en": "2027-12-15T10:30:00+00:00",
+    "comprometido": 1048,
+    "libre_asignado": 18,
+    "llegada_limite": "2027-12-17T17:00:00+00:00",
+    "reservado_propio": 0,
+    "entradas_a_tiempo": 0,
+    "primer_dia_sin_material": "2027-12-20"
+   },
+   {
+    "sku": "YC-RH15",
+    "libre": 4,
+    "linea": 2,
+    "fisico": 100,
+    "faltante": 92,
+    "hora_uso": "2027-12-20T11:00:00+00:00",
+    "actividad": "Tabiquería y shafts piso 4",
+    "requerido": 96,
+    "reservado": 96,
+    "contado_en": "2027-12-15T10:30:00+00:00",
+    "comprometido": 384,
+    "libre_asignado": 4,
+    "llegada_limite": "2027-12-17T17:00:00+00:00",
+    "reservado_propio": 0,
+    "entradas_a_tiempo": 0,
+    "primer_dia_sin_material": "2027-12-20"
+   }
+  ],
+  "tramos": [
+   {
+    "tramo": "base",
+    "lineas": [
+     {
+      "sku": "YC-ST15",
+      "llegada": "2027-12-21T11:30:00+00:00",
+      "cantidad": 262
+     },
+     {
+      "sku": "YC-RH15",
+      "llegada": "2027-12-21T11:30:00+00:00",
+      "cantidad": 96
+     }
+    ],
+    "llegada": "2027-12-21T11:30:00+00:00",
+    "cantidad": 358
+   }
+  ],
+  "plan": {
+   "lineas": [
+    {
+     "sku": "YC-ST15",
+     "llegada": "2027-12-21T11:30:00+00:00",
+     "cantidad": 262
+    },
+    {
+     "sku": "YC-RH15",
+     "llegada": "2027-12-21T11:30:00+00:00",
+     "cantidad": 96
+    }
+   ],
+   "llegada": "2027-12-21T11:30:00+00:00",
+   "cantidad": 358
+  },
+  "propuestas": [
+   {
+    "id": "CANT-P4#01",
+    "tipo": "solicitud",
+    "lineas": [
+     {
+      "sku": "YC-ST15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 244
+     },
+     {
+      "sku": "YC-RH15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 92
+     }
+    ],
+    "llegada": "2027-12-17T11:30:00+00:00",
+    "momento": "2027-12-15T12:00:01+00:00",
+    "version": 1,
+    "cantidad": 336,
+    "recargo_clp": 0
+   },
+   {
+    "id": "CANT-P4#03",
+    "tipo": "contraoferta",
+    "lineas": [
+     {
+      "sku": "YC-ST15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 130
+     },
+     {
+      "sku": "YC-RH15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 48
+     }
+    ],
+    "llegada": "2027-12-17T11:30:00+00:00",
+    "momento": "2027-12-15T12:00:03+00:00",
+    "version": 2,
+    "cantidad": 178,
+    "recargo_clp": 0
+   }
+  ],
+  "programa": [
+   {
+    "rol": "oficina_tecnica",
+    "inicio": "2027-12-20T11:00:00+00:00",
+    "motivo": "Segunda cuadrilla de tabiquería",
+    "emitida": "2027-12-15T12:00:01+00:00",
+    "persona": "Paula Méndez",
+    "revision": 2,
+    "ok_caducado": false,
+    "inicio_antes": "2027-12-28T11:00:00+00:00"
+   }
+  ],
+  "eventos": [
+   {
+    "id": "CANT-P4#01",
+    "rol": "agente",
+    "tipo": "solicitud",
+    "texto": "Luis, con el piso 4 partiendo el lunes 20…",
+    "lineas": [
+     {
+      "sku": "YC-ST15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 244
+     },
+     {
+      "sku": "YC-RH15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 92
+     }
+    ],
+    "llegada": "2027-12-17T11:30:00+00:00",
+    "momento": "2027-12-15T12:00:01+00:00",
+    "persona": "Dani",
+    "version": 1,
+    "cantidad": 336,
+    "transporte": null,
+    "ok_caducado": false,
+    "version_ref": 1
+   },
+   {
+    "id": "CANT-P4#02",
+    "rol": "bodega",
+    "tipo": "aprobacion",
+    "texto": "Ya, dale.",
+    "lineas": [
+     {
+      "sku": "YC-ST15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 244
+     },
+     {
+      "sku": "YC-RH15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 92
+     }
+    ],
+    "llegada": "2027-12-17T11:30:00+00:00",
+    "momento": "2027-12-15T12:00:02+00:00",
+    "persona": "Luis Vera",
+    "version": null,
+    "cantidad": 336,
+    "transporte": null,
+    "ok_caducado": false,
+    "version_ref": 1
+   },
+   {
+    "id": "CANT-P4#03",
+    "rol": "proveedor",
+    "tipo": "contraoferta",
+    "texto": "El viernes te puedo mandar 130 ST y 48 RH",
+    "lineas": [
+     {
+      "sku": "YC-ST15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 130
+     },
+     {
+      "sku": "YC-RH15",
+      "llegada": "2027-12-17T11:30:00+00:00",
+      "cantidad": 48
+     }
+    ],
+    "llegada": "2027-12-17T11:30:00+00:00",
+    "momento": "2027-12-15T12:00:03+00:00",
+    "persona": "Andrea Rojas",
+    "version": 2,
+    "cantidad": 178,
+    "transporte": null,
+    "ok_caducado": true,
+    "version_ref": 2
+   }
+  ],
+  "recepciones": [],
+  "estado_caso": {
+   "accion": "Aprobar la propuesta v2",
+   "viable": true,
+   "aprobada": false,
+   "confirmada": false,
+   "siguiente_actor": "Luis Vera (bodega)",
+   "propuesta_version": 2,
+   "ultimo_momento_cambio": "2027-12-16T15:00:00+00:00",
+   "aprobaciones_caducadas": 1
+  }
+ }
+}

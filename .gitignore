@@ -6,6 +6,7 @@
 node_modules/
 tmp/
 output/
+ops/llamadas/lista.txt
 # Grabaciones, transcripciones y herramientas de uso local
 mentoria-*/
 *.wav
@@ -14,3 +15,14 @@ mentoria-*/
 *.mp4
 scripts/transcribir_mentoria.py
 scripts/voz_local.swift
+
+# Acceso privado y copias de Nexo
+credenciales.env
+.pgpass
+*.dump
+*.sqlite*
+Nexo-Fable.zip
+Clave-ZIP-Nexo.txt
+supabase/handoff/.venv/
+supabase/handoff/__pycache__/
+supabase/handoff/*.backup

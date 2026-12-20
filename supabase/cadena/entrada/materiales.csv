@@ -1,0 +1,4 @@
+sku;descripcion;unidad;partida;apu;recurso_apu;contenido_m2;fraccion_criterio;precio_unit_clp;origen
+YC-ST15;Plancha yeso-cartón ST 15 mm, 1,20 × 2,40 m, borde rebajado;plancha;4.1;TB;Placa yeso-cartón 15 mm (ST/RH);2,88;a_seca/(a_hum+a_seca);;Rendimiento y precio por m² del APU TB. Formato 1,20 × 2,40 y reparto ST/RH por superficie seca y húmeda: supuestos Dinamita
+YC-RH15;Plancha yeso-cartón RH 15 mm (resistente a la humedad), 1,20 × 2,40 m;plancha;4.1;TB;Placa yeso-cartón 15 mm (ST/RH);2,88;a_hum/(a_hum+a_seca);;Rendimiento y precio por m² del APU TB, que no distingue ST de RH. Formato y reparto: supuestos Dinamita
+PAN-GRC;Panel GRC de revestimiento de fachada, despiece por frente;un;;;;;;485000;Agregado por Dinamita: el paquete no trae prefabricados

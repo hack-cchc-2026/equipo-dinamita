@@ -16,6 +16,12 @@ import { cargarConexion, parsearEnv } from '../src/config.js';
 import { dia, momento, numero, compactar, duracion } from '../src/formato.js';
 import { tokenValido } from '../src/servidor.js';
 
+// Directorio de contactos de prueba: nunca el archivo real del usuario.
+const DIR_CONTACTOS = mkdtempSync(join(tmpdir(), 'despacho-dir-'));
+writeFileSync(join(DIR_CONTACTOS, 'contactos.json'), JSON.stringify({ 'BOD-01': '+56911112222' }));
+process.env.DESPACHO_CONTACTOS = join(DIR_CONTACTOS, 'contactos.json');
+const ARGS_MINIMOS = { quien_escribe: { numero: '+56911112222' } };
+
 const herramienta = (n) => HERRAMIENTAS.find((h) => h.nombre === n);
 
 // Pool falso de pg: registra cada consulta y cómo se libera el cliente.
@@ -47,7 +53,7 @@ test('cada herramienta corre en BEGIN READ ONLY con timeouts y termina en ROLLBA
   for (const def of HERRAMIENTAS) {
     const pool = poolFalso();
     const consultar = (sql, p) => consultarSoloLectura(pool, sql, p);
-    const r = await ejecutarHerramienta(def, {}, consultar);
+    const r = await ejecutarHerramienta(def, ARGS_MINIMOS[def.nombre] ?? {}, consultar);
     assert.ok(!r.isError, `${def.nombre}: ${r.content?.[0]?.text}`);
     const [preparar, consulta, cierre] = pool.registroConsultas;
     assert.equal(pool.registroConsultas.length, 3, def.nombre);
@@ -154,14 +160,14 @@ test('resumen de piezas y stock usa solo números de la consulta', async () => {
   assert.equal(st.materiales[0].contado_en, undefined);
 });
 
-test('tools/list expone 10 herramientas de solo lectura con descripción en español', async () => {
+test('tools/list expone 11 herramientas de solo lectura con descripción en español', async () => {
   const servidor = crearServidorMcp(async () => []);
   const [a, b] = InMemoryTransport.createLinkedPair();
   await servidor.connect(a);
   const cliente = new Client({ name: 'prueba', version: '0' });
   await cliente.connect(b);
   const { tools } = await cliente.listTools();
-  assert.equal(tools.length, 10);
+  assert.equal(tools.length, 11);
   for (const t of tools) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
     assert.equal(t.annotations.destructiveHint, false, t.name);

@@ -3,10 +3,17 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 import { crearServidorMcp, ejecutarEscritura, ejecutarHerramienta, INSTRUCCIONES, INSTRUCCIONES_ESCRITURA } from '../src/mcp.js';
 import { ESCRITURAS, escrituraHabilitada } from '../src/escritura.js';
 import { HERRAMIENTAS } from '../src/herramientas.js';
+
+// Sin directorio de contactos (archivo inexistente): estas pruebas no dependen del archivo real.
+// La regla del remitente se prueba en directorio.test.js.
+process.env.DESPACHO_CONTACTOS = join(mkdtempSync(join(tmpdir(), 'despacho-esc-')), 'no-existe.json');
 
 const NOMBRES = ['registrar_solicitud', 'registrar_aprobacion', 'registrar_contraoferta', 'registrar_confirmacion',
   'registrar_rechazo', 'registrar_aviso_transporte'];
@@ -27,7 +34,7 @@ test('escritura apagada por defecto: solo DESPACHO_ESCRITURA=1 la enciende', asy
   assert.equal(escrituraHabilitada({ DESPACHO_ESCRITURA: '1' }), true);
   const sin = await conectar();
   const { tools } = await sin.listTools();
-  assert.equal(tools.length, 10);
+  assert.equal(tools.length, 11);
   assert.ok(tools.every((t) => t.annotations.readOnlyHint === true));
   assert.equal(sin.getInstructions(), INSTRUCCIONES);
   await sin.close();

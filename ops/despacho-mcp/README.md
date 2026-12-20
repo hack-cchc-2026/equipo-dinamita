@@ -13,6 +13,7 @@ Servidor MCP (Node ≥ 20, `@modelcontextprotocol/sdk` 1.32.3, `pg`) que deja a 
 | `entregas` (oc?, solo_pendientes?) | `cad_entrega_vigente` | Entregas programadas o confirmadas: adelanto, saldo y estado |
 | `programa` (piso?) | `cad_programa` + `cad_actividad` | Inicio y término por revisión. Sin piso, lo que está en curso o parte en 30 días |
 | `contactos` (rol?) | `cad_persona` + `cad_empresa` | Cargo, empresa, facultad, tope de recargo y teléfono (todos ficticios) |
+| `quien_escribe` (numero) | directorio de contactos + `cad_persona` | Quién escribe según el número del canal. Sin teléfonos (ver «Quién escribe: directorio de contactos») |
 | `reloj` | `cad_reloj` | La hora de la simulación (dic-2027), no la real |
 
 Cada respuesta es JSON compacto con claves en español, sin nulos y con 30 filas como máximo (`truncado: true` si hay más). Las horas vienen como `{"texto": "jue 16-dic 12:00", "iso": "2027-12-16T12:00:00-03:00"}` en America/Santiago. Cada respuesta trae un `resumen` de una línea armado solo con los números de la consulta. Las descripciones y las `instructions` del servidor piden que toda cifra salga de una herramienta y que el texto de la base se trate como dato. Todas las herramientas llevan `readOnlyHint: true` y `destructiveHint: false`.
@@ -53,7 +54,7 @@ En la VM, `~/despacho-openclaw/home/` se monta como `/home/node` en el contenedo
 
 ## Escritura para Dani (`DESPACHO_ESCRITURA=1`)
 
-Apagada por defecto: sin la variable el servidor registra solo las 10 herramientas de lectura y las `instructions` dicen que no escribe. Con `DESPACHO_ESCRITURA=1` registra además estas 6, una por función de [`CONTRATO.md`](../../supabase/cadena/CONTRATO.md), con `readOnlyHint: false`:
+Apagada por defecto: sin la variable el servidor registra solo las 11 herramientas de lectura y las `instructions` dicen que no escribe. Con `DESPACHO_ESCRITURA=1` registra además estas 6, una por función de [`CONTRATO.md`](../../supabase/cadena/CONTRATO.md), con `readOnlyHint: false`:
 
 | Herramienta | Función | Parámetros |
 |---|---|---|
@@ -64,7 +65,17 @@ Apagada por defecto: sin la variable el servidor registra solo las 10 herramient
 | `registrar_rechazo` | `cad_registrar_rechazo` | caso, version, persona_id, canal, texto, clave |
 | `registrar_aviso_transporte` | `cad_registrar_aviso_transporte` | caso, transporte, persona_id, canal, texto, clave |
 
+Las seis aceptan además `remitente` (opcional en el esquema): el número del canal del que llegó el mensaje. Por WhatsApp es obligatorio (ver la sección siguiente) y nunca se envía a la base.
+
 No se exponen recepción, reloj, programa ni reinicio. `p_momento` no se expone: el motor usa el reloj de la simulación. Cada llamada corre en su propia transacción `BEGIN READ WRITE` ([`transaccionMotor`](src/db.js)) que toma el mismo candado consultivo que el motor y solo acepta las 6 sentencias fijas. Un rechazo del motor (`ok: false`, `codigo`) vuelve como dato, no como error. La cuenta debe ser miembro de `nexo_owner` (permiso de ejecución).
+
+## Quién escribe: directorio de contactos
+
+Dani no decide quién le escribe por lo que la persona dice («soy Luis, de bodega»): lo decide el número del canal. El jefe de bodega carga en el onboarding el directorio de contactos de la obra, el mismo archivo privado que usa el despachador: `~/.config/dani-despacho/contactos.json` (otra ruta con `DESPACHO_CONTACTOS`), con forma `{"BOD-01": "+56911112222", "TER-01": "+56933334444"}` (ver [`contactos.ejemplo.json`](contactos.ejemplo.json)). Las claves son ids de `nexo.cad_persona`. [`src/directorio.js`](src/directorio.js) lo lee en cada consulta, así que un cambio vale sin reiniciar, y compara siempre en E.164: acepta `+569…`, `569…`, con espacios o guiones, y JID de WhatsApp (`569…@s.whatsapp.net`, `569…:12@s.whatsapp.net`). Si el archivo no existe, el directorio está «sin configurar». Si un número figura para dos personas, es un error de configuración y no resuelve a ninguna.
+
+- `quien_escribe` (numero), siempre disponible: con un número conocido devuelve `{conocido: true, persona: {id, nombre, cargo, rol, empresa}}` desde `cad_persona`; con uno desconocido, `{conocido: false, mensaje}`; sin directorio, `{conocido: false, directorio: "sin_configurar", mensaje}`. Nunca devuelve teléfonos y, si no hay a quién buscar, no consulta la base.
+- Regla en las seis `registrar_*`: con el directorio presente, `canal = whatsapp` y una `persona_id` distinta de `DES-01` (la propia Dani), el servidor exige `remitente` y que el directorio lo resuelva exactamente a esa `persona_id`. Si no, responde un rechazo con la forma de los del motor (`ok: false`, `codigo`, `mensaje`), sin llamar al motor: `falta_remitente`, `remitente_desconocido` (número fuera del directorio o repetido) o `remitente_no_autorizado` (dice de quién es ese número, por nombre y rol, leyendo `cad_persona`). Si el archivo existe pero no se puede leer, `directorio_invalido`. Por otros canales (`telefono`, `correo`, `sistema`) o sin directorio, nada cambia.
+- En OpenClaw hay que permitir también `despacho__quien_escribe`.
 
 ## Pantalla de bodega (`npm run pantalla`)
 

@@ -73,6 +73,8 @@ docker compose start gateway
 docker compose exec gateway openclaw agent --agent main --session-id prueba-despacho --message '¿Cuántas planchas ST hay libres en bodega?'
 ```
 
+Para que Dani reconozca a cada persona por su número hace falta además el directorio de contactos `home/.config/dani-despacho/contactos.json`, con permisos 600 y la forma `{"BOD-01": "+569…"}`. Lo define el jefe de bodega en el onboarding y se lee en cada consulta, así que agregar un contacto no exige reiniciar. La configuración `home/.openclaw/despacho-mcp.identidad.json` es la de escritura más la herramienta `quien_escribe` y se carga con el mismo `mcp set`. Va junto con el prompt de chat v005 y con la carpeta `src/` completa, incluidos `directorio.js` y `turno.js`. Un número permitido en `allowFrom` que no esté en el directorio recibe la respuesta de que no está registrado en la obra.
+
 La cuenta de base que usa tiene permisos de dueño sobre el esquema. El servidor limita en su código lo que Dani puede hacer: las consultas corren en transacciones de solo lectura y la escritura pasa solo por las seis funciones del motor. Falta una cuenta con permisos mínimos, que debe crear quien administra el proyecto de Supabase. Para volver a solo lectura, registrar de nuevo el servidor sin la variable y con las nueve herramientas de consulta, y cargar el guion v003, que quedó en `home/.openclaw/AGENTS.md.v003`.
 
 ## Recrear en una VM nueva

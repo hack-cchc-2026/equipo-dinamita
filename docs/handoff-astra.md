@@ -93,11 +93,11 @@ Además pidió que el panel admin reaccione siempre a lo que pasa a través del 
 
 ## 7. Abierto
 
-1. **Deploy del panel en Vercel** (pedido por el usuario, sin hacer). El panel es un servidor Node que solo escucha en `127.0.0.1` y lee Postgres. Publicarlo en vivo exige poner en Vercel la credencial de `nexo_fable`, que tiene escritura, y sus funciones competirían por las 5 conexiones que usa Dani. Falta que el usuario elija entre un rol nuevo de solo lectura, una versión estática sin base o mantenerlo local.
+1. **Panel publicado en Vercel**: https://despacho-panel-seven.vercel.app (proyecto `despacho-panel`). Usa el rol de trabajo `nexo_fable` por decisión del usuario. Queda pendiente pasarlo a un rol de solo lectura, que solo puede crear el usuario `postgres` de Supabase.
 2. Ensayo completo de la demo según `docs/despacho-flujo-demo.pdf`: nota de voz y foto desde un teléfono, segundo teléfono como proveedor, panel abierto durante todo el recorrido.
 3. Confirmar el ciclo real por WhatsApp: que la persona responda «OK» al aviso de la OC-1847 y ver la aprobación en la base y en el panel.
 4. Instalar la clave de ElevenLabs para que `llamar.mjs` y `cerrar.mjs` funcionen sin la sesión de Claude.
-5. Corregir los dos defectos de redacción de Dani en WhatsApp (presentación y «te toca decidir»), con una versión v005 guardada según `AGENTS.md`.
+5. **Identidad por número (v005)**: el código del servidor (`quien_escribe`, `remitente`, `src/directorio.js`) está en el repo y copiado en la VM junto al guion v005 y al directorio de contactos, pero **falta activarlo** (reemplazar `src/`, `mcp set` con `despacho-mcp.identidad.json`, instalar `AGENTS.md.v005` y reiniciar el gateway). Hoy solo está cargado un contacto, bodega. Quedan además dos defectos de redacción de Dani: omite la presentación en el primer mensaje y dijo «te toca decidir» en vez de pedir el OK.
 6. Decidir con Clau qué hacer con los 9 RUT y con el desborde de 4 px.
 
 ## 8. Dónde leer más

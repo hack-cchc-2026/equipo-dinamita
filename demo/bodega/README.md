@@ -34,7 +34,9 @@ Cada acción que el agente deja en el motor se lee de `cad_registro` y se muestr
 
 `npm --prefix demo/bodega run publicar` arma `demo/bodega/output/vercel/` con el panel, su hoja de estilos y [una función de solo lectura](vercel/panel.js) que usa la misma consulta que el servidor local. Necesita `PGSSLROOTCERT` con la ruta del certificado raíz, que es público y viaja dentro de la función. No copia el ensayo ni el `.env`.
 
-El proyecto de Vercel debe definir `PGHOST`, `PGPORT=6543`, `PGUSER`, `PGPASSWORD` y `PGDATABASE` con un **rol que solo lee**, nunca con el rol de trabajo. El puerto 6543 es el modo transacción del pooler, que reparte pocas conexiones entre muchas visitas. La respuesta se guarda un segundo en la red de Vercel, así todas las pantallas abiertas comparten una lectura por segundo. La dirección publicada es pública y muestra los datos ficticios de la obra.
+El proyecto de Vercel debe definir `PGHOST`, `PGPORT=6543`, `PGUSER`, `PGPASSWORD` y `PGDATABASE` idealmente con un **rol que solo lee**. El puerto 6543 es el modo transacción del pooler, que reparte pocas conexiones entre muchas visitas. La respuesta se guarda un segundo en la red de Vercel, así todas las pantallas abiertas comparten una lectura por segundo. La dirección publicada es pública y muestra los datos ficticios de la obra.
+
+Publicado el 20 de diciembre de 2026 en [despacho-panel-seven.vercel.app](https://despacho-panel-seven.vercel.app/), proyecto `despacho-panel`. Por decisión del equipo usa por ahora el rol de trabajo, que también puede escribir: la función solo ejecuta la lectura dentro de una transacción de solo lectura, pero la credencial está en Vercel. Crear un rol de solo lectura exige el usuario `postgres` de Supabase y sigue pendiente. Para republicar: `npm --prefix demo/bodega run publicar`, y en `demo/bodega/output/vercel/` ejecutar `vercel link --yes --project despacho-panel` y `vercel deploy --prod --yes`.
 
 ## Ensayo aislado del issue 1
 

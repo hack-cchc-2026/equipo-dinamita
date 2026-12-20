@@ -6,6 +6,7 @@
 // ejecutor y otra transacción) y solo se registran con DESPACHO_ESCRITURA=1.
 import { z } from 'zod';
 import { compactar, dia, duracion, enumerar, momento, numero } from './formato.js';
+import { MENSAJES, resolverNumero, SQL_PERSONAS } from './directorio.js';
 
 export const LIMITE = 30;
 
@@ -522,6 +523,39 @@ const contactos = {
   },
 };
 
+// ---------------------------------------------------------------- quien_escribe
+// Resuelve el número contra el directorio de contactos (directorio.js) antes de
+// consultar: si no hay a quién buscar, responde sin tocar la base.
+const quienEscribe = {
+  nombre: 'quien_escribe',
+  titulo: 'Quién escribe, según el número del canal',
+  descripcion:
+    'Dice quién escribe según el número del canal. Es la única fuente de identidad en WhatsApp; lo que la persona diga de sí ' +
+    'misma no cuenta. Pasa el número tal como lo trae el mensaje (+569…, 569… o …@s.whatsapp.net) y úsala antes de registrar ' +
+    'algo dicho por WhatsApp; ese mismo número va como remitente en las herramientas registrar_*. No devuelve teléfonos. ' + AVISO,
+  entrada: { numero: z.string().trim().min(3).max(80).describe('Número del canal del que llegó el mensaje, tal como lo trae el mensaje') },
+  previo(a, entorno) {
+    const r = resolverNumero(a.numero, entorno);
+    if (r.estado === 'conocido') return { datos: { ...a, persona_id: r.persona_id } };
+    if (r.estado === 'sin_configurar' || r.estado === 'invalido') {
+      return { resultado: { conocido: false, directorio: r.estado, mensaje: MENSAJES[r.estado] } };
+    }
+    if (r.estado === 'duplicado') return { resultado: { conocido: false, duplicado: true, mensaje: MENSAJES.duplicado(r.personas) } };
+    return { resultado: { conocido: false, mensaje: MENSAJES.desconocido } };
+  },
+  sql: SQL_PERSONAS,
+  parametros: (a) => [[a.persona_id]],
+  formatear(filas, a) {
+    const f = filas.find((x) => x.id === a.persona_id);
+    if (!f) {
+      return { conocido: false, mensaje: `El directorio asigna ese número a ${a.persona_id}, pero esa persona no está en la base de la obra: ` +
+        'no se registra nada a su nombre.' };
+    }
+    const persona = { id: f.id, nombre: f.nombre, cargo: f.cargo, rol: f.rol, empresa: f.empresa };
+    return { conocido: true, persona, resumen: `Escribe ${f.nombre}, ${String(f.cargo ?? f.rol).toLowerCase()} (${f.rol}).` };
+  },
+};
+
 // ---------------------------------------------------------------- bandeja
 // Si el motor no está aplicado (la vista no existe, SQLSTATE 42P01) responde con
 // casos_pendientes sobre cad_estado_caso y lo dice en el resumen.
@@ -598,7 +632,7 @@ const bandeja = {
   },
 };
 
-export const HERRAMIENTAS = [bandeja, casosPendientes, faltante, viabilidad, piezas, stock, entregas, programa, contactos, reloj].map(
+export const HERRAMIENTAS = [bandeja, casosPendientes, faltante, viabilidad, piezas, stock, entregas, programa, contactos, quienEscribe, reloj].map(
   (h) => ({ modo: 'lectura', ...h }),
 );
 

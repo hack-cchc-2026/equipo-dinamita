@@ -3,7 +3,9 @@
 // DESPACHO_ESCRITURA=1. Cada una ejecuta una llamada fija con parámetros
 // enlazados; el motor valida facultad, versión, vigencia e idempotencia y
 // responde jsonb con ok, codigo, mensaje y siguiente. No se exponen recepción,
-// reloj, programa ni reinicio.
+// reloj, programa ni reinicio. Por WhatsApp, antes de llamar al motor, mcp.js
+// exige que remitente (el número del canal) sea de esa persona en el directorio
+// de contactos (directorio.js); remitente nunca se envía a la base.
 import { z } from 'zod';
 
 const AVISO =
@@ -17,12 +19,15 @@ const v = {
   persona: z.string().trim().regex(/^[A-Z]{3}-\d{2}$/, 'Id de persona: BOD-01, PRV-01, DES-01…'),
   canal: z.enum(['whatsapp', 'telefono', 'correo', 'sistema']),
   texto: z.string().trim().min(1).max(2000),
+  remitente: z.string().trim().min(3).max(80),
   clave: z.string().trim().min(1).max(120).regex(/^[A-Za-z0-9._:#-]+$/, 'Clave: letras, números y . _ : # -'),
   hora: z.string().regex(/^\d{4}-\d\d-\d\d \d\d:\d\d$/, 'Hora AAAA-MM-DD HH:MM en hora de Santiago'),
 };
 const comunes = {
   persona_id: v.persona.describe('Quién lo dijo o decidió: id de nexo.cad_persona'),
   canal: v.canal.describe('Por dónde llegó: whatsapp, telefono, correo o sistema'),
+  remitente: v.remitente.optional().describe('Número del canal del que llegó el mensaje, tal como lo trae el mensaje; no lo que ' +
+    'la persona diga. Obligatorio por WhatsApp para registrar a nombre de una persona'),
   texto: v.texto.describe('Texto del mensaje o resumen fiel de lo dicho en la llamada'),
   clave: v.clave.describe('Clave de idempotencia: id del mensaje o llamada-<id>-<turno>'),
 };

@@ -54,8 +54,10 @@ export function limpiar(texto) {
   return String(texto ?? '').replace(/\+?\d[\d ]{6,}\d/g, '<número>').slice(0, 600);
 }
 
+export const rutaContactos = (entorno = process.env) => expandir(entorno.DESPACHO_CONTACTOS || RUTA_CONTACTOS);
+
 export function leerContactos(entorno = process.env) {
-  const ruta = expandir(entorno.DESPACHO_CONTACTOS || RUTA_CONTACTOS);
+  const ruta = rutaContactos(entorno);
   let datos;
   try {
     datos = JSON.parse(readFileSync(ruta, 'utf8'));

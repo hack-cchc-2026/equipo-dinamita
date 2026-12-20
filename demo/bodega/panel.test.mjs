@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { avisoNuevo, resumenSemanal } from './panel.mjs'
+import { avisoNuevo, registroNuevo, resumenSemanal, textoRegistro } from './panel.mjs'
 import { crearDirecto } from './directo.mjs'
 
 const estado = { caso: { id: 'prueba' }, propuesta: null, pendientes: [] }
@@ -79,4 +79,20 @@ test('Una solicitud de compra, un cambio del proveedor y una OC emitida son hech
   assert.equal(avisoNuevo(borrador,compra),'Orden emitida · OC-A')
   assert.equal(avisoNuevo(compra,compra),'')
   assert.match(avisoNuevo(compra, {...compra,ronda:[{oc:'A',estado:'contraoferta'}]}),/Contraoferta/)
+})
+
+test('Cada registro nuevo del agente se anuncia una vez, con su canal o su rechazo', () => {
+  const base = { caso:{id:'C'}, pendientes:[], actividad:[] }
+  const ok = { id:7, caso:'C', oc:'OC-1', aceptado:true, canal:'telefono', tipo:'aprobacion', mensaje:'Luis Vera (bodega) aprobó la propuesta v1.' }
+  const con = { ...base, actividad:[ok] }
+  assert.equal(avisoNuevo(base, con), 'OC-1 · Teléfono · Luis Vera (bodega) aprobó la propuesta v1')
+  assert.equal(avisoNuevo(con, structuredClone(con)), '')
+  assert.equal(avisoNuevo(null, con), '')
+  // Un servidor anterior no envía el registro: la primera lectura con registro no es novedad.
+  assert.equal(registroNuevo({ caso:{id:'C'}, pendientes:[] }, con), null)
+  const rechazo = { id:8, caso:'C', oc:'OC-1', aceptado:false, codigo:'sin_aprobacion_vigente', canal:null, tipo:'confirmacion', mensaje:'La v2 no tiene aprobación vigente.' }
+  assert.equal(avisoNuevo(con, { ...base, actividad:[rechazo, ok] }), 'OC-1 · No registrado · La v2 no tiene aprobación vigente')
+  assert.equal(textoRegistro({ id:9, caso:null, oc:null, aceptado:true, canal:'whatsapp', tipo:'programa', mensaje:null }), 'WhatsApp · Programa')
+  // Tras un reinicio el registro queda con menos filas pero no retrocede: no hay aviso falso.
+  assert.equal(avisoNuevo({ ...base, actividad:[rechazo, ok] }, con), '')
 })

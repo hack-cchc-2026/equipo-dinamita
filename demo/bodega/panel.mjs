@@ -17,6 +17,22 @@ const accion = a => acciones[a.accion] || frase(a.accion)
 const $ = id => document.getElementById(id)
 const poner = (id, valor) => { $(id).textContent = valor }
 
+const canales = { whatsapp: 'WhatsApp', telefono: 'Teléfono', sistema: 'Sistema' }
+
+// Una línea por cada acción que el agente dejó en el motor, también las que el motor rechazó.
+export function textoRegistro(a) {
+  const origen = a.aceptado ? canales[a.canal] || frase(a.canal) : 'No registrado'
+  const mensaje = (a.mensaje || frase(a.tipo)).replace(/\.$/, '').replaceAll('_', ' ')
+  return [a.oc || a.caso, origen, mensaje].filter(Boolean).join(' · ')
+}
+
+// Solo es novedad un registro posterior al último que ya se había leído.
+export function registroNuevo(previo, actual) {
+  const ultimo = actual.actividad?.[0]
+  if (!ultimo || !Array.isArray(previo?.actividad)) return null
+  return ultimo.id > (previo.actividad[0]?.id ?? 0) ? ultimo : null
+}
+
 export function avisoNuevo(previo, actual) {
   if (!previo || previo.caso.id !== actual.caso.id) return ''
   if (actual.compra?.codigo && actual.compra.codigo !== previo.compra?.codigo) return 'Orden emitida · ' + actual.compra.codigo
@@ -29,6 +45,8 @@ export function avisoNuevo(previo, actual) {
   if (p?.id !== previo.propuesta?.id && p?.del_agente && p.tipo === 'solicitud') {
     return 'Arteria · Propuesta registrada · ' + p.cantidad + ' planchas · v' + p.version
   }
+  const registro = registroNuevo(previo, actual)
+  if (registro) return textoRegistro(registro)
   const claves = new Set(previo.pendientes.map(a => a.accion_id))
   const nueva = actual.pendientes.find(a => !claves.has(a.accion_id))
   return nueva ? 'Nueva tarea · ' + nueva.oc + ' · ' + accion(nueva) : ''
@@ -83,6 +101,25 @@ function pintar(d) {
     tarea ? 'Sin plazo registrado' : 'Sin tarea en bandeja')
   $('vence').classList.toggle('vencida', !!tarea?.vencida)
 
+  const registros = d.actividad || []
+  const ultimo = registros[0]
+  $('ultimo').hidden = !ultimo
+  if (ultimo) {
+    poner('ultimo-texto', textoRegistro(ultimo))
+    poner('ultimo-hora', hora(ultimo.creado))
+    $('ultimo-hora').dateTime = ultimo.creado
+    $('ultimo').classList.toggle('rechazo', !ultimo.aceptado)
+  }
+  $('registro').replaceChildren(...registros.map(a => {
+    const li = document.createElement('li')
+    li.classList.toggle('rechazo', !a.aceptado)
+    const momento = document.createElement('time')
+    momento.dateTime = a.creado
+    momento.textContent = hora(a.creado)
+    li.append(momento, ' ' + textoRegistro(a))
+    return li
+  }))
+  if (!registros.length) poner('registro', 'Sin registros del agente')
   poner('cantidad', pendientes.length === 1 ? '1 acción pendiente' : pendientes.length + ' acciones pendientes')
   $('pendientes').replaceChildren(...pendientes.map(a => {
     const item = document.createElement('li')
@@ -110,7 +147,7 @@ function pintar(d) {
   }))
   if (!d.entregas.length) poner('entregas', 'Sin entregas pendientes')
   poner('evidencia', (p ? autor + ' · ' + p.id + ' · ' + turno(p.momento) + ' · ' + frase(p.capa) + '. ' : '') +
-    'La bandeja indica tareas pendientes. Las notificaciones de WhatsApp se verifican en el canal.')
+    'La bandeja indica tareas pendientes. Lo que el agente registra por WhatsApp o teléfono aparece arriba; los mensajes se verifican en el canal.')
 }
 
 const pasos = ['compra','semana','proveedor','alerta']
@@ -261,6 +298,12 @@ function iniciarPanel() {
     if (clave !== firma) {
       pintar(d)
       const avisoActual = avisoNuevo(previo, d)
+      // Reiniciar la animación de la línea del último registro cuando entra uno nuevo.
+      if (registroNuevo(previo, d)) {
+        $('ultimo').classList.remove('nuevo')
+        void $('ultimo').offsetWidth
+        $('ultimo').classList.add('nuevo')
+      }
       ocultarAviso()
       if (avisoActual) {
         poner('notificacion', avisoActual)
@@ -306,7 +349,7 @@ function iniciarPanel() {
     } finally {
       if (peticion === intento) {
         peticion = null
-        temporizador = setTimeout(actualizar, 3000)
+        temporizador = setTimeout(actualizar, 1000)
       }
     }
   }

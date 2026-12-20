@@ -62,6 +62,18 @@ h2{font-size:clamp(21px,1.8vw,29px)}
 #vence.vencida{color:#ffce98}
 #vigilancia{margin-top:16px;padding-block:16px}
 #vigilancia h2{font-size:19px;letter-spacing:-.025em}
+#ultimo{display:flex;align-items:baseline;gap:9px;min-width:0;flex:1;justify-content:flex-end;margin:0;font-size:14px;color:var(--gris)}
+#ultimo[hidden]{display:none}
+#ultimo span{flex:none;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+#ultimo b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--verde);font-weight:650}
+#ultimo.rechazo b,#registro .rechazo{color:#a8431c}
+#ultimo time{flex:none}
+#ultimo.nuevo b{animation:entra 1.6s ease-out}
+@keyframes entra{from{background:#b9f5d8;box-shadow:0 0 0 5px #b9f5d8}to{background:transparent;box-shadow:0 0 0 5px transparent}}
+@media(prefers-reduced-motion:reduce){#ultimo.nuevo b{animation:none}}
+#vigilancia #cantidad{flex:none}
+#registro{padding:0;list-style:none;display:grid;gap:5px;font-size:14px}
+#registro time{color:var(--gris)}
 #pendientes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;list-style:none;gap:13px;margin-top:14px}
 #pendientes li{border-left:3px solid #b5c8ca;padding-inline:14px;display:grid;gap:3px}
 #pendientes .actual{border-left-color:#00a37a;color:var(--verde)}
@@ -141,6 +153,7 @@ td:first-child,th:first-child{text-align:left}
   }
 }
 @media(max-width:590px){
+  #ultimo span,#ultimo time{display:none}
   nav{height:auto;min-height:54px;gap:6px;flex-wrap:wrap;padding-block:7px}
   .marca{font-size:19px;gap:4px}
   .marca svg{width:23px}

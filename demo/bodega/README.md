@@ -26,7 +26,9 @@ Usa las teclas **1 a 4**, las flechas o las pestañas para elegir qué proyectar
 
 La carga de [antecedentes ficticios](antecedentes.sql) ya se ejecutó en Nexo. Es independiente del arranque. Incluye el inventario y el historial de las diez órdenes anteriores. El pedido de cemento y su respuesta deben generarse durante la llamada. Ver [límites de integración](INTEGRACION.md).
 
-Se consulta Supabase al abrir, cada tres segundos después de cada lectura visible y al regresar a la pestaña. Un fallo oculta los datos y activa reintentos. Para recuperar la vista, usar **Actualizar** o recargar. Ctrl+C detiene el proceso. Reiniciarlo vuelve a consultar la base sin modificar su reloj ni sus casos.
+Se consulta Supabase al abrir, un segundo después de cada lectura visible y al regresar a la pestaña. Un fallo oculta los datos y activa reintentos. Para recuperar la vista, usar **Actualizar** o recargar. Ctrl+C detiene el proceso. Reiniciarlo vuelve a consultar la base sin modificar su reloj ni sus casos.
+
+Cada acción que el agente deja en el motor se lee de `cad_registro` y se muestra sola, sin recargar: un aviso de siete segundos en cualquier escena, la línea **Último registro** en la bandeja y el historial en **Ver cifras**. Indica la orden, el canal (WhatsApp o teléfono) y el resumen que escribe el motor. Un intento que el motor rechaza aparece como «No registrado», en naranjo. No se muestran las palabras de la conversación.
 
 ## Ensayo aislado del issue 1
 

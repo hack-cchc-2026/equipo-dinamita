@@ -1,5 +1,6 @@
 -- Lectura coherente del caso de cantidad del puente y de la bandeja que vigila Dani.
 -- Sin textos de conversación, destinatarios, números de teléfono ni campos privados.
+-- El registro del agente trae el resumen que deja el motor (quién, rol y qué), no las palabras de la conversación.
 with caso as (
   select c.id, c.oc, c.actividad_id, m.fase, m.estado, m.propuesta_evento,
          m.propuesta_version, m.aprobada, m.confirmada, m.viable
@@ -39,6 +40,13 @@ with caso as (
   select b.accion_id, b.caso, b.oc, b.accion, b.contacto_rol as rol, b.vence, b.vencida,
          b.propuesta_version, b.desfase
   from nexo.cad_bandeja b
+), actividad as (
+  select r.id, r.caso, cs.oc, r.aceptado, r.codigo, replace(r.funcion, 'cad_registrar_', '') as tipo,
+         r.resultado->>'mensaje' as mensaje, e.canal, r.creado
+  from nexo.cad_registro r
+  left join nexo.cad_caso cs on cs.id = r.caso
+  left join nexo.cad_evento e on e.id = r.resultado->>'evento'
+  order by r.id desc limit 6
 ), obra as (
   select o.nombre, o.comuna, r.ahora, r.zona_horaria as zona
   from nexo.cad_obra o join nexo.cad_reloj r on r.obra_id = o.id limit 1
@@ -108,5 +116,6 @@ select statement_timestamp() as lectura, row_to_json(o) as obra, row_to_json(c) 
        (select sum(utiles)::int from materiales) as utiles,
        coalesce((select json_agg(t order by llegada, tramo) from entregas t),'[]') as entregas,
        (select row_to_json(q) from propuesta q) as propuesta,
+       coalesce((select json_agg(a order by id desc) from actividad a),'[]') as actividad,
        coalesce((select json_agg(b order by vence nulls last, accion_id) from pendientes b),'[]') as pendientes
 from caso c cross join obra o

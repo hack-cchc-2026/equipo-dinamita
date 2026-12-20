@@ -226,7 +226,7 @@
         </section>
       </div>
       <section id="vigilancia">
-        <div class="entre"><h2>Bandeja proactiva</h2><span id="cantidad"></span></div>
+        <div class="entre"><h2>Bandeja proactiva</h2><p id="ultimo" hidden><span>Último registro</span><b id="ultimo-texto"></b><time id="ultimo-hora"></time></p><span id="cantidad"></span></div>
         <ul id="pendientes"></ul>
       </section>
       </div>
@@ -243,10 +243,13 @@
       <table><thead><tr><th>Material</th><th>Físico</th><th>Útil</th><th>A tiempo</th><th>Faltan</th></tr></thead><tbody id="materiales"></tbody></table>
       <h3>Entregas vigentes</h3>
       <ul id="entregas"></ul>
+      <h3>Registro del agente</h3>
+      <ul id="registro"></ul>
       <h3>Fuentes de Supabase</h3>
       <p>Programa y cobertura · <code>cad_faltante</code></p>
       <p>Inventario y entregas · <code>cad_stock_estado</code>, <code>cad_entrega_vigente</code></p>
       <p>Propuesta y responsables · <code>cad_caso_motor</code>, <code>cad_evento</code>, <code>cad_evento_linea</code>, <code>cad_bandeja</code></p>
+      <p>Registro del agente · <code>cad_registro</code></p>
       <p id="evidencia"></p>
     </dialog>
   </main>

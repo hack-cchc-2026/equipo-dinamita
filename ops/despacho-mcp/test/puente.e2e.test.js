@@ -65,7 +65,10 @@ async function cuadrar(vista, c) {
   const [p] = await vista(`select sum(pendiente)::int pend from nexo.cad_entrega_vigente where oc = 'OC-1795'`);
   assert.equal(c.necesarias, f.req);
   assert.equal(c.cobertura.faltan, f.falt);
-  assert.equal(c.cobertura.a_tiempo, f.at);
+  // La pantalla acota «a tiempo» a lo que le falta al frente, para que las tres
+  // partes de la barra sumen las necesarias (bodega.js).
+  assert.ok(c.cobertura.a_tiempo <= f.at);
+  assert.equal(c.cobertura.utiles + c.cobertura.a_tiempo + c.cobertura.faltan, c.necesarias);
   assert.equal(Date.parse(c.inicio), f.uso.getTime());
   assert.equal(c.aceptadas, s.fis);
   assert.equal(c.reservadas_otro_frente + c.reservadas_este_frente, s.res);

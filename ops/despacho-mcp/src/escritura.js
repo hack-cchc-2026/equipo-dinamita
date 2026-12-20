@@ -57,12 +57,17 @@ export const ESCRITURAS = [
     entrada: {
       caso, ...comunes,
       lineas: z.array(z.object({
-        sku: z.string().regex(/^[A-Z]{2,4}-[A-Z0-9]{2,8}$/).optional(),
-        entrega_id: z.string().regex(/^E-[A-Z0-9-]{2,20}$/).optional(),
-        cantidad: z.number().int().min(1).max(100000),
-        llegada: v.hora,
-      }).strict().refine((l) => Boolean(l.sku) !== Boolean(l.entrega_id), 'Indica sku o entrega_id, no ambos'))
-        .min(1).max(10).optional().describe('Lo que ofrece el proveedor: [{sku, cantidad, llegada}]'),
+        sku: z.string().regex(/^[A-Z]{2,4}-[A-Z0-9]{2,8}$/).optional()
+          .describe('Código del material, por ejemplo YC-ST15. En planchas va este y no entrega_id'),
+        entrega_id: z.string().regex(/^E-[A-Z0-9-]{2,20}$/).optional()
+          .describe('Solo sin sku: id de la entrega (E-…)'),
+        cantidad: z.number().int().min(1).max(100000).describe('Cantidad que dijo el proveedor'),
+        llegada: v.hora.describe('Llegada ofrecida, AAAA-MM-DD HH:MM en hora de Santiago'),
+      }).strict().refine((l) => Boolean(l.sku) !== Boolean(l.entrega_id),
+        'Cada línea lleva sku o entrega_id, uno solo: en planchas pasa solo sku'))
+        .min(1).max(10).optional().describe('Lo que ofrece el proveedor, una línea por material: [{sku, cantidad, llegada}]. ' +
+          'Cada línea lleva sku o entrega_id, nunca los dos, aunque la bandeja traiga ambos. Un mismo material no se repite: ' +
+          'la línea es lo que llega en la fecha que cambia, no el resto que llega después'),
       recargo_clp: z.number().int().min(0).max(100000000).optional().describe('Recargo informado por el proveedor, en pesos'),
     },
     sql: 'select nexo.cad_registrar_contraoferta(p_caso => $1, p_persona_id => $2, p_canal => $3, p_texto => $4, p_clave => $5, ' +

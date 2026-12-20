@@ -8,7 +8,8 @@ La prueba usa la [OC-1847 ficticia](../../docs/evidencia/cristobal-02-despacho.m
 
 | Versión | Texto de ElevenLabs | Voz e identificador | Estado |
 | --- | --- | --- | --- |
-| v002 | [Prompt](v002/system-prompt.txt) · [Saludo](v002/first-message.txt) | Lina - Colombian Warm & Confident · `yfUfwZTRubVrsUZWqzwp` | Borrador cotejado con Main. Turnos cortos y sin doble confirmación. |
+| v002 | [Prompt](v002/system-prompt.txt) · [Saludo](v002/first-message.txt) | Valentina - Paisa · `JcWDFG8DiES2OzGhZJUJ` | Borrador actual de Main. Solo cambió la voz. |
+| v002 | [Prompt](v002/system-prompt.txt) · [Saludo](v002/first-message.txt) | Lina - Colombian Warm & Confident · `yfUfwZTRubVrsUZWqzwp` | Voz anterior del mismo guion. Turnos cortos y sin doble confirmación. |
 | v001 | [Prompt](v001/system-prompt.txt) · [Saludo](v001/first-message.txt) | Katty - Warm, Natural · `rydssQ600JSAmdsCmuQu` | Borrador anterior, archivado antes del cambio de voz. |
 
 ## Mantener los textos sincronizados

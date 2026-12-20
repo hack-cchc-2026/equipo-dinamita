@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Despacho · Flujo de la demo</title>
+<style>
+  @page { size: A4 landscape; margin: 11mm 12mm 10mm; }
+  :root {
+    --tinta: #10343a; --gris: #50696c; --linea: #d5e2e0; --verde: #006b57; --fondo: #063a36;
+    --menta: #dff6ea; --menta2: #b9ecd4; --naranjo: #a8431c; --durazno: #fdebdd; --papel: #f6f9f8;
+  }
+  * { box-sizing: border-box; }
+  html { font: 9.4pt/1.36 -apple-system, "Helvetica Neue", "Segoe UI", system-ui, sans-serif; color: var(--tinta); font-variant-numeric: tabular-nums; }
+  body { margin: 0; }
+  .pagina { break-after: page; height: 188mm; display: flex; flex-direction: column; }
+  .pagina:last-child { break-after: auto; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.4pt solid var(--tinta); padding-bottom: 5pt; margin-bottom: 8pt; }
+  header h1 { font-size: 19pt; letter-spacing: -.03em; margin: 0; line-height: 1.05; }
+  header p { margin: 0; color: var(--gris); font-size: 8.6pt; text-align: right; }
+  h2 { font-size: 11.5pt; letter-spacing: -.02em; margin: 0 0 4pt; }
+  p { margin: 0 0 5pt; }
+  .entrada { font-size: 10.4pt; max-width: 235mm; margin-bottom: 8pt; }
+  .pie { margin-top: auto; padding-top: 5pt; border-top: .6pt solid var(--linea); display: flex; justify-content: space-between; color: var(--gris); font-size: 7.6pt; }
+  b, strong { font-weight: 650; }
+  q { quotes: "«" "»"; }
+
+  /* Carriles */
+  .carriles { display: grid; grid-template-columns: 20mm repeat(7, 1fr); gap: 3pt; flex: 1; grid-template-rows: auto repeat(4, 1fr); min-height: 0; }
+  .carriles > div { border-radius: 6pt; padding: 5pt 6pt; font-size: 8.3pt; line-height: 1.32; min-width: 0; }
+  .paso { background: var(--fondo); color: #fff; display: flex; flex-direction: column; gap: 2pt; position: relative; }
+  .paso small { color: #9bffca; font-size: 7.4pt; letter-spacing: .04em; }
+  .paso strong { font-size: 10pt; letter-spacing: -.02em; line-height: 1.15; }
+  .paso:not(:last-child)::after { content: "›"; position: absolute; right: -6.5pt; top: 50%; transform: translateY(-54%); color: var(--verde); font-size: 15pt; font-weight: 700; z-index: 1; }
+  .carril { background: none; color: var(--gris); font-size: 7.6pt; text-transform: uppercase; letter-spacing: .07em; font-weight: 650; display: flex; align-items: center; padding-left: 0 !important; }
+  .vacio-esquina { background: none; }
+  .persona { background: var(--papel); border: .6pt solid var(--linea); }
+  .dani { background: var(--menta); border: .6pt solid var(--menta2); }
+  .base { background: #fff; border: .6pt solid var(--linea); }
+  .panel { background: #eef4f3; border: .6pt solid var(--linea); }
+  .freno { background: var(--durazno) !important; border-color: #f3c9a8 !important; }
+  .nada { background: none !important; border: .6pt dashed var(--linea) !important; }
+  .canal { display: inline-block; font-size: 6.9pt; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 0 4pt; border-radius: 3pt; background: var(--verde); color: #fff; margin-bottom: 2pt; }
+  .canal.tel { background: #1d4f91; }
+  .canal.sis { background: #5d6f72; }
+  .canal.no { background: var(--naranjo); }
+  .tecla { display: inline-block; border: .7pt solid var(--tinta); border-radius: 3pt; padding: 0 3.4pt; font-size: 7.4pt; font-weight: 700; margin-right: 2pt; }
+
+  .leyenda { display: flex; gap: 12pt; flex-wrap: wrap; margin-top: 7pt; font-size: 8.3pt; }
+  .leyenda span { display: flex; gap: 5pt; align-items: baseline; }
+  .leyenda b { color: var(--verde); }
+
+  /* Guion */
+  table { border-collapse: collapse; width: 100%; font-size: 8.5pt; }
+  th { text-align: left; font-size: 7.4pt; text-transform: uppercase; letter-spacing: .07em; color: var(--gris); padding: 0 6pt 4pt 0; border-bottom: 1pt solid var(--tinta); }
+  td { vertical-align: top; padding: 4.6pt 7pt 4.6pt 0; border-bottom: .6pt solid var(--linea); }
+  td:first-child { white-space: nowrap; font-weight: 650; }
+  td:last-child, th:last-child { padding-right: 0; }
+  tr.freno-fila td { background: var(--durazno); }
+  tr.freno-fila td:first-child { padding-left: 4pt; }
+  .logro { color: var(--verde); font-weight: 650; }
+
+  /* Preparación */
+  .tres { display: grid; grid-template-columns: .92fr 1.5fr .95fr; gap: 12pt; flex: 1; min-height: 0; }
+  .caja { border: .6pt solid var(--linea); border-radius: 7pt; padding: 8pt 9pt; background: #fff; }
+  .caja.suave { background: var(--papel); }
+  ul { margin: 0; padding-left: 11pt; }
+  li { margin-bottom: 3.4pt; }
+  code { font: 7.5pt/1.35 ui-monospace, "SF Mono", Menlo, monospace; background: #eef4f3; padding: .5pt 2.5pt; border-radius: 2pt; }
+  pre { font: 7.1pt/1.42 ui-monospace, "SF Mono", Menlo, monospace; background: var(--fondo); color: #e6fff3; padding: 6pt 7pt; border-radius: 5pt; margin: 3pt 0 7pt; white-space: pre; overflow: hidden; }
+  pre i { color: #8fd9b6; font-style: normal; }
+  .estado { display: grid; grid-template-columns: auto 1fr; gap: 3pt 7pt; font-size: 8.4pt; }
+  .estado span { font-size: 6.9pt; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 0 4pt; border-radius: 3pt; align-self: start; margin-top: 1.4pt; white-space: nowrap; }
+  .si { background: var(--menta2); color: #00443a; }
+  .medio { background: #e3e9f6; color: #1d4f91; }
+  .falta { background: var(--durazno); color: var(--naranjo); }
+  h3 { font-size: 8.6pt; margin: 7pt 0 3pt; text-transform: uppercase; letter-spacing: .06em; color: var(--gris); }
+  h3:first-of-type { margin-top: 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1 · Flujo ============ -->
+<section class="pagina">
+  <header>
+    <h1>Despacho · Flujo de la demo</h1>
+    <p>Hack CChC 2026 · Track 3 · Equipo Dinamita<br>Un caso, siete pasos, cinco minutos</p>
+  </header>
+  <p class="entrada">La obra adelantó la tabiquería del piso 4 y el camión de planchas sigue agendado para después. Nadie pidió nada. La demo muestra cómo <b>Dani</b> lo detecta, escribe primero, negocia con el proveedor por WhatsApp y por teléfono, y deja cada decisión guardada. El panel proyectado cambia solo con cada paso.</p>
+
+  <div class="carriles">
+    <div class="vacio-esquina"></div>
+    <div class="paso"><small>1 · 0:00</small><strong>El programa se movió</strong></div>
+    <div class="paso"><small>2 · 0:35</small><strong>Dani escribe primero</strong></div>
+    <div class="paso"><small>3 · 1:05</small><strong>OK por nota de voz</strong></div>
+    <div class="paso"><small>4 · 1:35</small><strong>El proveedor ofrece menos</strong></div>
+    <div class="paso"><small>5 · 2:15</small><strong>El freno</strong></div>
+    <div class="paso"><small>6 · 2:40</small><strong>Llamada con contexto</strong></div>
+    <div class="paso"><small>7 · 3:40</small><strong>Compromiso guardado</strong></div>
+
+    <div class="carril">Personas</div>
+    <div class="persona">El narrador muestra el cambio: el piso 4 parte el lunes 20, no el 28.</div>
+    <div class="persona nada"></div>
+    <div class="persona"><b>Bodega</b> responde con un audio: <q>Dale, OK</q>.</div>
+    <div class="persona"><b>Proveedor</b>, desde otro teléfono: <q>Soy Andrea Rojas, del proveedor. Puedo 130 ST y 48 RH el viernes a las 8:30. El resto, después</q>.</div>
+    <div class="persona"><b>Proveedor</b>: <q>Listo, entonces lo despacho</q>.</div>
+    <div class="persona"><b>Bodega</b> contesta la llamada y dice <q>OK</q> al nuevo acuerdo.</div>
+    <div class="persona"><b>Bodega</b> pregunta por WhatsApp <q>¿en qué quedó lo del piso 4?</q>. <b>Proveedor</b> confirma.</div>
+
+    <div class="carril">Dani</div>
+    <div class="dani nada"></div>
+    <div class="dani"><span class="canal">WhatsApp</span><br>Pide el OK con cifras de la base: 244 ST y 92 RH para el viernes 17 a las 8:30, sin recargo.</div>
+    <div class="dani"><span class="canal">WhatsApp</span><br>Transcribe el audio, reconoce un OK claro y lo anota.</div>
+    <div class="dani"><span class="canal">WhatsApp</span><br>Anota la contraoferta, una línea por material. <q>El resto</q> no es un compromiso y se lo dice.</div>
+    <div class="dani freno"><span class="canal no">WhatsApp</span><br>No lo da por confirmado: bodega aún no aprueba la versión nueva. Lo explica.</div>
+    <div class="dani"><span class="canal tel">Teléfono</span><br>Llama a bodega sabiendo el caso, las cifras y lo último que pasó. Al cortar, la llamada pasa al chat.</div>
+    <div class="dani"><span class="canal">WhatsApp</span><br>Responde con lo acordado en la llamada. Anota la confirmación del proveedor.</div>
+
+    <div class="carril">Motor y base</div>
+    <div class="base"><span class="canal sis">Motor</span><br>Cruza programa y abastecimiento: se necesitan 358, hay 22 útiles, faltan 336.</div>
+    <div class="base">Propuesta v1 guardada a nombre de Dani.</div>
+    <div class="base">Aprobación de bodega a la v1.</div>
+    <div class="base">Contraoferta v2. La aprobación de la v1 caduca sola.</div>
+    <div class="base freno">Intento rechazado: <q>sin aprobación vigente</q>. Nada cambia.</div>
+    <div class="base">Aprobación de la v2, con canal teléfono.</div>
+    <div class="base">Confirmación del proveedor. El caso pasa a recepción.</div>
+
+    <div class="carril">Panel</div>
+    <div class="panel"><span class="tecla">4</span>Alerta: <b>0 → 336</b> planchas faltantes y la bandeja con tres casos.</div>
+    <div class="panel">Aviso: <q>OC-1795 · WhatsApp · Dani registró la propuesta v1</q>.</div>
+    <div class="panel">Aviso de la aprobación. La tarea pasa a <b>Proveedor · Confirmar entrega</b>.</div>
+    <div class="panel"><b>Versión 2 · Contraoferta</b>. La tarea vuelve a bodega.</div>
+    <div class="panel freno">Aviso en naranjo: <b>No registrado</b>, con el motivo.</div>
+    <div class="panel">Aviso <q>OC-1795 · Teléfono · Luis Vera (bodega) aprobó…</q>.</div>
+    <div class="panel"><b>Confirmadas</b> y <b>Bodega · Verificar recepción</b>. <span class="tecla">Ver cifras</span> lista todo.</div>
+  </div>
+
+  <div class="leyenda">
+    <span><b>Detecta</b> paso 1</span>
+    <span><b>Dispara acciones</b> paso 2</span>
+    <span><b>Entiende voz y fotos</b> paso 3</span>
+    <span><b>Interpreta al proveedor</b> pasos 4 y 5</span>
+    <span><b>Comparte contexto entre llamada y WhatsApp</b> pasos 6 y 7</span>
+    <span><b>Persiste aprobaciones y compromisos</b> pasos 3 a 7</span>
+  </div>
+  <div class="pie"><span>Datos ficticios: Edificio Mirador Los Aromos, OC-1795. Reloj de obra: miércoles 15 de diciembre de 2027, 09:00.</span><span>1 / 3</span></div>
+</section>
+
+<!-- ============ 2 · Guion ============ -->
+<section class="pagina">
+  <header>
+    <h1>Guion por tiempos</h1>
+    <p>Tres voces: narrador, bodega (teléfono 1) y proveedor (teléfono 2)<br>Un operador en el computador</p>
+  </header>
+  <table>
+    <thead><tr><th style="width:17mm">Tiempo</th><th style="width:66mm">Narrador</th><th style="width:70mm">Teléfonos y operador</th><th style="width:58mm">Panel proyectado</th><th>Qué demuestra</th></tr></thead>
+    <tbody>
+      <tr><td>0:00<br>1</td>
+        <td><q>Las planchas del piso 4 ya están compradas. Ayer adelantaron la tabiquería ocho días y el camión sigue con la fecha antigua. ¿Quién se da cuenta?</q></td>
+        <td>Nadie toca nada. El panel ya está abierto.</td>
+        <td>Escena <span class="tecla">2</span> un momento (diez proveedores, dos sin respuesta) y luego <span class="tecla">4</span>: Antes 0, Ahora 336.</td>
+        <td class="logro">El cruce de programa y abastecimiento lo hace el sistema, no una persona.</td></tr>
+      <tr><td>0:35<br>2</td>
+        <td><q>Nadie le preguntó nada a Dani. Ella escribe primero a quien tiene que decidir.</q></td>
+        <td>Operador lanza el aviso proactivo. En el teléfono 1 llega el WhatsApp de Dani pidiendo el OK.</td>
+        <td>Aviso con la propuesta v1 y línea <b>Último registro</b>.</td>
+        <td class="logro">Acción proactiva desde la bandeja.</td></tr>
+      <tr><td>1:05<br>3</td>
+        <td><q>Luis está en bodega, con guantes. Contesta como contesta siempre: con un audio.</q></td>
+        <td>Bodega manda nota de voz: <q>Dale, OK</q>. Dani responde que quedó anotado.</td>
+        <td>Aviso de la aprobación. Tarea: <b>Proveedor · Confirmar entrega</b>.</td>
+        <td class="logro">Entiende audios. La aprobación queda guardada, no en un chat.</td></tr>
+      <tr><td>1:35<br>4</td>
+        <td><q>El proveedor casi nunca dice que sí a todo. Miren qué pasa cuando ofrece menos.</q></td>
+        <td>Proveedor escribe desde el teléfono 2, diciendo quién es: 130 ST y 48 RH el viernes 8:30, el resto después.</td>
+        <td><b>Versión 2 · Contraoferta</b>. La tarea vuelve a <b>Bodega · Aprobar</b>.</td>
+        <td class="logro">Interpreta la respuesta: cantidades y fecha por material. El OK anterior caduca.</td></tr>
+      <tr class="freno-fila"><td>2:15<br>5</td>
+        <td><q>Y aquí está lo que más nos importa. El proveedor quiere despachar ya.</q></td>
+        <td>Proveedor: <q>Listo, entonces lo despacho</q>. Dani le explica que falta el OK de bodega.</td>
+        <td>Aviso naranjo: <b>No registrado</b> · sin aprobación vigente.</td>
+        <td class="logro">Nada se da por confirmado sin la aprobación de quien corresponde.</td></tr>
+      <tr><td>2:40<br>6</td>
+        <td><q>El plazo vence mañana a las doce y Luis no ha visto el WhatsApp. Dani lo llama.</q> Mientras suena: <q>Es la misma Dani, con el mismo caso.</q></td>
+        <td>Operador lanza la llamada. Suena el teléfono 1 en altavoz. Dani pide el OK al nuevo acuerdo, bodega dice <q>OK</q>. Operador cierra la llamada hacia WhatsApp.</td>
+        <td>Aviso <q>OC-1795 · Teléfono · Luis Vera (bodega) aprobó la propuesta v2</q>.</td>
+        <td class="logro">La llamada conoce el caso y su resultado llega a la base y al chat.</td></tr>
+      <tr><td>3:40<br>7</td>
+        <td><q>¿Y el WhatsApp se enteró de la llamada? Preguntémosle.</q></td>
+        <td>Bodega escribe <q>¿en qué quedó lo del piso 4?</q>. Dani responde con lo aprobado por teléfono. Proveedor confirma la entrega.</td>
+        <td><b>Confirmadas</b>. Tarea: <b>Bodega · Verificar recepción</b>. Señalar el faltante que queda en <b>Ahora</b>.</td>
+        <td class="logro">Contexto compartido entre canales y compromiso persistido.</td></tr>
+      <tr><td>4:20<br>Cierre</td>
+        <td><q>Todo lo que vieron quedó escrito: quién, por dónde y qué. Y lo que el sistema se negó a anotar, también.</q> Pregunta final: <q>¿cuánto demora hoy un jefe de bodega en lograr esto por teléfono?</q></td>
+        <td>Nadie toca los teléfonos.</td>
+        <td><span class="tecla">Ver cifras</span>: Registro del agente, con hora, orden, canal y resumen.</td>
+        <td class="logro">Trazabilidad completa del caso.</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:7pt;color:var(--gris)"><b style="color:var(--tinta)">Si sobra tiempo o preguntan por otro tipo de problema:</b> el caso de paneles OC-1847. Dani ya propone cambiar la pieza B1 Rev. B por la A10 Rev. B. Bodega puede mandar la foto de una guía o de una etiqueta y Dani la compara con la base. Si la planta rechaza el cambio, el caso escala a terreno.</p>
+  <div class="pie"><span>Cada respuesta de Dani por WhatsApp tarda entre 15 y 30 segundos: el narrador habla mientras tanto. La llamada real de prueba duró 52 segundos.</span><span>2 / 3</span></div>
+</section>
+
+<!-- ============ 3 · Preparación ============ -->
+<section class="pagina">
+  <header>
+    <h1>Preparación, respaldo y estado</h1>
+    <p>Para quien opera el computador<br>Estado al 20 de diciembre de 2026</p>
+  </header>
+  <div class="tres">
+    <div class="caja">
+      <h3>Antes de salir</h3>
+      <ul>
+        <li><b>Dos teléfonos</b> con WhatsApp y permiso para escribirle a Dani. El 1 es bodega (Luis Vera) y recibe la llamada. El 2 es el proveedor (Andrea Rojas).</li>
+        <li>El teléfono 1 debe estar en el archivo privado de contactos como <code>BOD-01</code>. El proveedor se presenta por su nombre en el primer mensaje.</li>
+        <li><b>Volver al paso 1</b> y borrar el estado de avisos, o Dani no repite un aviso ya enviado.</li>
+        <li>Limpiar en la VM las conversaciones anteriores de los dos números, para que Dani parta sin memoria del ensayo.</li>
+        <li>Panel abierto en la escena 4, con <b>Supabase · En línea</b>. Pantalla completa.</li>
+        <li>Teléfonos en altavoz, sin notificaciones personales a la vista.</li>
+        <li>Instalar la clave de ElevenLabs en el computador, o pedir la llamada y su cierre desde la sesión de Claude.</li>
+        <li>Un ensayo completo y una grabación de pantalla de respaldo.</li>
+      </ul>
+      <h3>Nunca en la base compartida</h3>
+      <ul><li><code>reiniciar.sql</code> borra también el seguimiento semanal de Clau. Usar siempre <code>volver_al_paso1.sql</code>.</li></ul>
+    </div>
+
+    <div class="caja suave">
+      <h3>Comandos del operador</h3>
+      <pre><i># Panel (desde la raíz del repo)</i>
+PGSSLROOTCERT=$HOME/.config/nexo-handoff/prod-ca-2021.crt \
+  node --env-file=.env demo/bodega/directo.mjs
+<i># → http://127.0.0.1:4173/#alerta</i></pre>
+      <pre><i># Volver al paso 1 (carpeta privada del handoff)</i>
+nexo.py aplicar ops/despacho-mcp/demo/volver_al_paso1.sql
+rm ~/.local/state/dani-despacho/avisos.json</pre>
+      <pre><i># Paso 2 · Dani escribe primero (ops/despacho-mcp)</i>
+npm run despachador -- --caso CANT-P4   <i># en seco, no envía</i>
+npm run despachador -- --enviar --caso CANT-P4 --max 1</pre>
+      <pre><i># Paso 6 · Llamada con contexto (ops/llamadas)</i>
+node llamar.mjs --caso CANT-P4 --persona BOD-01 +569XXXXXXXX
+node cerrar.mjs &lt;conversation_id&gt; --caso CANT-P4 --persona BOD-01</pre>
+      <h3>Si algo falla</h3>
+      <ul>
+        <li><b>Dani no responde por WhatsApp:</b> seguir narrando sobre el panel. El operador puede entregar el mismo mensaje a Dani desde el computador y el panel cambia igual.</li>
+        <li><b>La llamada no entra:</b> saltar al paso 7 y decir que el OK se pidió por WhatsApp.</li>
+        <li><b>El panel dice Sin conexión:</b> botón Actualizar. Reintenta solo.</li>
+        <li><b>Todo falla:</b> la grabación. Decir qué parte es grabada.</li>
+      </ul>
+    </div>
+
+    <div class="caja">
+      <h3>Qué está probado</h3>
+      <div class="estado">
+        <span class="si">Teléfono real</span><div>Llamada de Dani con el contexto del caso, OK por voz y aprobación guardada con canal teléfono.</div>
+        <span class="si">Teléfono real</span><div>Aviso proactivo de Dani por WhatsApp, con la propuesta guardada en la base.</div>
+        <span class="si">Base real</span><div>El panel lee y muestra el registro del agente.</div>
+        <span class="medio">VM, sin enviar</span><div>Contraoferta del proveedor, freno a la confirmación prematura, confirmación, aviso de camión y el caso de paneles con escalamiento.</div>
+        <span class="medio">Simulado</span><div>Reacción del panel en vivo: aviso, cambio de estado y rechazo en naranjo.</div>
+        <span class="falta">Por ensayar</span><div>Nota de voz y foto desde un teléfono con el guion actual.</div>
+        <span class="falta">Por ensayar</span><div>El segundo teléfono como proveedor.</div>
+        <span class="falta">Por ensayar</span><div>El recorrido completo de corrido, con el panel abierto.</div>
+      </div>
+      <h3>Lo que no hay que prometer</h3>
+      <ul>
+        <li>Los datos son ficticios. No hay una obra real conectada.</li>
+        <li>El ahorro de horas y de costo está por medir.</li>
+        <li>En paneles, una contraoferta queda como texto, sin fecha comprometida.</li>
+        <li>El panel muestra lo que quedó en la base. No acredita que un mensaje llegó.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pie"><span>Fuentes: demo/bodega/README.md · ops/despacho-mcp/README.md · ops/llamadas/README.md · agents/dani/README.md</span><span>3 / 3</span></div>
+</section>
+</body>
+</html>

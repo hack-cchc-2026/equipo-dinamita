@@ -1,22 +1,22 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { avisoNuevo } from './panel.mjs'
+import { avisoNuevo, resumenSemanal } from './panel.mjs'
 import { crearDirecto } from './directo.mjs'
 
 const estado = { caso: { id: 'prueba' }, propuesta: null, pendientes: [] }
-const solicitud = { id: 'a', tipo: 'solicitud', cantidad: 5, version: 1, de_dani: true }
+const solicitud = { id: 'a', tipo: 'solicitud', cantidad: 5, version: 1, del_agente: true }
 
-test('Una propuesta previa o una recarga no dispara el aviso de Dani', () => {
+test('Una propuesta previa o una recarga no dispara el aviso de Arteria', () => {
   const actual = { ...estado, propuesta: solicitud }
   assert.equal(avisoNuevo(null, actual), '')
   assert.equal(avisoNuevo(actual, structuredClone(actual)), '')
-  assert.match(avisoNuevo(estado, actual), /Dani.*5 planchas.*v1/)
+  assert.match(avisoNuevo(estado, actual), /Arteria.*5 planchas.*v1/)
   assert.equal(avisoNuevo(actual, { ...actual, caso:{id:'otro'} }), '')
 })
 
-test('La bandeja identifica tareas nuevas sin atribuir decisiones ajenas a Dani', () => {
-  for (const cambio of [{ de_dani: false }, {tipo:'contraoferta'}]) {
+test('La bandeja identifica tareas nuevas sin atribuir decisiones ajenas a Arteria', () => {
+  for (const cambio of [{ del_agente: false }, {tipo:'contraoferta'}]) {
     const actual = { ...estado, propuesta: { ...solicitud, ...cambio } }
     assert.equal(avisoNuevo(estado, actual), '')
   }
@@ -52,4 +52,31 @@ test('El servidor de presentación solo acepta lecturas y nunca sirve recursos d
   const fallo = await fetch(api)
   assert.equal(fallo.status, 503)
   assert.equal(await fallo.text(), '')
+})
+
+test('La ronda ordena contactos por criticidad y holgura y mantiene las respuestas separadas', () => {
+  const filas = [
+    { oc:'B', estado:'pendiente', holgura:4 },
+    { oc:'A', estado:'pendiente', holgura:0 },
+    { oc:'C', estado:'confirmada', holgura:0 },
+    { oc:'D', estado:'reagendada', holgura:2 },
+    { oc:'E', estado:'contraoferta', holgura:0 }
+  ]
+  const { pendientes, cuentas } = resumenSemanal(filas)
+  assert.deepEqual(pendientes.map(f=>f.oc),['A','B'])
+  assert.equal(cuentas.get('confirmada'),1)
+  assert.equal(cuentas.get('reagendada'),1)
+  assert.equal(cuentas.get('pendiente'),2)
+  assert.equal(cuentas.get('contraoferta'),1)
+  assert.equal(resumenSemanal([]).pendientes.length,0)
+})
+
+test('Una solicitud de compra, un cambio del proveedor y una OC emitida son hechos distintos', () => {
+  const inicial = { ...estado, ronda: [{ oc:'A',estado:'pendiente' }] }
+  const borrador = { ...inicial, borrador:{id:1,estado:'propuesta'} }
+  const compra = { ...borrador, compra:{codigo:'OC-A'} }
+  assert.equal(avisoNuevo(inicial,borrador),'Cemento · Propuesta')
+  assert.equal(avisoNuevo(borrador,compra),'Orden emitida · OC-A')
+  assert.equal(avisoNuevo(compra,compra),'')
+  assert.match(avisoNuevo(compra, {...compra,ronda:[{oc:'A',estado:'contraoferta'}]}),/Contraoferta/)
 })

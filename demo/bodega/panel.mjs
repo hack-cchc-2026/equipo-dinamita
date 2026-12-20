@@ -19,9 +19,15 @@ const poner = (id, valor) => { $(id).textContent = valor }
 
 export function avisoNuevo(previo, actual) {
   if (!previo || previo.caso.id !== actual.caso.id) return ''
+  if (actual.compra?.codigo && actual.compra.codigo !== previo.compra?.codigo) return 'Orden emitida · ' + actual.compra.codigo
+  if (actual.borrador && (actual.borrador.id !== previo.borrador?.id || actual.borrador.estado !== previo.borrador?.estado)) {
+    return 'Cemento · ' + frase(actual.borrador.estado)
+  }
+  const cambio = actual.ronda?.find(f => previo.ronda?.some(a => a.oc === f.oc && a.estado !== f.estado))
+  if (cambio) return cambio.oc + ' · ' + frase(cambio.estado)
   const p = actual.propuesta
-  if (p?.id !== previo.propuesta?.id && p?.de_dani && p.tipo === 'solicitud') {
-    return 'Dani · Propuesta registrada · ' + p.cantidad + ' planchas · v' + p.version
+  if (p?.id !== previo.propuesta?.id && p?.del_agente && p.tipo === 'solicitud') {
+    return 'Arteria · Propuesta registrada · ' + p.cantidad + ' planchas · v' + p.version
   }
   const claves = new Set(previo.pendientes.map(a => a.accion_id))
   const nueva = actual.pendientes.find(a => !claves.has(a.accion_id))
@@ -38,9 +44,10 @@ function pintar(d) {
   const dia = iso => fecha(iso, { day: 'numeric', month: 'short' })
   const hora = iso => fecha(iso, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
   const turno = iso => dia(iso) + ' · ' + hora(iso)
+  pintarPresentacion(d, dia, turno)
   poner('obra', [obra.nombre, obra.comuna, caso.oc].join(' · '))
   poner('actividad', actual.actividad)
-  poner('caso', caso.id + ' · Programa rev. ' + actual.revision)
+  cambiarEscena()
   poner('reloj', dia(obra.ahora) + ' ' + fecha(obra.ahora, {year: 'numeric'}) + ' · ' + hora(obra.ahora))
   poner('dato0', turno(actual.inicio))
   poner('nota0', actual.requerido + ' necesarias')
@@ -60,7 +67,7 @@ function pintar(d) {
 
   const tarea = pendientes.find(a => a.caso === caso.id)
   poner('version', p ? 'Versión ' + p.version : 'Sin propuesta')
-  const autor = p?.de_dani ? 'Propuesta de Dani' : p?.tipo === 'contraoferta' ? 'Contraoferta' : 'Propuesta registrada'
+  const autor = p?.del_agente ? 'Propuesta de Arteria' : p?.tipo === 'contraoferta' ? 'Contraoferta' : 'Propuesta registrada'
   poner('autor', p ? autor + (p.capa === 'escenario' ? ' · Escenario' : '') : 'Estado del caso')
   const adelanto = p && entrega && Date.parse(p.ultima) < Date.parse(entrega.llegada)
   const verbo = caso.confirmada ? 'Confirmadas' : adelanto ? 'Adelantar' : 'Entrega de'
@@ -106,6 +113,138 @@ function pintar(d) {
     'La bandeja indica tareas pendientes. Las notificaciones de WhatsApp se verifican en el canal.')
 }
 
+const pasos = ['compra','semana','proveedor','alerta']
+const escenaActual = () => pasos.find(p => '#' + p === location.hash) || 'compra'
+const estados = {confirmada:'Confirmada',reagendada:'Reagendada',pendiente:'Sin respuesta',
+  contraoferta:'Contraoferta',rechazo:'Rechazada',sin_consulta:'Por consultar',confirmacion:'Confirmación'}
+const urgente = r => r.critica || r.holgura === 0
+const empresa = r => r.proveedor.replace(/ \(ficticia\)$/,'')
+const margen = r => r.holgura === null ? 'Holgura sin informar' : r.holgura + ' días hábiles de holgura'
+const etapas = {compra:'Inventario y órdenes',semana:'Plan de obra · Gantt',proveedor:'Seguimiento de despacho',alerta:'Detección anticipada'}
+function cambiarEscena() {
+  const activa = escenaActual()
+  for (const b of document.querySelectorAll('[data-paso]')) {
+    const visible = b.dataset.paso === activa
+    b.setAttribute('aria-pressed', visible)
+    $(b.dataset.paso).hidden = !visible
+  }
+  poner('caso', etapas[activa])
+}
+
+export function resumenSemanal(ronda) {
+  const cuentas = new Map([['confirmada',0],['reagendada',0],['pendiente',0]])
+  for (const r of ronda) cuentas.set(r.estado, (cuentas.get(r.estado) || 0) + 1)
+  const pendientes = ronda.filter(r => r.estado === 'pendiente').sort((a,b) =>
+    Number(urgente(b)) - Number(urgente(a)) || (a.holgura ?? Infinity) - (b.holgura ?? Infinity) ||
+    Date.parse(a.original) - Date.parse(b.original))
+  return { cuentas, pendientes }
+}
+
+function pintarCompra(d, turno) {
+  const { cemento: c, borrador: b, compra: oc } = d
+  poner('sku', c?.sku || '')
+  const cantidad = Math.max(0, c?.libre ?? 0)
+  const n = Math.min(10, cantidad)
+  $('inventario').replaceChildren(...Array.from({length:n}, (_,i) => {
+    const saco = document.createElementNS('http://www.w3.org/2000/svg','use')
+    saco.setAttribute('href','#saco')
+    saco.setAttribute('x', 25 + i%5 * 105)
+    saco.setAttribute('y', 89 - Math.floor(i/5)*80)
+    return saco
+  }))
+  $('sacos').hidden = !c
+  poner('disponibles', c ? c.libre + ' sacos libres' : 'Sin registro de cemento')
+  poner('nombre-material', c?.descripcion || '')
+  poner('folio', oc?.codigo || (b ? 'Solicitud de compra' : 'Orden de compra'))
+  poner('resumen-compra', oc ? oc.cantidad + ' sacos' : b ? b.solicitada + ' sacos solicitados' : 'En espera de solicitud')
+  const fecha = oc?.llegada || b?.fecha
+  poner('necesidad', fecha && Number.isFinite(Date.parse(fecha)) ? turno(fecha) : '')
+  const propuesta = b && ['propuesta','aprobada'].includes(b.estado) && /^[0-9]{1,7}$/.test(b.comprar)
+  poner('linea-compra', !oc && propuesta ? 'Compra propuesta · ' + b.comprar + ' sacos' : '')
+  const etapa = { solicitada:'Solicitud recibida', propuesta:'Pendiente de aprobación', aprobada:'Compra aprobada', rechazada:'Compra rechazada' }
+  poner('estado-compra', oc ? 'Orden emitida' : etapa[b?.estado] || 'Sin pedido registrado')
+}
+
+function pintarPresentacion(d, dia, turno) {
+  const lunes = new Date(d.lunes)
+  const domingo = new Date(lunes.getTime() + 6 * 86400000)
+  for (const e of document.querySelectorAll('.rango')) e.textContent = dia(lunes) + ' – ' + dia(domingo)
+  for (const e of document.querySelectorAll('.titulo-obra')) e.textContent = d.obra.nombre + ' · ' + d.obra.comuna
+  document.querySelector('.hora-obra').textContent = 'Obra · ' + turno(d.obra.ahora)
+  pintarCompra(d,turno)
+  const { cuentas, pendientes } = resumenSemanal(d.ronda)
+  poner('total-semana', d.ronda.length)
+  const etiquetas = {confirmada:'En fecha',reagendada:'Reagendados',pendiente:'Sin respuesta'}
+  let inicio = 0
+  $('grafico').replaceChildren()
+  $('conteos').replaceChildren()
+  for (const [estado, n] of cuentas) {
+    const largo = d.ronda.length ? n * 100 / d.ronda.length : 0
+    if (largo) {
+      const arco = document.createElementNS('http://www.w3.org/2000/svg','circle')
+      for (const [campo,valor] of Object.entries({cx:100,cy:100,r:82,pathLength:100,
+        class:estado,'stroke-dasharray':Math.max(.1,largo-1) + ' 100','stroke-dashoffset':-inicio})) arco.setAttribute(campo,valor)
+      $('grafico').append(arco)
+      inicio += largo
+    }
+    const grupo = document.createElement('div')
+    grupo.className = estado
+    const valor = document.createElement('strong')
+    valor.textContent = n
+    grupo.append(valor, etiquetas[estado] || estados[estado] || estado)
+    $('conteos').append(grupo)
+  }
+
+  const elegir = r => {
+    $('orden').value = r.oc
+    pintarProveedor(r,turno)
+    if ($('ordenes').open) $('ordenes').close()
+    location.hash = 'proveedor'
+  }
+  $('prioridades').replaceChildren(...pendientes.map((r,i) => {
+    const boton = document.createElement('button')
+    boton.classList.toggle('critica',urgente(r))
+    const titulo = document.createElement('b')
+    titulo.textContent = (i+1) + ' · ' + empresa(r)
+    const subtitulo = document.createElement('span')
+    subtitulo.textContent = r.partida
+    const tiempo = document.createElement('strong')
+    tiempo.textContent = (urgente(r) ? 'Crítica · ' : '') + margen(r)
+    boton.append(titulo,subtitulo,tiempo)
+    boton.onclick = () => elegir(r)
+    return boton
+  }))
+  if (!pendientes.length) poner('prioridades','Sin contactos pendientes en la ronda')
+  $('lista-ordenes').replaceChildren(...d.ronda.map(r => {
+    const b = document.createElement('button')
+    b.textContent = r.oc + ' · ' + empresa(r) + ' · ' + estados[r.estado]
+    b.onclick = () => elegir(r)
+    return b
+  }))
+  const seleccion = d.ronda.find(r => r.oc === $('orden').value) || pendientes[0] || d.ronda[0]
+  $('orden').replaceChildren(...d.ronda.map(r => new Option(r.oc,r.oc)))
+  $('orden').onchange = () => pintarProveedor(d.ronda.find(r => r.oc === $('orden').value),turno)
+  if (seleccion) $('orden').value = seleccion.oc
+  pintarProveedor(seleccion,turno)
+}
+
+function pintarProveedor(r,turno) {
+  $('orden').disabled = !r
+  poner('empresa',r ? empresa(r) : 'Sin órdenes en seguimiento')
+  poner('producto',r?.material || '')
+  poner('partida-oc',r?.partida || '')
+  poner('fecha-original',r ? turno(r.original) : '—')
+  poner('etiqueta-turno',r?.alternativa ? 'Fecha propuesta' : 'Fecha confirmada')
+  const fecha = r?.alternativa || (['reagendada','confirmada'].includes(r?.estado) && r.llegada)
+  poner('fecha-nueva', fecha ? turno(fecha) : 'Pendiente')
+  poner('estado-oc',r ? estados[r.estado] : '')
+  poner('prioridad-oc',r ? urgente(r) ? 'Partida crítica' : 'Con holgura' : 'Sin actividad')
+  poner('holgura',r ? margen(r) : '')
+  const accion = {pendiente:'Pedir confirmación',contraoferta:'Revisar nueva fecha',rechazo:'Evaluar alternativas',
+    confirmada:'Vigilar recepción',reagendada:'Verificar turno actualizado',sin_consulta:'Consultar disponibilidad'}
+  poner('siguiente-oc',accion[r?.estado] || 'Revisar programación')
+}
+
 function iniciarPanel() {
   let previo, firma, temporizador, aviso, peticion
   const ocultarAviso = () => {
@@ -141,7 +280,7 @@ function iniciarPanel() {
   function desconectar() {
     firma = null
     ocultarAviso()
-    if ($('dialogo').open) $('dialogo').close()
+    document.querySelectorAll('dialog[open]').forEach(dialogo => dialogo.close())
     $('panel').hidden = true
     $('estado').className = 'fallo'
     poner('estado', 'Sin conexión')
@@ -171,6 +310,15 @@ function iniciarPanel() {
       }
     }
   }
+  for (const b of document.querySelectorAll('[data-paso]')) b.onclick = () => { location.hash = b.dataset.paso }
+  window.addEventListener('hashchange', cambiarEscena)
+  document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]') || e.target.matches('select,input') || e.altKey || e.ctrlKey || e.metaKey) return
+    const n = pasos.indexOf(escenaActual())
+    const destino = ({ArrowRight: n + 1, ArrowLeft: n - 1})[e.key] ?? Number(e.key) - 1
+    if (pasos[destino]) { e.preventDefault(); location.hash = pasos[destino] }
+  })
+  $('ver-ronda').onclick = () => $('ordenes').showModal()
   $('actualizar').onclick = actualizar
   $('detalle').onclick = () => $('dialogo').showModal()
   $('pantalla').hidden = !document.fullscreenEnabled
@@ -182,7 +330,7 @@ function iniciarPanel() {
     peticion = null
     ocultarAviso()
     $('panel').hidden = true
-    if ($('dialogo').open) $('dialogo').close()
+    document.querySelectorAll('dialog[open]').forEach(dialogo => dialogo.close())
     $('estado').className = ''
     poner('estado', 'Actualizando…')
     poner('lectura', '')

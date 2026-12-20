@@ -1,4 +1,4 @@
-# Despacho · Panel conectado de Clau
+# Arteria · Panel conectado de Clau
 
 [Issue 1](https://github.com/hack-cchc-2026/equipo-dinamita/issues/1) · [Guion para Alberto](RECORRIDO.md) · [Integración con Carlos](INTEGRACION.md)
 
@@ -15,9 +15,16 @@ Abrir [el panel conectado](http://127.0.0.1:4173/) y WhatsApp en otra ventana. E
 
 El comando equivale a `node --env-file=.env demo/bodega/directo.mjs`. El archivo privado en la raíz debe definir `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE`, `PGSSLMODE=verify-full` y `PGSSLROOTCERT` con la ruta del certificado desde esa carpeta. Mantener estos archivos fuera de Git y del navegador. El caso de cantidad por defecto es `CANT-P4`. Se puede seleccionar otro caso de cantidad mediante `DESPACHO_CASO` al iniciar el proceso.
 
-- **Base de datos** muestra el programa vigente y el anterior, las existencias, el siguiente tramo pendiente y los faltantes. **Ver cifras** desglosa los materiales y las entregas vigentes.
-- **Dani** muestra la propuesta registrada, el siguiente responsable y el vencimiento. Una contraoferta queda identificada como tal. La pantalla solo atribuye una solicitud a Dani cuando coinciden el actor y el rol del evento.
-- **Bandeja proactiva** lee las acciones abiertas de la obra, ordenadas por vencimiento. El caso principal se destaca en verde. La bandeja no certifica envíos. La conversación ocurre en WhatsApp.
+## Escenas de la demo
+
+Usa las teclas **1 a 4**, las flechas o las pestañas para elegir qué proyectar. Cambiar de escena solo cambia la vista.
+
+1. [Compra](http://127.0.0.1:4173/#compra). El inventario de cemento sale de `cad_stock_estado`. La propuesta depende del canal que registra la llamada y la OC depende de Compras.
+2. [Semana](http://127.0.0.1:4173/#semana). El gráfico cruza la ronda semanal con el programa vigente. Los casos sin respuesta se ordenan por criticidad y holgura. Pulsa un proveedor para ver su orden.
+3. [Proveedor](http://127.0.0.1:4173/#proveedor). Cambia de OC para contrastar una entrega sin respuesta con una reagendada.
+4. [Alerta](http://127.0.0.1:4173/#alerta). La propuesta de adelanto de planchas y las tareas de la bandeja provienen del motor. **Ver cifras** abre el detalle.
+
+La carga de [antecedentes ficticios](antecedentes.sql) ya se ejecutó en Nexo. Es independiente del arranque. Incluye el inventario y el historial de las diez órdenes anteriores. El pedido de cemento y su respuesta deben generarse durante la llamada. Ver [límites de integración](INTEGRACION.md).
 
 Se consulta Supabase al abrir, cada tres segundos después de cada lectura visible y al regresar a la pestaña. Un fallo oculta los datos y activa reintentos. Para recuperar la vista, usar **Actualizar** o recargar. Ctrl+C detiene el proceso. Reiniciarlo vuelve a consultar la base sin modificar su reloj ni sus casos.
 

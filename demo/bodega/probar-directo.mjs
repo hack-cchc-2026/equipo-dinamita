@@ -31,19 +31,33 @@ try {
   if (d.propuesta) assert.ok((await pagina.textContent('#propuesta')).includes(String(d.propuesta.cantidad)))
   assert.equal(await pagina.isVisible('#notificacion'), false)
   assert.equal(await pagina.locator('#cliente,#guion,#reset,#approve').count(), 0)
+  assert.equal(await pagina.isVisible('#compra'), true)
+  assert.ok((await pagina.textContent('#disponibles')).includes(String(d.cemento.libre)))
+  assert.equal(await pagina.textContent('#total-semana'),String(d.ronda.length))
+  assert.equal(await pagina.locator('#prioridades button').count(),d.ronda.filter(r => r.estado === 'pendiente').length)
+  const desbordes = []
   for (const [width, height] of [[1440,810],[1280,720],[1024,768],[680,900],[640,720],[390,844],[360,800]]) {
     await pagina.setViewportSize({width,height})
+    for (const [i,nombre] of ['compra','semana','proveedor','alerta'].entries()) {
+      await pagina.keyboard.press(String(i+1))
+      await pagina.waitForSelector('#' + nombre)
     const [ancho, alto] = await pagina.evaluate(() => [
       document.documentElement.scrollWidth-innerWidth, document.documentElement.scrollHeight-innerHeight
     ])
     assert.ok(ancho <= 1, 'Desborde horizontal en ' + width)
-    await pagina.screenshot({path:fileURLToPath(new URL('directo-' + width + '.png', salida)), fullPage:true})
-    console.log(width, height, 'exceso vertical', alto)
-    if (width >= 1024) assert.ok(alto <= 1, 'Desborde del proyector')
+    await pagina.screenshot({path:fileURLToPath(new URL(nombre + '-' + width + '.png', salida)), fullPage:true})
+    if (alto>1 && width>=640) desbordes.push({nombre,width,alto})
+    }
+    console.log(width, height, '· 4 escenas')
   }
   await pagina.click('#detalle')
   assert.equal(await pagina.locator('#materiales tr').count(), d.materiales.length)
   await pagina.keyboard.press('Escape')
+  await pagina.keyboard.press('2')
+  await pagina.click('#ver-ronda')
+  await pagina.click('#lista-ordenes button:first-child')
+  await pagina.waitForSelector('#proveedor')
+  assert.equal(await pagina.inputValue('#orden'), d.ronda[0].oc)
   const siguiente = await (await esperar()).json()
   assert.ok(Date.parse(siguiente.lectura) > Date.parse(d.lectura))
   await pagina.route('**/api/panel', ruta => ruta.abort())
@@ -54,6 +68,7 @@ try {
   await pagina.waitForSelector('#panel')
   assert.equal(await pagina.isVisible('#error'), false)
   assert.deepEqual(errores, [])
+  assert.deepEqual(desbordes, [])
   console.log('Lectura de Supabase, sondeo, interrupción y recuperación OK')
 } finally {
   await navegador.close()

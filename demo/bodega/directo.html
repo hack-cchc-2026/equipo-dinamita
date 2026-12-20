@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Despacho · Panel en vivo</title>
+  <title>Arteria · Obra en vivo</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./directo.css">
 </head>
 <body>
   <svg class="simbolos" aria-hidden="true">
     <symbol id="datos" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3.5"/><path d="M3 5v14c0 5 18 5 18 0V5M3 12c0 5 18 5 18 0"/></symbol>
-    <symbol id="dani" viewBox="0 0 24 24"><path d="M10 3C9 10 8 11 2 13c6 1 7 3 8 9 2-6 3-8 9-9-6-2-7-3-9-10ZM19 1v7m-3.5-3.5h7"/></symbol>
+    <symbol id="arteria" viewBox="0 0 24 24"><path d="M10 3C9 10 8 11 2 13c6 1 7 3 8 9 2-6 3-8 9-9-6-2-7-3-9-10ZM19 1v7m-3.5-3.5h7"/></symbol>
     <symbol id="aviso" viewBox="0 0 24 24"><path d="M3 18c4-4 0-14 9-14s5 10 9 14zM10 21q2 2 4 0M12 2v2"/></symbol>
     <symbol id="flecha" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
   </svg>
   <header><nav>
-    <div class="marca"><svg width="31" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#54dbac" d="m0 9 16-8 16 8-16 8z"/><path fill="#19a88b" d="m0 16 5-2.5L16 19l11-5.5 5 2.5-16 8z"/><path fill="#067063" d="m0 23 5-2.5L16 26l11-5.5 5 2.5-16 8z"/></svg>Despacho</div>
+    <div class="marca"><svg width="39" height="36" viewBox="0 0 40 36" aria-hidden="true"><rect width="40" height="36" rx="11" fill="#006c5b"/><path d="M4 19h8l5-12 7 22 4-10h8" fill="none" stroke="#a8ffcd" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>Arteria</div>
     <div id="estado" role="status">Conectando…</div>
     <time id="lectura"></time>
     <button id="actualizar" title="Actualizar" aria-label="Actualizar"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
@@ -24,6 +24,85 @@
   <main>
     <p id="error" role="alert" hidden></p>
     <section id="panel" hidden>
+      <nav id="escenas" aria-label="Escenas de la presentación">
+        <button data-paso="compra">01 <b>Compra</b></button>
+        <button data-paso="semana">02 <b>Semana</b></button>
+        <button data-paso="proveedor">03 <b>Proveedor</b></button>
+        <button data-paso="alerta">04 <b>Alerta</b></button>
+      </nav>
+      <div class="escena-demo" id="compra" hidden>
+        <div class="cabecera"><div><p class="titulo-obra"></p><h1>Solicitud de materiales</h1></div><div class="hora-obra"></div></div>
+        <div class="columnas">
+          <section class="origen oscuro">
+            <div class="entre"><h2><svg><use href="#datos"/></svg>Bodega</h2><span id="sku"></span></div>
+            <div class="estante">
+              <svg id="sacos" viewBox="0 0 560 202" role="img" aria-label="Sacos de cemento disponibles">
+                <defs>
+                  <g id="saco">
+                    <path d="M5 13L3 6L10 2H79L87 6L85 12Q91 41 84 62L88 70Q48 78 3 70L6 62Q0 42 5 13" fill="#e9dfbe"/>
+                    <path d="M79 5Q69 32 79 67L86 70L84 62Q91 41 85 12L87 6Z" fill="#b8ab8d"/>
+                    <path d="M5 12q38 5 80 0M6 63q38-5 78 0" stroke="#a49a7c" stroke-width="2" fill="none"/>
+                    <path fill="#007462" d="M4 22h82v29H4z"/>
+                    <path d="M32 31l12-6 12 6-12 6zm0 8 12 6 12-6m-24-6 12 6 12-6" fill="none" stroke="#e5ffe6" stroke-width="2.4"/>
+                    <path d="M13 7v60M74 7v60" stroke="#fff" opacity=".2" stroke-width="3"/>
+                  </g>
+                </defs>
+                <path d="M14 170h532v12H14zM32 182h66v11H32zM247 182h66v11h-66zM462 182h66v11h-66z" fill="#b9814d"/>
+                <path d="M14 165h532v10H14zM14 191h532v6H14z" fill="#ecc695"/>
+                <g id="inventario"></g>
+              </svg>
+            </div>
+            <h3 id="disponibles"></h3><p id="nombre-material"></p>
+          </section>
+          <section class="agente-claro">
+            <h2><svg><use href="#arteria"/></svg>Arteria <span>· Compras</span></h2>
+            <div class="documento">
+              <div class="entre"><svg viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM15 2v6h5M9 12h7m-7 5h4"/></svg><span id="folio"></span></div>
+              <h3 id="resumen-compra"></h3>
+              <p id="necesidad"></p>
+              <div id="linea-compra"></div>
+            </div>
+            <div class="accion"><svg><use href="#aviso"/></svg><strong id="estado-compra"></strong></div>
+          </section>
+        </div>
+      </div>
+      <div class="escena-demo" id="semana" hidden>
+        <div class="cabecera"><div><p class="titulo-obra"></p><h1>Entregas de la próxima semana</h1></div><div class="rango"></div></div>
+        <div class="semanal">
+          <section class="oscuro">
+            <h2>Seguimiento semanal</h2>
+            <div class="anillo">
+              <svg id="grafico" viewBox="0 0 200 200" role="img" aria-label="Estado de los proveedores"></svg>
+              <div><strong id="total-semana"></strong>proveedores</div>
+            </div>
+            <div id="conteos"></div>
+          </section>
+          <section class="agente-claro">
+            <h2><svg><use href="#arteria"/></svg>Prioridad de contacto</h2>
+            <div id="prioridades"></div>
+            <button id="ver-ronda">Ver órdenes de la semana</button>
+          </section>
+        </div>
+      </div>
+      <div class="escena-demo" id="proveedor" hidden>
+        <div class="cabecera"><div><p class="titulo-obra"></p><h1>Respuesta del proveedor</h1></div><div class="rango"></div></div>
+        <div class="columnas">
+          <section class="oscuro respuesta">
+            <div class="entre"><h2><svg><use href="#datos"/></svg>Orden de compra</h2><select id="orden" aria-label="Orden de compra"></select></div>
+            <div class="ficha-oc">
+              <span id="empresa"></span><h3 id="producto"></h3><p id="partida-oc"></p>
+            </div>
+            <div class="turnos"><div>Fecha original<strong id="fecha-original"></strong></div>
+            <svg><use href="#flecha"/></svg><div><span id="etiqueta-turno"></span><strong id="fecha-nueva"></strong></div></div>
+          </section>
+          <section class="agente-claro">
+            <h2><svg><use href="#arteria"/></svg>Arteria <span>· Seguimiento</span></h2>
+            <div class="situacion"><p id="estado-oc"></p><h3 id="prioridad-oc"></h3><p id="holgura"></p></div>
+            <div class="accion"><svg><use href="#aviso"/></svg><strong id="siguiente-oc"></strong></div>
+          </section>
+        </div>
+      </div>
+      <div class="escena-demo" id="alerta" hidden>
       <div class="cabecera">
         <div><p id="obra"></p><h1 id="actividad"></h1></div>
         <div class="reloj"><span>Reloj de obra</span><strong id="reloj"></strong></div>
@@ -131,7 +210,7 @@
         </section>
         <section id="agente">
           <div class="entre">
-            <h2><svg><use href="#dani"/></svg>Dani <span>· Agente</span></h2>
+            <h2><svg><use href="#arteria"/></svg>Arteria <span>· Agente</span></h2>
             <span id="version"></span>
           </div>
           <div id="decision">
@@ -150,9 +229,14 @@
         <div class="entre"><h2>Bandeja proactiva</h2><span id="cantidad"></span></div>
         <ul id="pendientes"></ul>
       </section>
-      <footer><span id="caso"></span><span>Solo lectura · WhatsApp en otra ventana</span></footer>
+      </div>
+      <footer><span id="caso"></span><span>Solo lectura · ← →</span></footer>
     </section>
     <div id="notificacion" role="status" hidden></div>
+    <dialog id="ordenes" aria-labelledby="titulo-ronda">
+      <form method="dialog" class="entre"><h2 id="titulo-ronda">Órdenes de la semana</h2><button>Cerrar</button></form>
+      <div id="lista-ordenes"></div>
+    </dialog>
     <dialog id="dialogo" aria-labelledby="titulo">
       <form method="dialog" class="entre"><h2 id="titulo">Detalle de la base</h2><button>Cerrar</button></form>
       <p id="origen"></p>

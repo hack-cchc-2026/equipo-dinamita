@@ -1,16 +1,25 @@
-# Despacho en vivo · Guion para Alberto
+# Arteria · Guion de presentación
 
-Abre [el tablero local](http://127.0.0.1:4173/) en el equipo conectado y deja WhatsApp en otra ventana al lado. Si falta el servidor, sigue el [arranque del panel](README.md#proyectar-en-vivo). Comprueba **Supabase · En línea**, la hora de lectura y la orden con Carlos. Recarga si tenías una versión anterior en esa pestaña. El reloj de la obra corresponde al escenario de la base.
+Abre [el tablero conectado](http://127.0.0.1:4173/#compra) y WhatsApp en paralelo. Recarga la pestaña para salir de una versión anterior. Verifica **Supabase · En línea**. Las teclas **1 a 4** cambian de escena sin tocar los datos.
 
-## Recorrido de 60 segundos
+## 1 · Solicitud de compra
 
-1. **0–15 s**. Señala las dos fechas del programa. «La partida se movió. ¿Estará disponible el material cuando se necesita?». Usa el faltante actual que aparece en pantalla.
-2. **15–30 s**. Señala bodega y camión. «Las existencias físicas incluyen material reservado. Solo el stock útil y las entregas a tiempo cubren esta partida».
-3. **30–45 s**. Señala la bandeja. «Estas son las acciones pendientes que vigila el agente». Muestra la propuesta vigente, su versión y quién tiene que decidir. Si aún no hay propuesta, muestra la tarea pendiente.
-4. **45–60 s**. Pasa a WhatsApp para mostrar la conversación real. Si se registra una propuesta nueva, el tablero la avisa. Un compromiso del proveedor sigue separado de la recepción.
+«Pongámoslo a prueba. Hola, Arteria. Necesito 20 sacos de cemento de aquí al jueves en la tarde».
 
-El tablero solo lee. Una propuesta visible al abrir ya existía en la base. No la presentes como recién enviada. Si no llega una respuesta, muestra quién tiene la siguiente decisión y su plazo.
+Señala las existencias. Con 10 sacos libres, se necesitan 10 adicionales. Muestra la propuesta cuando aparezca en el canal real y aprueba en WhatsApp solo si corresponde. El tablero mostrará el borrador o la OC cuando se registren en Nexo. Si quedan solo en la llamada, no presentes una orden como emitida.
 
-## Recuperar la pantalla
+## 2 · Próxima semana
 
-Pulsa **Actualizar** o recarga. Si se pierde la conexión se ocultan las cifras y el panel vuelve a intentar la lectura. El estado de la obra se conserva en Supabase. No uses los puertos de ensayo 4174 y 4175 para el jurado.
+«Arteria, ¿cómo viene la ronda de diez proveedores de la próxima semana?».
+
+Señala la distribución y las dos respuestas pendientes. «¿A quién contactarías primero según la holgura de su partida?». La OC-9709 corresponde a la obra gruesa del piso 7, sin holgura. La OC-9710 tiene margen.
+
+## 3 · Proveedor
+
+Pulsa el primer proveedor. Diferencia «te confirmo el viernes» de «puedo entregar el miércoles por la tarde». La primera frase deja pendiente la entrega. La segunda ofrece un turno que requiere aceptación. Si quieres mostrar un cambio de fecha que ya consta en la base, elige la OC-9707 e identifícala como antecedente de la semana.
+
+## 4 · Alerta proactiva
+
+Señala la partida adelantada del piso 4 y la diferencia entre el inventario físico y el útil. Muestra la propuesta y la decisión que corresponde a bodega. La propuesta de planchas ya figura en el escenario de la obra. Una llamada saliente solo se demuestra en el canal real.
+
+El panel no inicia comunicaciones ni sustituye el servidor de voz. Para recuperar la vista, pulsa **Actualizar**. Si necesitas arrancar el servidor, sigue el [README](README.md).

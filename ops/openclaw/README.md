@@ -59,7 +59,7 @@ La transcripción esperada menciona el cambio de la B1 por «la diez» antes de 
 
 ## Datos en vivo
 
-Desde el 20 de diciembre de 2026 Dani consulta la base con el servidor [`ops/despacho-mcp`](../despacho-mcp/README.md), que OpenClaw lanza por stdio dentro del contenedor. Solo tiene las nueve herramientas de lectura. `tools.allow` es una lista cerrada con `despacho__*`, así que no hay terminal ni archivos, y las llamadas corren en el ejecutor aislado `quickjs`. La copia anterior de la configuración quedó en `home/.openclaw/openclaw.json.antes-v003`.
+Desde el 20 de diciembre de 2026 Dani consulta la base con el servidor [`ops/despacho-mcp`](../despacho-mcp/README.md), que OpenClaw lanza por stdio dentro del contenedor. Desde ese mismo día también registra: además de las nueve herramientas de lectura tiene las seis `registrar_*`, que el servidor solo ofrece con `DESPACHO_ESCRITURA=1`. Lo que una persona aprueba, ofrece, confirma o rechaza por WhatsApp queda en la base compartida, y el motor decide si lo acepta. `tools.allow` es una lista cerrada con `despacho__*`, así que no hay terminal ni archivos, y las llamadas corren en el ejecutor aislado `quickjs`. La copia anterior de la configuración quedó en `home/.openclaw/openclaw.json.antes-v003`.
 
 Para instalarlo, copiar `src/`, `package.json` y `package-lock.json` a `home/despacho-mcp/` y dejar en `home/.config/nexo-handoff/` el archivo `credenciales.env` con permisos 600, solo con las claves `PG*`, junto a `prod-ca-2021.crt`. Ambos quedan fuera de Git. Registrar un servidor exige el gateway detenido.
 
@@ -67,15 +67,17 @@ Para instalarlo, copiar `src/`, `package.json` y `package-lock.json` a `home/des
 docker compose exec -w /home/node/despacho-mcp gateway npm ci --omit=dev --ignore-scripts
 docker compose stop gateway
 docker compose run --rm -T --no-deps --entrypoint openclaw gateway mcp add despacho --command node --arg /home/node/despacho-mcp/src/servidor.js --cwd /home/node/despacho-mcp --timeout 20 --include 'bandeja,faltante,viabilidad,piezas,stock,entregas,programa,contactos,reloj'
+# Para que además registre: la definición completa, con la variable y las quince herramientas
+docker compose run --rm -T --no-deps --entrypoint openclaw gateway mcp set despacho "$(cat home/.openclaw/despacho-mcp.escritura.json)"
 docker compose start gateway
 docker compose exec gateway openclaw agent --agent main --session-id prueba-despacho --message '¿Cuántas planchas ST hay libres en bodega?'
 ```
 
-La cuenta de base que usa tiene permisos de dueño sobre el esquema. El servidor impone la lectura en su código. Falta una cuenta de solo lectura, que debe crear quien administra el proyecto de Supabase.
+La cuenta de base que usa tiene permisos de dueño sobre el esquema. El servidor limita en su código lo que Dani puede hacer: las consultas corren en transacciones de solo lectura y la escritura pasa solo por las seis funciones del motor. Falta una cuenta con permisos mínimos, que debe crear quien administra el proyecto de Supabase. Para volver a solo lectura, registrar de nuevo el servidor sin la variable y con las nueve herramientas de consulta, y cargar el guion v003, que quedó en `home/.openclaw/AGENTS.md.v003`.
 
 ## Recrear en una VM nueva
 
-Usa una carpeta privada con Docker Compose, UID 1000 y Python 3. Copia allí `compose.yaml`, `inicializar.py` y el [prompt de WhatsApp v003](../../agents/dani/whatsapp/v003/system-prompt.txt) como `system-prompt.txt`. Ejecuta desde esa carpeta una sola vez.
+Usa una carpeta privada con Docker Compose, UID 1000 y Python 3. Copia allí `compose.yaml`, `inicializar.py` y el [prompt de WhatsApp v004](../../agents/dani/whatsapp/v004/system-prompt.txt) como `system-prompt.txt`. Ejecuta desde esa carpeta una sola vez.
 
 ```sh
 set -eu

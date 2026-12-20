@@ -146,7 +146,7 @@ Los archivos de `demo/` mueven el caso `CANT-P4` con las funciones del motor. Se
 | `01_adelanto_piso4.sql` | Oficina técnica adelanta la tabiquería del piso 4 al lunes 20-dic y Dani registra la propuesta v1 (244 ST y 92 RH para el viernes 17) |
 | `02_contraoferta.sql` | La distribuidora ofrece 130 ST y 48 RH. El OK anterior de bodega caduca |
 | `03_confirmacion.sql` | La distribuidora confirma la v2. Se rechaza si bodega no la aprobó |
-| `reiniciar.sql` | Vuelve la base al estado inicial |
+| `reiniciar.sql` | Vuelve la base al estado inicial. Borra los eventos, las propuestas y el registro de **todos** los casos, también los de seguimiento semanal (`ART-SEM-…`) que cargó el panel de Arteria. No usarlo en la base compartida sin avisar a quien los cargó |
 
 Las aprobaciones de bodega se dan en la pantalla (`npm run pantalla`).
 

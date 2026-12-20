@@ -33,7 +33,8 @@ c.update({
         },
     },
     "tools": {
-        # Lista cerrada: Dani solo ve las herramientas de consulta de ops/despacho-mcp.
+        # Lista cerrada: Dani solo ve las herramientas de ops/despacho-mcp, las nueve de
+        # consulta y las seis de registro.
         # Con una lista finita, el arnés deja fuera la terminal y los archivos.
         "allow": ["despacho__*"],
         "deny": [],
@@ -50,9 +51,13 @@ c.update({
                 "args": ["/home/node/despacho-mcp/src/servidor.js"],
                 "cwd": "/home/node/despacho-mcp",
                 "requestTimeoutMs": 20000,
+                # Sin esta variable el servidor no registra las herramientas de escritura.
+                "env": {"DESPACHO_ESCRITURA": "1"},
                 "toolFilter": {
                     "include": ["bandeja", "faltante", "viabilidad", "piezas", "stock",
-                                "entregas", "programa", "contactos", "reloj"],
+                                "entregas", "programa", "contactos", "reloj",
+                                "registrar_solicitud", "registrar_aprobacion", "registrar_contraoferta",
+                                "registrar_confirmacion", "registrar_rechazo", "registrar_aviso_transporte"],
                 },
             },
         },

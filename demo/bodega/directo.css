@@ -289,3 +289,79 @@ td:first-child,th:first-child{text-align:left}
   #alerta #vigilancia{padding-block:6px}
   .agente-claro .accion{align-self:stretch}
 }
+
+/* Marca: el lema acompaña a Dani sin apretar la cabecera. */
+.lema{font-size:13px;font-weight:550;letter-spacing:0;color:var(--gris);border-left:1px solid var(--linea);padding-left:11px;margin-left:2px;white-space:nowrap}
+@media(max-width:900px){.lema{display:none}}
+
+/* Portada: inventario y acciones. Alto fijo para que la página no se desplace; las listas sí. */
+.tablero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px}
+#resumen .oscuro,#resumen .agente-claro{height:clamp(380px,calc(100dvh - 300px),660px);min-height:0;justify-content:flex-start;gap:12px;padding:clamp(16px,1.7vw,28px)}
+#resumen h2{font-size:clamp(20px,1.6vw,26px)}
+.cuenta{font-size:14px;font-weight:600;white-space:nowrap}
+.oscuro .cuenta{color:#bbd9d8}
+.agente-claro .cuenta{color:#4b716b}
+.desliza{list-style:none;padding:0;margin:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.leyenda{display:flex;align-items:center;gap:7px;font-size:13px;color:#bbd9d8}
+.leyenda i,.barra i{display:block;background:#8ecfff}
+.leyenda i{width:11px;height:11px;border-radius:3px}
+.leyenda i.util,.barra i.util{background:#87f9bf}
+.leyenda i.util{margin-left:8px}
+.leyenda span{margin-left:auto;opacity:.75}
+#inv-lista{flex:1;display:flex;flex-direction:column;gap:6px;scrollbar-color:#4d7476 transparent;padding-right:4px}
+#inv-lista li{flex:none;display:grid;gap:5px;padding:9px 12px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff14}
+#inv-lista li.falta{background:#ffb27914;border-color:#ffb27966}
+#inv-lista .fila{display:flex;align-items:baseline;gap:9px;min-width:0}
+#inv-lista .fila b{color:#a2ffcf;font-size:15px;flex:none}
+#inv-lista .nombre{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e2faf8;font-size:15px}
+.chip-falta{flex:none;color:#3a1a05;background:#ffb279;border-radius:9px;padding:1px 9px;font-size:14px}
+.barra{display:flex;height:8px;border-radius:5px;background:#ffffff1c;overflow:hidden}
+#inv-lista .cifras{justify-content:space-between;font-size:13px;color:#bbd9d8}
+#inv-lista .cifras span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#inv-lista .llega{text-align:right;flex:none}
+#inv-lista .para{font-size:13px;font-weight:600;color:#ffb37b}
+#inv-lista li.vacio,#dani-registro li.vacio,#dani-tareas li.vacio{display:block;color:inherit;opacity:.7;font-size:15px;padding:10px 0;background:none;border:0}
+.acciones h3{font-size:18px;letter-spacing:-.025em;margin-top:2px}
+#dani-registro{flex:1 1 auto;display:flex;flex-direction:column;scrollbar-color:#a8d5c3 transparent}
+#dani-registro li{flex:none;display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding:0 4px 11px 0;position:relative}
+#dani-registro li:not(.vacio):before{content:'';position:absolute;left:52px;top:8px;bottom:0;border-left:2px solid #bfe2d3}
+#dani-registro li:last-child:before{display:none}
+#dani-registro time{font-size:14px;font-weight:650;color:#4b716b;padding-top:1px}
+#dani-registro li>div{padding-left:14px;position:relative;min-width:0}
+#dani-registro li>div:before{content:'';position:absolute;left:-7px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 3px #e9faf2}
+#dani-registro li.rechazo>div:before{background:#d0642c}
+#dani-registro .meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:13px}
+#dani-registro .meta b{font-size:14px;color:#083f36}
+#dani-registro .quien{color:#4b716b}
+#dani-registro p{font-size:15px;margin-top:3px;color:#0b443a;text-wrap:pretty}
+#dani-registro li.rechazo p{color:#a8431c}
+#dani-registro li.nuevo>div{animation:entra 1.6s ease-out;border-radius:8px}
+@media(prefers-reduced-motion:reduce){#dani-registro li.nuevo>div{animation:none}}
+.canal{border-radius:18px;padding:2px 9px;font-weight:650;font-size:12px;background:#e6eeec;color:var(--gris)}
+.canal.whatsapp{background:#d6f1e4;color:#09644e}
+.canal.telefono{background:#dcecf6;color:#1d5a7d}
+.canal.rechazo{background:#ffeedc;color:#a8431c}
+#dani-tareas{flex:0 1 auto;max-height:34%;display:grid;gap:6px;align-content:start}
+#dani-tareas li{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ffffffc4;border:1px solid #cde7dc;border-left:4px solid #65ae9d;border-radius:10px;padding:7px 12px}
+#dani-tareas li.vencida{border-left-color:#ec894c}
+#dani-tareas li>div{display:grid;min-width:0}
+#dani-tareas b{font-size:15px;color:#083f36}
+#dani-tareas span{font-size:13px;color:var(--gris);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dani-tareas time{flex:none;font-size:13px;font-weight:650;color:#09644e}
+#dani-tareas .vencida time{color:#a94214}
+@media(min-width:901px) and (max-height:820px){
+  #resumen .oscuro,#resumen .agente-claro{height:clamp(340px,calc(100dvh - 252px),620px);padding-block:14px;gap:9px}
+  #inv-lista li{padding-block:7px;gap:4px}
+}
+@media(max-width:900px){
+  .tablero{grid-template-columns:1fr;gap:12px}
+  #resumen .oscuro,#resumen .agente-claro{height:auto;padding:16px}
+  #inv-lista{max-height:46vh}
+  #dani-registro{max-height:44vh}
+  #dani-tareas{max-height:none}
+  .leyenda span{display:none}
+}
+@media(max-width:590px){
+  #inv-lista .cifras{flex-direction:column;gap:2px}
+  #inv-lista .llega{text-align:left}
+}

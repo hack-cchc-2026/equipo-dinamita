@@ -5,7 +5,7 @@ const acciones = {
 }
 const riesgos = {
   pieza_equivocada: 'Pieza incorrecta', revision_equivocada: 'Revisión incorrecta',
-  faltante_cantidad: 'Faltante de material'
+  faltante_cantidad: 'Faltante de material', aprobacion_caducada: 'Aprobación caducada'
 }
 const fases = {
   por_aprobar: 'Pendiente de aprobación', por_confirmar: 'Pendiente de confirmación',
@@ -17,6 +17,8 @@ const accion = a => acciones[a.accion] || frase(a.accion)
 const $ = id => document.getElementById(id)
 const poner = (id, valor) => { $(id).textContent = valor }
 
+const roles = { oficina_tecnica: 'Oficina técnica', administracion: 'Administración' }
+const rol = r => roles[r] || frase(r)
 const canales = { whatsapp: 'WhatsApp', telefono: 'Teléfono', sistema: 'Sistema' }
 
 // Una línea por cada acción que el agente dejó en el motor, también las que el motor rechazó.
@@ -43,7 +45,7 @@ export function avisoNuevo(previo, actual) {
   if (cambio) return cambio.oc + ' · ' + frase(cambio.estado)
   const p = actual.propuesta
   if (p?.id !== previo.propuesta?.id && p?.del_agente && p.tipo === 'solicitud') {
-    return 'Arteria · Propuesta registrada · ' + p.cantidad + ' planchas · v' + p.version
+    return 'Dani · Propuesta registrada · ' + p.cantidad + ' planchas · v' + p.version
   }
   const registro = registroNuevo(previo, actual)
   if (registro) return textoRegistro(registro)
@@ -63,6 +65,7 @@ function pintar(d) {
   const hora = iso => fecha(iso, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
   const turno = iso => dia(iso) + ' · ' + hora(iso)
   pintarPresentacion(d, dia, turno)
+  pintarResumen(d, hora, turno)
   poner('obra', [obra.nombre, obra.comuna, caso.oc].join(' · '))
   poner('actividad', actual.actividad)
   cambiarEscena()
@@ -85,7 +88,7 @@ function pintar(d) {
 
   const tarea = pendientes.find(a => a.caso === caso.id)
   poner('version', p ? 'Versión ' + p.version : 'Sin propuesta')
-  const autor = p?.del_agente ? 'Propuesta de Arteria' : p?.tipo === 'contraoferta' ? 'Contraoferta' : 'Propuesta registrada'
+  const autor = p?.del_agente ? 'Propuesta de Dani' : p?.tipo === 'contraoferta' ? 'Contraoferta' : 'Propuesta registrada'
   poner('autor', p ? autor + (p.capa === 'escenario' ? ' · Escenario' : '') : 'Estado del caso')
   const adelanto = p && entrega && Date.parse(p.ultima) < Date.parse(entrega.llegada)
   const verbo = caso.confirmada ? 'Confirmadas' : adelanto ? 'Adelantar' : 'Entrega de'
@@ -96,7 +99,7 @@ function pintar(d) {
     nodo.textContent = l.cantidad + ' ' + l.sku
     return nodo
   }))
-  poner('accion', tarea ? frase(tarea.rol) + ' · ' + accion(tarea) : fases[caso.fase] || frase(caso.fase))
+  poner('accion', tarea ? rol(tarea.rol) + ' · ' + accion(tarea) : fases[caso.fase] || frase(caso.fase))
   poner('vence', tarea?.vence ? (tarea.vencida ? 'Plazo vencido · ' : 'Hasta el ') + turno(tarea.vence) :
     tarea ? 'Sin plazo registrado' : 'Sin tarea en bandeja')
   $('vence').classList.toggle('vencida', !!tarea?.vencida)
@@ -150,14 +153,15 @@ function pintar(d) {
     'La bandeja indica tareas pendientes. Lo que el agente registra por WhatsApp o teléfono aparece arriba; los mensajes se verifican en el canal.')
 }
 
-const pasos = ['compra','semana','proveedor','alerta']
-const escenaActual = () => pasos.find(p => '#' + p === location.hash) || 'compra'
+// Resumen es la portada sin número; las demás conservan 01–04 y sus teclas 1–4.
+const pasos = ['resumen','compra','semana','proveedor','alerta']
+const escenaActual = () => pasos.find(p => '#' + p === location.hash) || 'resumen'
 const estados = {confirmada:'Confirmada',reagendada:'Reagendada',pendiente:'Sin respuesta',
   contraoferta:'Contraoferta',rechazo:'Rechazada',sin_consulta:'Por consultar',confirmacion:'Confirmación'}
 const urgente = r => r.critica || r.holgura === 0
 const empresa = r => r.proveedor.replace(/ \(ficticia\)$/,'')
 const margen = r => r.holgura === null ? 'Holgura sin informar' : r.holgura + ' días hábiles de holgura'
-const etapas = {compra:'Inventario y órdenes',semana:'Plan de obra · Gantt',proveedor:'Seguimiento de despacho',alerta:'Detección anticipada'}
+const etapas = {resumen:'Inventario y acciones',compra:'Inventario y órdenes',semana:'Plan de obra · Gantt',proveedor:'Seguimiento de despacho',alerta:'Detección anticipada'}
 function cambiarEscena() {
   const activa = escenaActual()
   for (const b of document.querySelectorAll('[data-paso]')) {
@@ -166,6 +170,106 @@ function cambiarEscena() {
     $(b.dataset.paso).hidden = !visible
   }
   poner('caso', etapas[activa])
+}
+
+// Portada: inventario de bodega y acciones del agente. Funciones puras para las pruebas.
+export function plural(n, unidad) {
+  if (!unidad || n === 1 || unidad === 'un') return unidad || ''
+  return unidad + (/[aeiou]$/i.test(unidad) ? 's' : 'es')
+}
+
+// Primero lo que falta para el programa; luego por nombre.
+export function ordenarInventario(items = []) {
+  return [...items].sort((a, b) => Number(b.faltan > 0) - Number(a.faltan > 0) ||
+    String(a.descripcion).localeCompare(String(b.descripcion), 'es'))
+}
+
+export function resumenInventario(items = []) {
+  const n = items.length, m = items.filter(i => i.faltan > 0).length
+  return (n === 1 ? '1 material' : n + ' materiales') + ' · ' + m + ' con faltante'
+}
+
+// Quién debe hacer qué, en una línea, con los mismos rótulos de la bandeja proactiva.
+export function textoPendiente(a) {
+  const que = accion(a) + (a.propuesta_version ? ' v' + a.propuesta_version : '')
+  return { quien: rol(a.rol), que, detalle: [a.oc, riesgos[a.desfase] || frase(a.desfase)].filter(Boolean).join(' · ') }
+}
+
+// Persona que actuó, solo si la frase del motor no la nombra ya.
+export function quienRegistro(a) {
+  if (!a.persona || (a.mensaje || '').includes(a.persona)) return ''
+  return a.persona + (a.persona_rol ? ' · ' + rol(a.persona_rol).toLowerCase() : '')
+}
+
+const nodo = (etiqueta, clase, texto) => {
+  const e = document.createElement(etiqueta)
+  if (clase) e.className = clase
+  if (texto !== undefined) e.textContent = texto
+  return e
+}
+
+function pintarResumen(d, hora, turno) {
+  const inventario = ordenarInventario(d.inventario)
+  poner('inv-cuenta', resumenInventario(inventario))
+  $('inv-lista').replaceChildren(...inventario.map(m => {
+    const li = nodo('li', m.faltan > 0 ? 'falta' : '')
+    const cabeza = nodo('div', 'fila')
+    cabeza.append(nodo('b', '', m.sku), nodo('span', 'nombre', m.descripcion))
+    if (m.faltan > 0) cabeza.append(nodo('strong', 'chip-falta', 'Faltan ' + m.faltan))
+    const barra = nodo('div', 'barra')
+    barra.title = m.fisico + ' ' + plural(m.fisico, m.unidad) + ' en bodega'
+    if (m.fisico > 0) {
+      for (const [clase, valor] of [['reservado', m.reservado], ['util', m.utiles]]) {
+        const tramo = nodo('i', clase)
+        tramo.style.width = Math.min(100, Math.max(0, valor * 100 / m.fisico)) + '%'
+        barra.append(tramo)
+      }
+    }
+    const cifras = nodo('div', 'fila cifras')
+    cifras.append(nodo('span', '', m.fisico > 0
+      ? 'Físico ' + m.fisico + ' · Reservado ' + m.reservado + ' · Útiles ' + m.utiles + ' ' + plural(m.utiles, m.unidad)
+      : 'Sin stock en bodega'))
+    cifras.append(nodo('span', 'llega', m.llegada
+      ? 'Llega ' + turno(m.llegada) + ' · ' + m.cantidad + ' · ' + m.oc : 'Sin entregas pendientes'))
+    li.append(cabeza, barra, cifras)
+    if (m.faltan > 0 && m.falta_actividad) {
+      li.append(nodo('p', 'para', 'Para ' + m.falta_actividad + (m.falta_fecha ? ' · ' + turno(m.falta_fecha) : '')))
+    }
+    return li
+  }))
+  if (!inventario.length) $('inv-lista').replaceChildren(nodo('li', 'vacio', 'Sin materiales en bodega'))
+
+  const registros = d.actividad || []
+  poner('dani-cuenta', registros.length === 1 ? '1 registro' : registros.length + ' registros')
+  $('dani-registro').replaceChildren(...registros.map(a => {
+    const li = nodo('li', a.aceptado ? '' : 'rechazo')
+    const momento = nodo('time', '', hora(a.creado))
+    momento.dateTime = a.creado
+    const cuerpo = nodo('div')
+    const meta = nodo('div', 'meta')
+    const canal = a.aceptado ? a.canal || 'sistema' : 'rechazo'
+    meta.append(nodo('span', 'canal ' + canal, a.aceptado ? canales[canal] || frase(canal) : 'No registrado'))
+    if (a.oc || a.caso) meta.append(nodo('b', '', a.oc || a.caso))
+    const quien = quienRegistro(a)
+    if (quien) meta.append(nodo('span', 'quien', quien))
+    const texto = a.mensaje || (a.aceptado ? frase(a.tipo) : frase(a.codigo) || 'Rechazado por el motor')
+    cuerpo.append(meta, nodo('p', '', texto.replaceAll('_', ' ')))
+    li.append(momento, cuerpo)
+    return li
+  }))
+  if (!registros.length) $('dani-registro').replaceChildren(nodo('li', 'vacio', 'Sin registros todavía'))
+
+  const pendientes = d.pendientes || []
+  poner('tareas-cuenta', pendientes.length === 1 ? '1 pendiente' : pendientes.length + ' pendientes')
+  $('dani-tareas').replaceChildren(...pendientes.map(a => {
+    const { quien, que, detalle } = textoPendiente(a)
+    const li = nodo('li', a.vencida ? 'vencida' : '')
+    const texto = nodo('div')
+    texto.append(nodo('b', '', quien + ' · ' + que), nodo('span', '', detalle))
+    li.append(texto, nodo('time', '', a.vence ? (a.vencida ? 'Vencida · ' : 'Hasta ') + turno(a.vence) : 'Sin plazo'))
+    return li
+  }))
+  if (!pendientes.length) $('dani-tareas').replaceChildren(nodo('li', 'vacio', 'Sin acciones pendientes'))
 }
 
 export function resumenSemanal(ronda) {
@@ -207,7 +311,7 @@ function pintarPresentacion(d, dia, turno) {
   const domingo = new Date(lunes.getTime() + 6 * 86400000)
   for (const e of document.querySelectorAll('.rango')) e.textContent = dia(lunes) + ' – ' + dia(domingo)
   for (const e of document.querySelectorAll('.titulo-obra')) e.textContent = d.obra.nombre + ' · ' + d.obra.comuna
-  document.querySelector('.hora-obra').textContent = 'Obra · ' + turno(d.obra.ahora)
+  for (const e of document.querySelectorAll('.hora-obra')) e.textContent = 'Obra · ' + turno(d.obra.ahora)
   pintarCompra(d,turno)
   const { cuentas, pendientes } = resumenSemanal(d.ronda)
   poner('total-semana', d.ronda.length)
@@ -303,6 +407,7 @@ function iniciarPanel() {
         $('ultimo').classList.remove('nuevo')
         void $('ultimo').offsetWidth
         $('ultimo').classList.add('nuevo')
+        $('dani-registro').firstElementChild?.classList.add('nuevo')
       }
       ocultarAviso()
       if (avisoActual) {
@@ -358,7 +463,7 @@ function iniciarPanel() {
   document.addEventListener('keydown', e => {
     if (document.querySelector('dialog[open]') || e.target.matches('select,input') || e.altKey || e.ctrlKey || e.metaKey) return
     const n = pasos.indexOf(escenaActual())
-    const destino = ({ArrowRight: n + 1, ArrowLeft: n - 1})[e.key] ?? Number(e.key) - 1
+    const destino = ({ArrowRight: n + 1, ArrowLeft: n - 1})[e.key] ?? (/^[0-4]$/.test(e.key) ? Number(e.key) : -1)
     if (pasos[destino]) { e.preventDefault(); location.hash = pasos[destino] }
   })
   $('ver-ronda').onclick = () => $('ordenes').showModal()

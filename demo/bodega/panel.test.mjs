@@ -1,21 +1,22 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { avisoNuevo, registroNuevo, resumenSemanal, textoRegistro } from './panel.mjs'
+import { avisoNuevo, ordenarInventario, plural, quienRegistro, registroNuevo, resumenInventario,
+  resumenSemanal, textoPendiente, textoRegistro } from './panel.mjs'
 import { crearDirecto } from './directo.mjs'
 
 const estado = { caso: { id: 'prueba' }, propuesta: null, pendientes: [] }
 const solicitud = { id: 'a', tipo: 'solicitud', cantidad: 5, version: 1, del_agente: true }
 
-test('Una propuesta previa o una recarga no dispara el aviso de Arteria', () => {
+test('Una propuesta previa o una recarga no dispara el aviso de Dani', () => {
   const actual = { ...estado, propuesta: solicitud }
   assert.equal(avisoNuevo(null, actual), '')
   assert.equal(avisoNuevo(actual, structuredClone(actual)), '')
-  assert.match(avisoNuevo(estado, actual), /Arteria.*5 planchas.*v1/)
+  assert.match(avisoNuevo(estado, actual), /^Dani · .*5 planchas.*v1/)
   assert.equal(avisoNuevo(actual, { ...actual, caso:{id:'otro'} }), '')
 })
 
-test('La bandeja identifica tareas nuevas sin atribuir decisiones ajenas a Arteria', () => {
+test('La bandeja identifica tareas nuevas sin atribuir decisiones ajenas a Dani', () => {
   for (const cambio of [{ del_agente: false }, {tipo:'contraoferta'}]) {
     const actual = { ...estado, propuesta: { ...solicitud, ...cambio } }
     assert.equal(avisoNuevo(estado, actual), '')
@@ -95,4 +96,32 @@ test('Cada registro nuevo del agente se anuncia una vez, con su canal o su recha
   assert.equal(textoRegistro({ id:9, caso:null, oc:null, aceptado:true, canal:'whatsapp', tipo:'programa', mensaje:null }), 'WhatsApp · Programa')
   // Tras un reinicio el registro queda con menos filas pero no retrocede: no hay aviso falso.
   assert.equal(avisoNuevo({ ...base, actividad:[rechazo, ok] }, con), '')
+})
+
+test('El inventario muestra primero lo que falta y resume cuántos materiales tienen faltante', () => {
+  const items = [
+    { sku:'CEM-25', descripcion:'Cemento en saco de 25 kg', faltan:0 },
+    { sku:'YC-ST15', descripcion:'Plancha yeso-cartón ST', faltan:244 },
+    { sku:'AC-B12', descripcion:'Barras de acero 12 mm', faltan:0 },
+    { sku:'YC-RH15', descripcion:'Plancha yeso-cartón RH', faltan:92 }
+  ]
+  assert.deepEqual(ordenarInventario(items).map(i => i.sku), ['YC-RH15','YC-ST15','AC-B12','CEM-25'])
+  assert.equal(items[0].sku, 'CEM-25')
+  assert.equal(resumenInventario(items), '4 materiales · 2 con faltante')
+  assert.equal(resumenInventario([]), '0 materiales · 0 con faltante')
+  assert.deepEqual([plural(18,'plancha'), plural(1,'plancha'), plural(3,'unidad'), plural(5,'un')], ['planchas','plancha','unidades','un'])
+})
+
+test('Cada pendiente dice quién, qué, en qué OC y por qué, con los rótulos de la bandeja', () => {
+  assert.deepEqual(textoPendiente({ accion:'aprobar', rol:'bodega', oc:'OC-1795', propuesta_version:2, desfase:'aprobacion_caducada' }),
+    { quien:'Bodega', que:'Aprobar propuesta v2', detalle:'OC-1795 · Aprobación caducada' })
+  assert.deepEqual(textoPendiente({ accion:'proponer', rol:'oficina_tecnica', oc:'OC-1852', propuesta_version:null, desfase:'revision_equivocada' }),
+    { quien:'Oficina técnica', que:'Preparar propuesta', detalle:'OC-1852 · Revisión incorrecta' })
+})
+
+test('El registro nombra a quien actuó solo si la frase del motor no lo dice', () => {
+  assert.equal(quienRegistro({ persona:'Luis Vera', persona_rol:'bodega', mensaje:'Luis Vera (bodega) aprobó la propuesta v1.' }), '')
+  assert.equal(quienRegistro({ persona:'Luis Vera', persona_rol:'bodega', mensaje:'La v2 no tiene aprobación vigente.' }), 'Luis Vera · bodega')
+  assert.equal(quienRegistro({ persona:'Paula Méndez', persona_rol:'oficina_tecnica', mensaje:null }), 'Paula Méndez · oficina técnica')
+  assert.equal(quienRegistro({ persona:null, mensaje:'x' }), '')
 })

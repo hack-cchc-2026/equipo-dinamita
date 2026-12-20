@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arteria · Obra en vivo</title>
+  <title>Dani · Obra en vivo</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./directo.css">
 </head>
@@ -15,7 +15,7 @@
     <symbol id="flecha" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
   </svg>
   <header><nav>
-    <div class="marca"><svg width="39" height="36" viewBox="0 0 40 36" aria-hidden="true"><rect width="40" height="36" rx="11" fill="#006c5b"/><path d="M4 19h8l5-12 7 22 4-10h8" fill="none" stroke="#a8ffcd" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>Arteria</div>
+    <div class="marca"><svg width="39" height="36" viewBox="0 0 40 36" aria-hidden="true"><rect width="40" height="36" rx="11" fill="#006c5b"/><path d="M4 19h8l5-12 7 22 4-10h8" fill="none" stroke="#a8ffcd" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>Dani<span class="lema">Abastecimiento al ritmo de la obra</span></div>
     <div id="estado" role="status">Conectando…</div>
     <time id="lectura"></time>
     <button id="actualizar" title="Actualizar" aria-label="Actualizar"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
@@ -25,11 +25,28 @@
     <p id="error" role="alert" hidden></p>
     <section id="panel" hidden>
       <nav id="escenas" aria-label="Escenas de la presentación">
+        <button data-paso="resumen"><b>Resumen</b></button>
         <button data-paso="compra">01 <b>Compra</b></button>
         <button data-paso="semana">02 <b>Semana</b></button>
         <button data-paso="proveedor">03 <b>Proveedor</b></button>
         <button data-paso="alerta">04 <b>Alerta</b></button>
       </nav>
+      <div class="escena-demo" id="resumen" hidden>
+        <div class="cabecera"><div><p class="titulo-obra"></p><h1>Inventario y acciones</h1></div><div class="hora-obra"></div></div>
+        <div class="tablero">
+          <section class="oscuro existencias">
+            <div class="entre"><h2><svg><use href="#datos"/></svg>Inventario</h2><span id="inv-cuenta" class="cuenta"></span></div>
+            <p class="leyenda"><i class="reservado"></i>Reservado<i class="util"></i>Útiles<span>Útiles = físico − reservado</span></p>
+            <ul id="inv-lista" class="desliza"></ul>
+          </section>
+          <section class="agente-claro acciones">
+            <div class="entre"><h2><svg><use href="#arteria"/></svg>Registro de Dani</h2><span id="dani-cuenta" class="cuenta"></span></div>
+            <ol id="dani-registro" class="desliza"></ol>
+            <div class="entre"><h3>Pendientes</h3><span id="tareas-cuenta" class="cuenta"></span></div>
+            <ul id="dani-tareas" class="desliza"></ul>
+          </section>
+        </div>
+      </div>
       <div class="escena-demo" id="compra" hidden>
         <div class="cabecera"><div><p class="titulo-obra"></p><h1>Solicitud de materiales</h1></div><div class="hora-obra"></div></div>
         <div class="columnas">
@@ -55,7 +72,7 @@
             <h3 id="disponibles"></h3><p id="nombre-material"></p>
           </section>
           <section class="agente-claro">
-            <h2><svg><use href="#arteria"/></svg>Arteria <span>· Compras</span></h2>
+            <h2><svg><use href="#arteria"/></svg>Dani <span>· Compras</span></h2>
             <div class="documento">
               <div class="entre"><svg viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM15 2v6h5M9 12h7m-7 5h4"/></svg><span id="folio"></span></div>
               <h3 id="resumen-compra"></h3>
@@ -96,7 +113,7 @@
             <svg><use href="#flecha"/></svg><div><span id="etiqueta-turno"></span><strong id="fecha-nueva"></strong></div></div>
           </section>
           <section class="agente-claro">
-            <h2><svg><use href="#arteria"/></svg>Arteria <span>· Seguimiento</span></h2>
+            <h2><svg><use href="#arteria"/></svg>Dani <span>· Seguimiento</span></h2>
             <div class="situacion"><p id="estado-oc"></p><h3 id="prioridad-oc"></h3><p id="holgura"></p></div>
             <div class="accion"><svg><use href="#aviso"/></svg><strong id="siguiente-oc"></strong></div>
           </section>
@@ -210,7 +227,7 @@
         </section>
         <section id="agente">
           <div class="entre">
-            <h2><svg><use href="#arteria"/></svg>Arteria <span>· Agente</span></h2>
+            <h2><svg><use href="#arteria"/></svg>Dani <span>· Agente</span></h2>
             <span id="version"></span>
           </div>
           <div id="decision">

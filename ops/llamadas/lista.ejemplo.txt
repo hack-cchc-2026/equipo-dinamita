@@ -1,0 +1,3 @@
+# Un número chileno por línea, con +56 y nueve dígitos. El nombre es opcional.
+# Copiar como lista.txt. Ese archivo queda fuera de Git.
++56900000000 Nombre de ejemplo

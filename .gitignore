@@ -6,6 +6,7 @@
 node_modules/
 tmp/
 output/
+ops/llamadas/lista.txt
 # Grabaciones, transcripciones y herramientas de uso local
 mentoria-*/
 *.wav

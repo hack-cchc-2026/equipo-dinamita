@@ -1,6 +1,8 @@
 # Dani · Despacho
 
-[Editor de ElevenAgents](https://elevenlabs.io/app/agents/agents/agent_9001ma8ggv75f0jryeybm32ypszw/agent?branchId=agtbrch_4801ma8ggw4aen7t25026b4bzb3d) · [Probar el borrador de Main](https://elevenlabs.io/app/agents/agents/agent_9001ma8ggv75f0jryeybm32ypszw/preview?include_draft=true&branchId=agtbrch_4801ma8ggw4aen7t25026b4bzb3d)
+[Editor de ElevenAgents](https://elevenlabs.io/app/agents/agents/agent_9001ma8ggv75f0jryeybm32ypszw/agent?branchId=agtbrch_4801ma8ggw4aen7t25026b4bzb3d) · [Probar el borrador de Main](https://elevenlabs.io/app/agents/agents/agent_9001ma8ggv75f0jryeybm32ypszw/preview?include_draft=true&branchId=agtbrch_4801ma8ggw4aen7t25026b4bzb3d) · [Rama salientes](https://elevenlabs.io/app/agents/agents/agent_9001ma8ggv75f0jryeybm32ypszw/agent?branchId=agtbrch_6001ma8y52nnejesb7t2xv9df6kx)
+
+Dani tiene dos ramas. **Main** atiende las llamadas entrantes y recibe todo el tráfico de la línea. **salientes** (`agtbrch_6001ma8y52nnejesb7t2xv9df6kx`) no recibe tráfico y solo se usa en las llamadas que lanza el [script de la lista autorizada](../../ops/llamadas/README.md). Cada rama tiene su guion y su saludo.
 
 La prueba usa la [OC-1847 ficticia](../../docs/evidencia/cristobal-02-despacho.md). El modelo es Eleven Realtime v1 Mini, en español, con las herramientas `skip_turn` y `end_call`. La voz es colombiana y la obra está en Santiago de Chile.
 
@@ -12,7 +14,11 @@ El [prompt de chat v001](whatsapp/v001/system-prompt.txt) se carga como `AGENTS.
 
 | Versión | Texto de ElevenLabs | Voz e identificador | Estado |
 | --- | --- | --- | --- |
-| v003 | [Prompt](v003/system-prompt.txt) · [Saludo](v003/first-message.txt) | Valentina - Paisa · `JcWDFG8DiES2OzGhZJUJ` | Publicada en Main. Dani atiende llamadas entrantes de planta o bodega. Texto y voz comprobados al reabrir el editor. |
+| v007 | [Prompt](v007/system-prompt.txt) · [Saludo](v007/first-message.txt) | Valentina - Paisa · `JcWDFG8DiES2OzGhZJUJ` | Publicada en Main el 20 de diciembre de 2026. Entrantes. Mismo guion de la v005 con un saludo más corto. Los dos campos se releyeron por la API tras publicar y coinciden con los archivos. Sin probar por teléfono. |
+| v006 | [Prompt](v006/system-prompt.txt) · [Saludo](v006/first-message.txt) | Valentina - Paisa · `JcWDFG8DiES2OzGhZJUJ` | Publicada en la rama salientes el 20 de diciembre de 2026. Saludo más corto, con el motivo dentro de la pregunta, y un primer turno breve tras el sí. Los dos campos se releyeron por la API tras publicar y coinciden con los archivos. Sin probar por teléfono. |
+| v005 | [Prompt](v005/system-prompt.txt) · [Saludo](v005/first-message.txt) | Valentina - Paisa · `JcWDFG8DiES2OzGhZJUJ` | Versión anterior de Main, reemplazada por la v007. Entrantes. Trato más hablado, una sola mención de IA en el saludo y aviso de grabación corto. |
+| v004 | [Prompt](v004/system-prompt.txt) · [Saludo](v004/first-message.txt) | Valentina - Paisa · `JcWDFG8DiES2OzGhZJUJ` | Versión anterior de la rama salientes, reemplazada por la v006. Dani llama a planta. Si contesta un buzón, corta sin dejar mensaje. Probada por teléfono. El saludo duró unos diez segundos y el primer turno salió largo. |
+| v003 | [Prompt](v003/system-prompt.txt) · [Saludo](v003/first-message.txt) | Valentina - Paisa · `JcWDFG8DiES2OzGhZJUJ` | Versión anterior de Main, reemplazada por la v005. Dani atiende llamadas entrantes de planta o bodega. |
 | v002 | [Prompt](v002/system-prompt.txt) · [Saludo](v002/first-message.txt) | Valentina - Paisa · `JcWDFG8DiES2OzGhZJUJ` | Borrador anterior de llamadas salientes. Solo cambió la voz. |
 | v002 | [Prompt](v002/system-prompt.txt) · [Saludo](v002/first-message.txt) | Lina - Colombian Warm & Confident · `yfUfwZTRubVrsUZWqzwp` | Voz anterior del mismo guion. Turnos cortos y sin doble confirmación. |
 | v001 | [Prompt](v001/system-prompt.txt) · [Saludo](v001/first-message.txt) | Katty - Warm, Natural · `rydssQ600JSAmdsCmuQu` | Borrador anterior, archivado antes del cambio de voz. |
@@ -32,7 +38,7 @@ pbpaste | node scripts/comparar-dani.mjs v003 first-message
 
 ## Ensayo telefónico entrante
 
-En ElevenLabs, **Dani · Despacho → Channels → Telephony** muestra la línea **Dani · Despacho US · Entrantes** de Twilio. Sigue la distribución de tráfico de Main. La versión v003 usa español, un máximo de cinco minutos por llamada y cierre tras 45 segundos de silencio. El SMS entrante de ElevenLabs queda desactivado.
+En ElevenLabs, **Dani · Despacho → Channels → Telephony** muestra la línea **Dani · Despacho US · Entrantes** de Twilio. Sigue la distribución de tráfico de Main. La versión v007 usa español, un máximo de cinco minutos por llamada y cierre tras 45 segundos de silencio. El SMS entrante de ElevenLabs queda desactivado.
 
 En Twilio, **Phone numbers & senders → Buy and manage → número → Voice and emergency address** debe mostrar el dominio `api.us.elevenlabs.io` con POST para las llamadas entrantes y los cambios de estado. La integración usa el SID de la cuenta y su Auth Token. Si se rota el token, actualizar la integración y volver a probar. Mantener las credenciales fuera de Git.
 
@@ -46,3 +52,11 @@ Desde un teléfono con llamadas internacionales habilitadas, marcar el +1 que fi
 | «Sí. El camión ya salió con la B1» | Busca una alternativa para recibir A10 sin autorizar cambios. |
 
 Para comprobar una prueba, buscar la misma hora en **Twilio → Call logs** y **ElevenLabs → Conversations**. Una llamada completada en Twilio por sí sola no confirma una conversación de ida y vuelta. Comprobar que hubo turnos de ambas partes.
+
+## Ensayo telefónico saliente
+
+La misma línea +1 marca a celulares chilenos con la rama salientes. Las llamadas se lanzan con el [script de la lista autorizada](../../ops/llamadas/README.md), que solo marca a los números de esa lista.
+
+El 20 de diciembre de 2026 Dani llamó a un celular chileno con la v003 y hubo turnos de ambas partes. Después llamó con la v004 desde la rama salientes y la persona aceptó seguir. La v006 acorta el saludo y el primer turno a partir de esa prueba.
+
+Desde la v004 y la v005 el saludo dice una vez que Dani es una IA y que la llamada se graba. Ya no menciona que la grabación puede compartirse con ElevenLabs y sus proveedores de IA. Si alguien pregunta si habla con una persona, Dani responde que es una IA.

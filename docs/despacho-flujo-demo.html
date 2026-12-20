@@ -104,7 +104,7 @@
     <div class="persona"><b>Proveedor</b>, desde otro teléfono: <q>Puedo 130 ST y 48 RH el viernes a las 8:30. El resto, después</q>. Dani sabe quién es por su número.</div>
     <div class="persona"><b>Proveedor</b>: <q>Listo, entonces lo despacho</q>.</div>
     <div class="persona"><b>Bodega</b> contesta la llamada y dice <q>OK</q> al nuevo acuerdo.</div>
-    <div class="persona"><b>Bodega</b> pregunta por WhatsApp <q>¿en qué quedó lo del piso 4?</q>. <b>Proveedor</b> confirma.</div>
+    <div class="persona"><b>Bodega</b> pregunta <q>¿en qué quedó lo del piso 4?</q>. <b>Proveedor</b> confirma y después avisa que el camión salió.</div>
 
     <div class="carril">Dani</div>
     <div class="dani nada"></div>
@@ -113,7 +113,7 @@
     <div class="dani"><span class="canal">WhatsApp</span><br>Anota la contraoferta, una línea por material. <q>El resto</q> no es un compromiso y se lo dice.</div>
     <div class="dani freno"><span class="canal no">WhatsApp</span><br>No lo da por confirmado: bodega aún no aprueba la versión nueva. Lo explica.</div>
     <div class="dani"><span class="canal tel">Teléfono</span><br>Llama a bodega sabiendo el caso, las cifras y lo último que pasó. Al cortar, la llamada pasa al chat.</div>
-    <div class="dani"><span class="canal">WhatsApp</span><br>Responde con lo acordado en la llamada. Anota la confirmación del proveedor.</div>
+    <div class="dani"><span class="canal">WhatsApp</span><br>Responde con lo acordado en la llamada. Anota la confirmación y el aviso de transporte.</div>
 
     <div class="carril">Motor y base</div>
     <div class="base"><span class="canal sis">Motor</span><br>Cruza programa y abastecimiento: se necesitan 358, hay 22 útiles, faltan 336.</div>
@@ -122,7 +122,7 @@
     <div class="base">Contraoferta v2. La aprobación de la v1 caduca sola.</div>
     <div class="base freno">Intento rechazado: <q>sin aprobación vigente</q>. Nada cambia.</div>
     <div class="base">Aprobación de la v2, con canal teléfono.</div>
-    <div class="base">Confirmación del proveedor. El caso pasa a recepción.</div>
+    <div class="base">Confirmación y aviso de transporte. El caso pasa a recepción.</div>
 
     <div class="carril">Panel</div>
     <div class="panel"><span class="tecla">4</span>Alerta: <b>0 → 336</b> planchas faltantes y la bandeja con tres casos.</div>
@@ -135,12 +135,11 @@
   </div>
 
   <div class="leyenda">
-    <span><b>Detecta</b> paso 1</span>
-    <span><b>Dispara acciones</b> paso 2</span>
-    <span><b>Entiende voz y fotos</b> paso 3</span>
-    <span><b>Interpreta al proveedor</b> pasos 4 y 5</span>
-    <span><b>Comparte contexto entre llamada y WhatsApp</b> pasos 6 y 7</span>
-    <span><b>Persiste aprobaciones y compromisos</b> pasos 3 a 7</span>
+    <span><b>Cruza el plan de abastecimiento con el plan de obra</b> paso 1</span>
+    <span><b>Anticipa el atraso</b> pasos 1 y 2</span>
+    <span><b>Consulta a bodega, proveedor y transporte</b> pasos 2 a 7</span>
+    <span><b>Si algo cambia, busca un nuevo acuerdo</b> pasos 4 a 6</span>
+    <span><b>Mientras pueden actuar</b> cada pedido lleva su plazo</span>
   </div>
   <div class="pie"><span>Datos ficticios: Edificio Mirador Los Aromos, OC-1795. Reloj de obra: miércoles 15 de diciembre de 2027, 09:00.</span><span>1 / 3</span></div>
 </section>
@@ -186,7 +185,7 @@
         <td class="logro">La llamada conoce el caso y su resultado llega a la base y al chat.</td></tr>
       <tr><td>3:40<br>7</td>
         <td><q>¿Y el WhatsApp se enteró de la llamada? Preguntémosle.</q></td>
-        <td>Bodega escribe <q>¿en qué quedó lo del piso 4?</q>. Dani responde con lo aprobado por teléfono. Proveedor confirma la entrega.</td>
+        <td>Bodega escribe <q>¿en qué quedó lo del piso 4?</q>. Dani responde con lo aprobado por teléfono. Proveedor confirma la entrega y luego avisa <q>el camión ya salió</q>.</td>
         <td><b>Confirmadas</b>. Tarea: <b>Bodega · Verificar recepción</b>. Señalar el faltante que queda en <b>Ahora</b>.</td>
         <td class="logro">Contexto compartido entre canales y compromiso persistido.</td></tr>
       <tr><td>4:20<br>Cierre</td>
@@ -255,15 +254,15 @@ node cerrar.mjs &lt;conversation_id&gt; --caso CANT-P4 --persona BOD-01</pre>
         <span class="si">Base real</span><div>El panel lee y muestra el registro del agente.</div>
         <span class="medio">VM, sin enviar</span><div>Contraoferta del proveedor, freno a la confirmación prematura, confirmación, aviso de camión y el caso de paneles con escalamiento.</div>
         <span class="medio">Simulado</span><div>Reacción del panel en vivo: aviso, cambio de estado y rechazo en naranjo.</div>
-        <span class="falta">Por ensayar</span><div>Nota de voz y foto desde un teléfono con el guion actual.</div>
-        <span class="falta">Por ensayar</span><div>El segundo teléfono como proveedor.</div>
+        <span class="falta">Por ensayar</span><div>Nota de voz, foto y el segundo teléfono como proveedor.</div>
         <span class="falta">Por ensayar</span><div>El recorrido completo de corrido, con el panel abierto.</div>
       </div>
       <h3>Lo que no hay que prometer</h3>
       <ul>
-        <li>Los datos son ficticios. No hay una obra real conectada.</li>
-        <li>El ahorro de horas y de costo está por medir.</li>
-        <li>En paneles, una contraoferta queda como texto, sin fecha comprometida.</li>
+        <li>Los datos son ficticios y el ahorro está por medir.</li>
+        <li><b>No lee correos.</b> Cruza mensajes, audios, fotos y llamadas.</li>
+        <li>Consulta a cada persona en su turno, <b>no en paralelo</b>.</li>
+        <li><b>No avisa a todos</b> al cerrar un acuerdo: escribe a quien le toca el paso siguiente. A terreno llega solo si el caso escala.</li>
         <li>El panel muestra lo que quedó en la base. No acredita que un mensaje llegó.</li>
       </ul>
     </div>

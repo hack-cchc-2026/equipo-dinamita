@@ -35,7 +35,7 @@ Comprobado el 20 de diciembre de 2026 con teléfonos reales, sobre la obra ficti
 | Llamada con contexto | Bodega aprobó la OC-1795 por teléfono y quedó registrado con canal teléfono. |
 | Contexto entre llamada y WhatsApp | A la pregunta «¿en qué quedó el piso 4?», Dani respondió por WhatsApp con lo aprobado en la llamada. |
 | Respuesta del proveedor | El proveedor ofreció 130 ST y 48 RH para el viernes a las 8:30. Dani lo reconoció por su número, registró la versión 2 y la aprobación anterior caducó. |
-| Panel | Cada registro aparece en el panel publicado en menos de dos segundos. |
+| Panel | El panel publicado mostró cada uno de estos registros. Se actualiza cada segundo. |
 
 Queda fuera de esta versión, y así se presenta: Dani no lee correos, consulta a cada persona en su turno y no en paralelo, y al cerrar un acuerdo le escribe a quien le toca el paso siguiente en vez de avisar a todos. Los datos son ficticios y no hay un ERP conectado.
 

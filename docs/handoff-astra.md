@@ -17,7 +17,7 @@ Además pidió que el panel admin reaccione siempre a lo que pasa a través del 
 
 ## 2. Repositorio
 
-- `hack-cchc-2026/equipo-dinamita`. Solo existen `main` y `dev`, ambas en `ba7b061`. Las ramas `codex/*` (nueve señuelos, `piloto-logistica`, `cadena-ficticia`) se fusionaron o borraron hoy.
+- `hack-cchc-2026/equipo-dinamita`. Solo existen `main` y `dev`, ambas en el mismo commit. Las ramas `codex/*` (nueve señuelos, `piloto-logistica`, `cadena-ficticia`) se fusionaron o borraron hoy.
 - Copias locales: `~/GitHub/equipo-dinamita` (en `main`) y `~/GitHub/equipo-dinamita-dev` (en `dev`). Se trabaja en `dev` y se avanza `main` con fast-forward.
 - Regla del usuario: **las operaciones de Git las hace Claude**, no Codex. Regla del proyecto (`AGENTS.md`): cada revisión de un prompt de agente se guarda en `agents/<agente>/vNNN/` y el registro distingue borrador de publicado.
 

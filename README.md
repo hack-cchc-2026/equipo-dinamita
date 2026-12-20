@@ -22,11 +22,14 @@ Al adelantar tabiques del piso 4, pasan a faltar **60 planchas**. Quedan **seis 
 
 ## Quién toma qué
 
-| Frente | Responsable | Primera entrega |
-| --- | --- | --- |
-| Tecnología | Carlos | Conectar el agente y los canales, empezando por Twilio. Integrar el cambio de programa y la aprobación con el estado del caso. |
-| Tecnología | Clau | Continuar la [cadena ficticia y los escenarios](docs/handoff-clau.md). Entregar datos reproducibles que funcionen también sin WhatsApp. |
-| Pitch, demo y presentación | Alonso y Alberto | Preparar juntos el [relato y el ensayo](docs/pitch-demo.md), mostrar el cambio de fecha y probar una respuesta inesperada del proveedor. |
+Cada integrante puede marcar sus tareas y dejar el enlace a su entrega en el [issue asignado](https://github.com/hack-cchc-2026/equipo-dinamita/issues).
+
+| Frente | Responsable | Primera entrega | Seguimiento |
+| --- | --- | --- | --- |
+| Tecnología | Carlos | Conectar el agente y Twilio. Integrar el cambio de programa, la aprobación y el compromiso del proveedor. | [#2 · Agente y canales](https://github.com/hack-cchc-2026/equipo-dinamita/issues/2) |
+| Tecnología | Clau | Continuar la [cadena ficticia](docs/handoff-clau.md) y entregar escenarios reproducibles sin WhatsApp. | [#1 · Datos y casos](https://github.com/hack-cchc-2026/equipo-dinamita/issues/1) |
+| Pitch y presentación | Alonso | Preparar la apertura, la evidencia y el cierre. Ensayar el [guion](docs/pitch-demo.md) con Alberto. | [#3 · Pitch](https://github.com/hack-cchc-2026/equipo-dinamita/issues/3) |
+| Demo y presentación | Alberto | Preparar las láminas, la demo con una respuesta parcial y el respaldo sin conexión. | [#4 · Demo](https://github.com/hack-cchc-2026/equipo-dinamita/issues/4) |
 
 ## Por dónde empezar
 

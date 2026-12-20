@@ -42,11 +42,34 @@ with caso as (
   from nexo.cad_bandeja b
 ), actividad as (
   select r.id, r.caso, cs.oc, r.aceptado, r.codigo, replace(r.funcion, 'cad_registrar_', '') as tipo,
-         r.resultado->>'mensaje' as mensaje, e.canal, r.creado
+         r.resultado->>'mensaje' as mensaje, e.canal, r.creado,
+         pa.nombre as persona, pa.rol as persona_rol
   from nexo.cad_registro r
   left join nexo.cad_caso cs on cs.id = r.caso
   left join nexo.cad_evento e on e.id = r.resultado->>'evento'
-  order by r.id desc limit 6
+  left join nexo.cad_persona pa on pa.id = e.persona_id
+  order by r.id desc limit 12
+), inventario as (
+  -- Existencias por material, igual que la herramienta stock del agente. Útiles = físico − reservado.
+  -- El faltante sale de la revisión vigente del programa, sumado sobre todas las actividades.
+  select s.sku, s.descripcion, s.unidad, s.fisico, s.reservado, greatest(s.libre, 0) as utiles,
+         s.comprometido, prox.llegada, prox.cantidad, prox.oc,
+         coalesce(fa.faltan, 0) as faltan, fa.actividad as falta_actividad, fa.hora_uso as falta_fecha
+  from nexo.cad_stock_estado s
+  left join lateral (
+    select v.llegada, sum(v.pendiente)::int as cantidad, min(v.oc) as oc
+    from nexo.cad_entrega_vigente v
+    where v.sku = s.sku and v.pendiente > 0 and v.estado <> 'recibida'
+    group by v.llegada order by v.llegada limit 1
+  ) prox on true
+  left join lateral (
+    select (sum(f.faltante) over ())::int as faltan, f.actividad, f.hora_uso
+    from nexo.cad_faltante f
+    where f.sku = s.sku and f.faltante > 0
+      and f.revision = (select max(revision) from nexo.cad_programa)
+    order by f.hora_uso, f.actividad_id limit 1
+  ) fa on true
+  where s.fisico > 0 or s.comprometido > 0 or fa.faltan > 0
 ), obra as (
   select o.nombre, o.comuna, r.ahora, r.zona_horaria as zona
   from nexo.cad_obra o join nexo.cad_reloj r on r.obra_id = o.id limit 1
@@ -117,5 +140,6 @@ select statement_timestamp() as lectura, row_to_json(o) as obra, row_to_json(c) 
        coalesce((select json_agg(t order by llegada, tramo) from entregas t),'[]') as entregas,
        (select row_to_json(q) from propuesta q) as propuesta,
        coalesce((select json_agg(a order by id desc) from actividad a),'[]') as actividad,
-       coalesce((select json_agg(b order by vence nulls last, accion_id) from pendientes b),'[]') as pendientes
+       coalesce((select json_agg(b order by vence nulls last, accion_id) from pendientes b),'[]') as pendientes,
+       coalesce((select json_agg(i order by faltan > 0 desc, descripcion) from inventario i),'[]') as inventario
 from caso c cross join obra o

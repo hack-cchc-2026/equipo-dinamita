@@ -1,0 +1,13 @@
+{
+  "name": "testy-local",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "@elevenlabs/client": "1.44.0",
+    "esbuild": "0.28.2"
+  }
+}

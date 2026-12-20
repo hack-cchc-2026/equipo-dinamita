@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Testy · Prueba de voz</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #14131b;
+      color: #f9f5ee;
+      font:
+        16px/1.45 system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 960px;
+      margin: auto;
+      padding: 5vh 24px;
+    }
+    header,
+    footer,
+    .line,
+    #actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+    header b {
+      font-size: 21px;
+      letter-spacing: -1px;
+    }
+    small,
+    #note,
+    footer,
+    header span {
+      color: #bbb7c7;
+      font-size: 13px;
+    }
+    #stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid #393543;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #211f2a;
+    }
+    #call {
+      padding: 42px 20px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 15%, #533841, transparent 74%), #26222f;
+    }
+    .orb {
+      width: 142px;
+      height: 142px;
+      margin: 18px auto 26px;
+      border: 1px solid #f5ccb79c;
+      border-radius: 100%;
+      background:
+        radial-gradient(circle at 30% 24%, #fff8c8, transparent 32%),
+        radial-gradient(circle at 78% 70%, #a25396, transparent 56%),
+        linear-gradient(30deg, #ed6677, #ffbb82);
+      box-shadow:
+        0 0 0 12px #ffd3a809,
+        0 0 0 24px #ffd3a806;
+      display: grid;
+      place-items: center;
+    }
+    svg {
+      height: 48px;
+      width: 84px;
+      color: #301e32;
+    }
+    .pulse .orb {
+      animation: beat 1.15s ease-in-out infinite alternate;
+    }
+    @keyframes beat {
+      to {
+        transform: scale(1.07);
+        box-shadow:
+          0 0 0 18px #ffd3a815,
+          0 0 0 36px #ffd3a809;
+      }
+    }
+    h1 {
+      letter-spacing: -2px;
+      font-size: 42px;
+      margin: 0;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0;
+    }
+    #status {
+      margin: 26px 0 4px;
+      font-weight: 550;
+      color: #ffd9c1;
+    }
+    #actions {
+      justify-content: center;
+      margin-top: 22px;
+    }
+    button,
+    input {
+      font: inherit;
+      border: none;
+      padding: 13px 19px;
+      border-radius: 30px;
+    }
+    button {
+      background: #ffd8ac;
+      color: #2c1a2e;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+    button:hover {
+      filter: brightness(1.1);
+    }
+    .no {
+      background: #a33950;
+      color: white;
+    }
+    .alt {
+      background: #443d52;
+      color: white;
+    }
+    .yes {
+      background: #ace5cd;
+      color: #183d31;
+    }
+    #right {
+      display: flex;
+      flex-direction: column;
+      padding: 30px;
+      min-width: 0;
+    }
+    #log {
+      margin-top: 20px;
+      max-height: 385px;
+      overflow: auto;
+      overflow-wrap: anywhere;
+      scrollbar-width: thin;
+    }
+    #log p {
+      margin: 0 0 16px;
+    }
+    #log b {
+      display: block;
+      color: #ffc799;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    #log b.user {
+      color: #a5dbc9;
+    }
+    #empty {
+      margin: auto;
+      color: #bab5c6;
+      max-width: 26ch;
+      text-align: center;
+    }
+    #note {
+      margin: 18px auto 0;
+      max-width: 38ch;
+    }
+    footer {
+      padding: 20px 0;
+    }
+    #setup {
+      max-width: 420px;
+      margin: 8vh auto;
+      padding: 24px;
+      border: 1px solid #54485e;
+      border-radius: 24px;
+    }
+    input {
+      width: 100%;
+      margin: 15px 0;
+      background: #3d3947;
+      color: white;
+    }
+    #timer {
+      font-variant-numeric: tabular-nums;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 680px) {
+      #stage {
+        grid-template-columns: 1fr;
+      }
+      #call {
+        padding: 28px 16px;
+      }
+      .orb {
+        width: 94px;
+        height: 94px;
+      }
+      #right {
+        min-height: 220px;
+        padding: 24px;
+      }
+      #log {
+        max-height: 210px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse .orb {
+        animation: none;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b>Testy</b><span>Prueba privada · Audio por internet</span>
+    </header>
+    <section id="setup" hidden>
+      <h2>Conectar ElevenLabs</h2>
+      <p>
+        Clave dedicada de Testy. Solo se guardará en este Mac después de
+        verificar el acceso.
+      </p>
+      <label for="key">Clave de ElevenLabs</label
+      ><input id="key" type="password" autocomplete="off" /><button id="save">
+        Verificar y guardar
+      </button>
+      <p id="result" role="status"></p>
+    </section>
+    <section id="stage" hidden>
+      <div id="call">
+        <div class="orb">
+          <svg viewBox="0 0 84 48" aria-hidden="true">
+            <path
+              d="M6 21v6m12-15v24M30 6v36m12-28v20M54 9v30m12-22v14m12-10v6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <h1>Testy</h1>
+        <small>Voz de Mariana · Antioquia</small>
+        <div id="status" role="status">Preparando…</div>
+        <small id="timer">00:00</small>
+        <div id="actions"></div>
+        <div id="note">
+          El timbre suena en esta pestaña. Al contestar, ElevenLabs recibe y
+          graba la conversación con la IA. Consume créditos del plan.
+        </div>
+      </div>
+      <div id="right">
+        <div class="line">
+          <h2>Transcripción en vivo</h2>
+          <small>ES</small>
+        </div>
+        <div id="log" role="log"></div>
+        <div id="empty">
+          Al contestar verás aquí lo que dice Testy y tus respuestas.
+        </div>
+      </div>
+    </section>
+    <footer>
+      <span>Sesión local · Solo en este Mac</span
+      ><span>Sin conexión a la red telefónica</span>
+    </footer>
+  </main>
+  <script type="module" src="/client.js"></script>
+</html>

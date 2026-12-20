@@ -4,7 +4,11 @@
 
 La prueba usa la [OC-1847 ficticia](../../docs/evidencia/cristobal-02-despacho.md). El modelo es Eleven Realtime v1 Mini, en español, con las herramientas `skip_turn` y `end_call`. La voz es colombiana y la obra está en Santiago de Chile.
 
-## Versiones locales
+## WhatsApp
+
+El [prompt de chat v001](whatsapp/v001/system-prompt.txt) se carga como `AGENTS.md` en el espacio de trabajo de OpenClaw. Dani responde al primer mensaje del ensayo. El saludo de voz se mantiene en ElevenLabs. Consulta la [guía de la VM](../../ops/openclaw/README.md) para autorizar Codex, probar el modelo y vincular la línea.
+
+## Versiones locales de voz
 
 | Versión | Texto de ElevenLabs | Voz e identificador | Estado |
 | --- | --- | --- | --- |

@@ -12,6 +12,8 @@ El [prompt de chat v002](whatsapp/v002/system-prompt.txt) se carga como `AGENTS.
 
 El [prompt de chat v003](whatsapp/v003/system-prompt.txt) está cargado en la VM desde el 20 de diciembre de 2026, con la misma suma SHA-256 que en el repo, y reemplaza al v002. Ya no trae los datos de la OC-1847 escritos: Dani consulta cada cifra en las herramientas de solo lectura de [`ops/despacho-mcp`](../../ops/despacho-mcp/README.md), sobre la obra ficticia Edificio Mirador Los Aromos. Deja la aprobación sin recargo en bodega y los recargos en compras. Se probó por consola con preguntas de bodega, proveedor y terreno, y respondió con los datos de la base. La transcripción de la nota de voz y la lectura de la guía de ensayo siguen funcionando. Falta la prueba desde un teléfono. En las pruebas el primer mensaje salió sin la presentación. Un OK dado por chat todavía no queda registrado en la base.
 
+El [borrador v004](whatsapp/v004/system-prompt.txt) es del 20 de diciembre de 2026 y no está cargado en la VM. Agrega el registro: Dani guarda con las herramientas `registrar_*` las aprobaciones de bodega y las ofertas, confirmaciones, rechazos y avisos de camión del proveedor o la planta, y atiende los avisos internos de Despacho, que abren una conversación o traen la transcripción de una llamada. También corrige la presentación del primer mensaje. Requiere activar las seis herramientas de escritura en el servidor de la VM. No se ha probado.
+
 ## Versiones locales de voz
 
 | Versión | Texto de ElevenLabs | Voz e identificador | Estado |
